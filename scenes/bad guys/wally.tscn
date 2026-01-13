@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bga4uc81gqq52"]
+
+[ext_resource type="Script" uid="uid://b0t16ifcmyt8x" path="res://scripts/bad guys/wally.gd" id="1_q5lgo"]
+
+[node name="Wally" type="Node2D"]
+script = ExtResource("1_q5lgo")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgblsvqnd0lvv"]
+
+[ext_resource type="Script" uid="uid://cguqgmgqnyb1u" path="res://scripts/bad guys/bird.gd" id="1_te65m"]
+
+[node name="Bird" type="Node2D"]
+script = ExtResource("1_te65m")

@@ -1,7 +1,7 @@
 extends Control
 
 @onready var rec_color_rect = $ColorRect
-var switch_index = 1		#this is the starting cam
+var switch_index = 1		#this is the starting cam, but will save where player left off
 
 #animates the recording thingie in the top right
 

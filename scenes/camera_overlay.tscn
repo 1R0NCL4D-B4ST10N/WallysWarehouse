@@ -22,7 +22,7 @@ texture = ExtResource("1_0vemb")
 layout_mode = 0
 offset_left = 1063.0
 offset_top = 54.0
-offset_right = 1089.0
+offset_right = 1090.0
 offset_bottom = 78.0
 color = Color(0.67451, 0.196078, 0.196078, 1)
 
@@ -90,24 +90,24 @@ offset_right = 971.0
 offset_bottom = 601.0
 text = "J1"
 
-[node name="RecAnimTimer" type="Timer" parent="."]
-autostart = true
-
-[node name="CamOffButton" type="Button" parent="."]
+[node name="CamOffButton" type="Button" parent="CamButtons"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -137.0
-offset_top = -90.0
-offset_right = 137.0
-offset_bottom = -24.0
+offset_left = 419.0
+offset_top = 516.0
+offset_right = 693.0
+offset_bottom = 582.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 34
 text = "GO BACK"
+
+[node name="RecAnimTimer" type="Timer" parent="."]
+autostart = true
 
 [connection signal="pressed" from="CamButtons/CafeButton" to="." method="_on_cafe_button_pressed"]
 [connection signal="pressed" from="CamButtons/BathButton" to="." method="_on_bath_button_pressed"]
@@ -116,5 +116,5 @@ text = "GO BACK"
 [connection signal="pressed" from="CamButtons/WareThirdButton" to="." method="_on_ware_third_button_pressed"]
 [connection signal="pressed" from="CamButtons/WareFourthButton" to="." method="_on_ware_fourth_button_pressed"]
 [connection signal="pressed" from="CamButtons/ClosetButton" to="." method="_on_closet_button_pressed"]
+[connection signal="pressed" from="CamButtons/CamOffButton" to="." method="_on_cam_off_button_pressed"]
 [connection signal="timeout" from="RecAnimTimer" to="." method="_on_rec_anim_timer_timeout"]
-[connection signal="pressed" from="CamOffButton" to="." method="_on_cam_off_button_pressed"]

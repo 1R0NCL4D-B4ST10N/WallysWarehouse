@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdly54f4o5qsc"]
+
+[ext_resource type="Script" uid="uid://b0060kbmo2vaf" path="res://scripts/ai_manager.gd" id="1_171ie"]
+
+[node name="AIManager" type="Node"]
+script = ExtResource("1_171ie")

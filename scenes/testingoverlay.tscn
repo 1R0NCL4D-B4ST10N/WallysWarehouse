@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbbtopbaffvyf"]
+
+[ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/janitorcloset.png" id="1_j1ri7"]
+[ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="2_687s2"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Janitorcloset" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("1_j1ri7")
+
+[node name="CameraOverlay" parent="." instance=ExtResource("2_687s2")]
