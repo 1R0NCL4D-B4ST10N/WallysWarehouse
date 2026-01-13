@@ -4,3 +4,8 @@
 
 [node name="Bird" type="Node2D"]
 script = ExtResource("1_te65m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="BirdTimer" type="Timer" parent="."]
+wait_time = 4.95

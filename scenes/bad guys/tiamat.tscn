@@ -4,3 +4,8 @@
 
 [node name="Tiamat" type="Node2D"]
 script = ExtResource("1_bg3o8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="TiamatTimer" type="Timer" parent="."]
+wait_time = 4.0
