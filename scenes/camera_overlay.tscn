@@ -1,0 +1,120 @@
+[gd_scene load_steps=3 format=3 uid="uid://q70sj280jkm3"]
+
+[ext_resource type="Texture2D" uid="uid://d2tl1tvma22q2" path="res://assets/cameraoverlay.png" id="1_0vemb"]
+[ext_resource type="Script" uid="uid://bd1fhe50pdu35" path="res://scripts/camera_overlay.gd" id="1_v6q2s"]
+
+[node name="CameraOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v6q2s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(575.5, 324)
+scale = Vector2(4.35227, 3.85714)
+texture = ExtResource("1_0vemb")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 1063.0
+offset_top = 54.0
+offset_right = 1089.0
+offset_bottom = 78.0
+color = Color(0.67451, 0.196078, 0.196078, 1)
+
+[node name="CamButtons" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CafeButton" type="Button" parent="CamButtons"]
+layout_mode = 0
+offset_left = 850.0
+offset_top = 346.0
+offset_right = 888.0
+offset_bottom = 384.0
+text = "C1"
+
+[node name="BathButton" type="Button" parent="CamButtons"]
+layout_mode = 0
+offset_left = 1018.0
+offset_top = 346.0
+offset_right = 1056.0
+offset_bottom = 384.0
+text = "B1"
+
+[node name="WareFirstButton" type="Button" parent="CamButtons"]
+layout_mode = 0
+offset_left = 841.0
+offset_top = 425.0
+offset_right = 879.0
+offset_bottom = 463.0
+text = "W1
+"
+
+[node name="WareSecondButton" type="Button" parent="CamButtons"]
+layout_mode = 0
+offset_left = 859.0
+offset_top = 512.0
+offset_right = 897.0
+offset_bottom = 550.0
+text = "W2
+"
+
+[node name="WareThirdButton" type="Button" parent="CamButtons"]
+layout_mode = 0
+offset_left = 1028.0
+offset_top = 425.0
+offset_right = 1066.0
+offset_bottom = 463.0
+text = "W3"
+
+[node name="WareFourthButton" type="Button" parent="CamButtons"]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 512.0
+offset_right = 1046.0
+offset_bottom = 550.0
+text = "W4
+"
+
+[node name="ClosetButton" type="Button" parent="CamButtons"]
+layout_mode = 0
+offset_left = 935.0
+offset_top = 567.0
+offset_right = 971.0
+offset_bottom = 601.0
+text = "J1"
+
+[node name="RecAnimTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="CamOffButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -137.0
+offset_top = -90.0
+offset_right = 137.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 34
+text = "GO BACK"
+
+[connection signal="pressed" from="CamButtons/CafeButton" to="." method="_on_cafe_button_pressed"]
+[connection signal="pressed" from="CamButtons/BathButton" to="." method="_on_bath_button_pressed"]
+[connection signal="pressed" from="CamButtons/WareFirstButton" to="." method="_on_ware_first_button_pressed"]
+[connection signal="pressed" from="CamButtons/WareSecondButton" to="." method="_on_ware_second_button_pressed"]
+[connection signal="pressed" from="CamButtons/WareThirdButton" to="." method="_on_ware_third_button_pressed"]
+[connection signal="pressed" from="CamButtons/WareFourthButton" to="." method="_on_ware_fourth_button_pressed"]
+[connection signal="pressed" from="CamButtons/ClosetButton" to="." method="_on_closet_button_pressed"]
+[connection signal="timeout" from="RecAnimTimer" to="." method="_on_rec_anim_timer_timeout"]
+[connection signal="pressed" from="CamOffButton" to="." method="_on_cam_off_button_pressed"]
