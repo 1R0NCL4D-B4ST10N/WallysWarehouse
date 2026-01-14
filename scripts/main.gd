@@ -14,4 +14,5 @@ func handle_cams(switch_index):
 func _on_camera_overlay_switch_cameras(int: Variant) -> void:
 	var chosen = cam_array.get(int)
 	chosen.make_current()
-	cameraOverlay.global_position = Vector2(chosen.global_position.x - 576, chosen.global_position.y -324)
+	if (int < 7):
+		cameraOverlay.global_position = Vector2(chosen.global_position.x - 576, chosen.global_position.y -324)

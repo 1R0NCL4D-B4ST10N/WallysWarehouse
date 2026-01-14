@@ -10,7 +10,7 @@ font_size = 48
 
 [node name="Main" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
 script = ExtResource("1_jyhfs")
-cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam")]
+cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView")]
 cameraOverlay = NodePath("CameraOverlay")
 
 [node name="Pantry" type="Node2D" parent="."]

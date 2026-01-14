@@ -45,4 +45,4 @@ func _on_ware_fourth_button_pressed():
 
 #take player back to the office
 func _on_cam_off_button_pressed():
-	print("Taking player to office!")
+	switchCameras.emit(7)
