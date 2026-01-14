@@ -1,11 +1,17 @@
 extends Node2D
 
-@onready var cam_array = [$Office/OfficeView, $Pantry/PantryCam, $Bathroom/BathCam,
-						$Warehouse1/Ware1Cam, $Warehouse2/Ware2Cam, $Warehouse3/Ware3Cam,
-						$Warehouse4/Ware4Cam,$Closet/ClosetCam,$Generator/GenView]
+@export var cam_array : Array[Camera2D]=[]
+
+@export var cameraOverlay := Control
 
 
 
 func handle_cams(switch_index):
 	var chosen = cam_array.get(switch_index)
 	chosen.make_current()
+
+
+func _on_camera_overlay_switch_cameras(int: Variant) -> void:
+	var chosen = cam_array.get(int)
+	chosen.make_current()
+	cameraOverlay.global_position = Vector2(chosen.global_position.x - 576, chosen.global_position.y -324)

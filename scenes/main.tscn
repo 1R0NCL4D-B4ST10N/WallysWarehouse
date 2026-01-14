@@ -8,8 +8,10 @@
 [sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
 font_size = 48
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
 script = ExtResource("1_jyhfs")
+cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam")]
+cameraOverlay = NodePath("CameraOverlay")
 
 [node name="Pantry" type="Node2D" parent="."]
 
@@ -18,8 +20,6 @@ texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("1_sugp2")
-
-[node name="CameraOverlay" parent="Pantry" instance=ExtResource("2_jyhfs")]
 
 [node name="PantryCam" type="Camera2D" parent="Pantry"]
 position = Vector2(575, 324)
@@ -33,8 +33,6 @@ position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("3_tbgi4")
 
-[node name="CameraOverlay" parent="Closet" instance=ExtResource("2_jyhfs")]
-
 [node name="ClosetCam" type="Camera2D" parent="Closet"]
 position = Vector2(575, 324)
 
@@ -47,8 +45,6 @@ texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("3_tbgi4")
-
-[node name="CameraOverlay" parent="Bathroom" instance=ExtResource("2_jyhfs")]
 
 [node name="Label" type="Label" parent="Bathroom"]
 offset_left = 456.0
@@ -71,8 +67,6 @@ position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("3_tbgi4")
 
-[node name="CameraOverlay" parent="Warehouse1" instance=ExtResource("2_jyhfs")]
-
 [node name="Label" type="Label" parent="Warehouse1"]
 offset_left = 456.0
 offset_top = 285.0
@@ -94,8 +88,6 @@ position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("3_tbgi4")
 
-[node name="CameraOverlay" parent="Warehouse2" instance=ExtResource("2_jyhfs")]
-
 [node name="Label" type="Label" parent="Warehouse2"]
 offset_left = 456.0
 offset_top = 285.0
@@ -116,8 +108,6 @@ texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("3_tbgi4")
-
-[node name="CameraOverlay" parent="Warehouse3" instance=ExtResource("2_jyhfs")]
 
 [node name="Label" type="Label" parent="Warehouse3"]
 offset_left = 456.0
@@ -194,3 +184,7 @@ label_settings = SubResource("LabelSettings_sugp2")
 
 [node name="GenView" type="Camera2D" parent="Generator"]
 position = Vector2(575, 324)
+
+[node name="CameraOverlay" parent="." instance=ExtResource("2_jyhfs")]
+
+[connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]
