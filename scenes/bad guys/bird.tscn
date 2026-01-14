@@ -6,6 +6,9 @@
 script = ExtResource("1_te65m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-3, 0)
+animation = &"Second"
+autoplay = "First"
 
 [node name="BirdTimer" type="Timer" parent="."]
 wait_time = 4.95
