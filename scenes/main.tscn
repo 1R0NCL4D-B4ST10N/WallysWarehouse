@@ -1,0 +1,196 @@
+[gd_scene load_steps=6 format=3 uid="uid://cbbtopbaffvyf"]
+
+[ext_resource type="Script" uid="uid://bp074ur3ivic5" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/pantry.png" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/janitorcloset.png" id="3_tbgi4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
+font_size = 48
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jyhfs")
+
+[node name="Pantry" type="Node2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="Pantry"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("1_sugp2")
+
+[node name="CameraOverlay" parent="Pantry" instance=ExtResource("2_jyhfs")]
+
+[node name="PantryCam" type="Camera2D" parent="Pantry"]
+position = Vector2(575, 324)
+
+[node name="Closet" type="Node2D" parent="."]
+position = Vector2(1153, 1)
+
+[node name="Background" type="Sprite2D" parent="Closet"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_tbgi4")
+
+[node name="CameraOverlay" parent="Closet" instance=ExtResource("2_jyhfs")]
+
+[node name="ClosetCam" type="Camera2D" parent="Closet"]
+position = Vector2(575, 324)
+
+[node name="Bathroom" type="Node2D" parent="."]
+position = Vector2(2306, 1)
+
+[node name="Background" type="Sprite2D" parent="Bathroom"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_tbgi4")
+
+[node name="CameraOverlay" parent="Bathroom" instance=ExtResource("2_jyhfs")]
+
+[node name="Label" type="Label" parent="Bathroom"]
+offset_left = 456.0
+offset_top = 285.0
+offset_right = 690.0
+offset_bottom = 352.0
+text = "Bathroom"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="BathCam" type="Camera2D" parent="Bathroom"]
+position = Vector2(575, 324)
+
+[node name="Warehouse1" type="Node2D" parent="."]
+position = Vector2(0, 650)
+
+[node name="Background" type="Sprite2D" parent="Warehouse1"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_tbgi4")
+
+[node name="CameraOverlay" parent="Warehouse1" instance=ExtResource("2_jyhfs")]
+
+[node name="Label" type="Label" parent="Warehouse1"]
+offset_left = 456.0
+offset_top = 285.0
+offset_right = 690.0
+offset_bottom = 352.0
+text = "Warehouse1"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="Ware1Cam" type="Camera2D" parent="Warehouse1"]
+position = Vector2(575, 324)
+
+[node name="Warehouse2" type="Node2D" parent="."]
+position = Vector2(1153, 650)
+
+[node name="Background" type="Sprite2D" parent="Warehouse2"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_tbgi4")
+
+[node name="CameraOverlay" parent="Warehouse2" instance=ExtResource("2_jyhfs")]
+
+[node name="Label" type="Label" parent="Warehouse2"]
+offset_left = 456.0
+offset_top = 285.0
+offset_right = 690.0
+offset_bottom = 352.0
+text = "Warehouse2"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="Ware2Cam" type="Camera2D" parent="Warehouse2"]
+position = Vector2(575, 324)
+
+[node name="Warehouse3" type="Node2D" parent="."]
+position = Vector2(2306, 651)
+
+[node name="Background" type="Sprite2D" parent="Warehouse3"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_tbgi4")
+
+[node name="CameraOverlay" parent="Warehouse3" instance=ExtResource("2_jyhfs")]
+
+[node name="Label" type="Label" parent="Warehouse3"]
+offset_left = 456.0
+offset_top = 285.0
+offset_right = 690.0
+offset_bottom = 352.0
+text = "Warehouse3"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="Ware3Cam" type="Camera2D" parent="Warehouse3"]
+position = Vector2(575, 324)
+
+[node name="Warehouse4" type="Node2D" parent="."]
+position = Vector2(0, 1301)
+
+[node name="Background" type="Sprite2D" parent="Warehouse4"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_tbgi4")
+
+[node name="CameraOverlay" parent="Warehouse4" instance=ExtResource("2_jyhfs")]
+
+[node name="Label" type="Label" parent="Warehouse4"]
+offset_left = 456.0
+offset_top = 285.0
+offset_right = 690.0
+offset_bottom = 352.0
+text = "Warehouse4"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="Ware4Cam" type="Camera2D" parent="Warehouse4"]
+position = Vector2(575, 324)
+
+[node name="Office" type="Node2D" parent="."]
+position = Vector2(1152, 1301)
+
+[node name="Background" type="Sprite2D" parent="Office"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_tbgi4")
+
+[node name="Label" type="Label" parent="Office"]
+offset_left = 456.0
+offset_top = 285.0
+offset_right = 690.0
+offset_bottom = 352.0
+text = "Office"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="OfficeView" type="Camera2D" parent="Office"]
+position = Vector2(575, 324)
+
+[node name="Generator" type="Node2D" parent="."]
+position = Vector2(2306, 1301)
+
+[node name="Background" type="Sprite2D" parent="Generator"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_tbgi4")
+
+[node name="Label" type="Label" parent="Generator"]
+offset_left = 456.0
+offset_top = 285.0
+offset_right = 690.0
+offset_bottom = 352.0
+text = "Generator"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="GenView" type="Camera2D" parent="Generator"]
+position = Vector2(575, 324)
