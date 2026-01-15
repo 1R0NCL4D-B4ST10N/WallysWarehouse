@@ -4,6 +4,7 @@ extends Node2D
 
 @export var cameraOverlay := Control
 
+var cam_id := 7
 
 
 func handle_cams(switch_index):
@@ -12,6 +13,7 @@ func handle_cams(switch_index):
 
 
 func _on_camera_overlay_switch_cameras(int: Variant) -> void:
+	cam_id = int
 	var chosen = cam_array.get(int)
 	chosen.make_current()
 	if (int < 7):

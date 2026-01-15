@@ -1,14 +1,21 @@
-[gd_scene load_steps=2 format=3 uid="uid://bgblsvqnd0lvv"]
+[gd_scene load_steps=3 format=3 uid="uid://bgblsvqnd0lvv"]
 
 [ext_resource type="Script" uid="uid://cguqgmgqnyb1u" path="res://scripts/bad guys/bird.gd" id="1_te65m"]
+[ext_resource type="Texture2D" uid="uid://d3o3u1j1p8ni3" path="res://icon.svg" id="2_r3pbi"]
 
 [node name="Bird" type="Node2D"]
 script = ExtResource("1_te65m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+visible = false
 position = Vector2(-3, 0)
-animation = &"Second"
+animation = &""
 autoplay = "First"
 
 [node name="BirdTimer" type="Timer" parent="."]
 wait_time = 4.95
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_r3pbi")
+
+[connection signal="timeout" from="BirdTimer" to="." method="_on_bird_timer_timeout"]
