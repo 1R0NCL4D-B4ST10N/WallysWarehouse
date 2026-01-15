@@ -1,11 +1,64 @@
-[gd_scene load_steps=2 format=3 uid="uid://b4mvmg8ashyxr"]
+[gd_scene load_steps=10 format=3 uid="uid://b4mvmg8ashyxr"]
 
 [ext_resource type="Script" uid="uid://ctgt801nll7qm" path="res://scripts/bad guys/tiamat.gd" id="1_bg3o8"]
+[ext_resource type="Texture2D" uid="uid://cqr2e4d8wctcj" path="res://assets/badguys/tiamatspritesheet.png" id="2_t2e66"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5arbn"]
+atlas = ExtResource("2_t2e66")
+region = Rect2(0, 0, 147, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rqmw"]
+atlas = ExtResource("2_t2e66")
+region = Rect2(148, 0, 147, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mu4il"]
+atlas = ExtResource("2_t2e66")
+region = Rect2(296, 0, 147, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a26f"]
+atlas = ExtResource("2_t2e66")
+region = Rect2(444, 0, 147, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhxvo"]
+atlas = ExtResource("2_t2e66")
+region = Rect2(592, 0, 147, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ovfn"]
+atlas = ExtResource("2_t2e66")
+region = Rect2(740, 0, 147, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_36gr2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5arbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rqmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mu4il")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3a26f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhxvo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ovfn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Tiamat" type="Node2D"]
 script = ExtResource("1_bg3o8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_36gr2")
 
 [node name="TiamatTimer" type="Timer" parent="."]
 wait_time = 4.0

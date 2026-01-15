@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e02lptmj3ynw"
-path="res://.godot/imported/janitorcloset.png-26cef7061e5bded59d3aba96d2b3a88c.ctex"
+uid="uid://b61i8wih3jfvh"
+path="res://.godot/imported/pantry.png-745e6c649537e41c31da6f661df96dde.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/janitorcloset.png"
-dest_files=["res://.godot/imported/janitorcloset.png-26cef7061e5bded59d3aba96d2b3a88c.ctex"]
+source_file="res://assets/areas/pantry.png"
+dest_files=["res://.godot/imported/pantry.png-745e6c649537e41c31da6f661df96dde.ctex"]
 
 [params]
 

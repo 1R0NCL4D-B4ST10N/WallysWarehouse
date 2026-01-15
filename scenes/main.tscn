@@ -1,15 +1,32 @@
-[gd_scene load_steps=9 format=3 uid="uid://cbbtopbaffvyf"]
+[gd_scene load_steps=12 format=3 uid="uid://cbbtopbaffvyf"]
 
 [ext_resource type="Script" uid="uid://bp074ur3ivic5" path="res://scripts/main.gd" id="1_jyhfs"]
-[ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/pantry.png" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="2_jyhfs"]
-[ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/janitorcloset.png" id="3_tbgi4"]
-[ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/bathroom.png" id="4_o6xl0"]
-[ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/warehouse1.png" id="5_tipki"]
-[ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/warehouse2.png" id="6_85g3d"]
+[ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/areas/janitorcloset.png" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/areas/bathroom.png" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/areas/warehouse1.png" id="5_tipki"]
+[ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/areas/warehouse2.png" id="6_85g3d"]
+[ext_resource type="Texture2D" uid="uid://bdichdn5mi0qi" path="res://assets/areas/generatorroom.png" id="7_85g3d"]
+[ext_resource type="Texture2D" uid="uid://hbl2mu5xb4q0" path="res://assets/misc/generator.png" id="8_choun"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
 font_size = 48
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_85g3d"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(5, 5, 5)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+initial_velocity_min = -200.0
+initial_velocity_max = -50.0
+gravity = Vector3(0, 98, 0)
+scale_min = 4.0
+scale_max = 4.0
 
 [node name="Main" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
 script = ExtResource("1_jyhfs")
@@ -142,19 +159,25 @@ position = Vector2(575, 324)
 position = Vector2(2306, 1301)
 
 [node name="Background" type="Sprite2D" parent="Generator"]
-modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("3_tbgi4")
+texture = ExtResource("7_85g3d")
 
-[node name="Label" type="Label" parent="Generator"]
-offset_left = 456.0
-offset_top = 285.0
-offset_right = 690.0
-offset_bottom = 352.0
-text = "Generator"
-label_settings = SubResource("LabelSettings_sugp2")
+[node name="Generator" type="Sprite2D" parent="Generator"]
+texture_filter = 1
+position = Vector2(601, 515)
+scale = Vector2(3.39806, 4.08889)
+texture = ExtResource("8_choun")
+
+[node name="GenElec" type="GPUParticles2D" parent="Generator"]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(721, 456)
+rotation = -2.61799
+amount = 1
+lifetime = 5.0
+speed_scale = 1.5
+process_material = SubResource("ParticleProcessMaterial_85g3d")
 
 [node name="GenView" type="Camera2D" parent="Generator"]
 position = Vector2(575, 324)

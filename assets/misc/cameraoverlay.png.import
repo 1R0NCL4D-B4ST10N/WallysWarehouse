@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b61i8wih3jfvh"
-path="res://.godot/imported/pantry.png-9e364a0910c0f15e3032bbfe31aa4779.ctex"
+uid="uid://d2tl1tvma22q2"
+path="res://.godot/imported/cameraoverlay.png-641ff566a5b6734659c8d8e8c61e2040.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pantry.png"
-dest_files=["res://.godot/imported/pantry.png-9e364a0910c0f15e3032bbfe31aa4779.ctex"]
+source_file="res://assets/misc/cameraoverlay.png"
+dest_files=["res://.godot/imported/cameraoverlay.png-641ff566a5b6734659c8d8e8c61e2040.ctex"]
 
 [params]
 

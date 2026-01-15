@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://q70sj280jkm3"]
 
-[ext_resource type="Texture2D" uid="uid://d2tl1tvma22q2" path="res://assets/cameraoverlay.png" id="1_0vemb"]
+[ext_resource type="Texture2D" uid="uid://d2tl1tvma22q2" path="res://assets/misc/cameraoverlay.png" id="1_0vemb"]
 [ext_resource type="Script" uid="uid://bd1fhe50pdu35" path="res://scripts/camera_overlay.gd" id="1_v6q2s"]
 
 [node name="CameraOverlay" type="Control"]

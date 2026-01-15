@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2tl1tvma22q2"
-path="res://.godot/imported/cameraoverlay.png-ecc86af7e8d250dd3088702a70d710f4.ctex"
+uid="uid://e02lptmj3ynw"
+path="res://.godot/imported/janitorcloset.png-418bd1086a453565908743d417e86cf0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cameraoverlay.png"
-dest_files=["res://.godot/imported/cameraoverlay.png-ecc86af7e8d250dd3088702a70d710f4.ctex"]
+source_file="res://assets/areas/janitorcloset.png"
+dest_files=["res://.godot/imported/janitorcloset.png-418bd1086a453565908743d417e86cf0.ctex"]
 
 [params]
 
