@@ -30,35 +30,35 @@ var rng := RandomNumberGenerator.new()
 var can_move = [1,3,4,0] #can move through left side including at office
 var starting_pos = 4
 
-signal moved(enemy: EnemyAI, new_position: int)
-signal attacked(enemy: EnemyAI)
-
-func _ready():
-	rng.randomize()
-	position_id = start_id
-	bird_timer.start()
-
-
-func _on_bird_timer_timeout() -> void:
-	movement_opportunity()
-
-func is_watched() -> bool:
-	return int(main.cam_id) == position_id
-	
-func movement_opportunity() -> void:
-	var d := difficulty + (watched_mod if is_watched() else ignored_mod)
-	
-	var x := rng.randi_range(0,20)
-	if x < d:
-		move_forward()
-
-func move_forward() -> void:
-	var options: Array = route.get(position_id, [])
-	if options.is_empty():
-		return
-	position_id = options[rng.randi_range(0, options.size() -1)]
-	moved.emit(position_id)
-	
-	if position_id == 7:
-		attacked.emit()
-	
+#signal moved(enemy: EnemyAI, new_position: int)
+#signal attacked(enemy: EnemyAI)
+#
+#func _ready():
+	#rng.randomize()
+	#position_id = start_id
+	#bird_timer.start()
+#
+#
+#func _on_bird_timer_timeout() -> void:
+	#movement_opportunity()
+#
+#func is_watched() -> bool:
+	#return int(main.cam_id) == position_id
+	#
+#func movement_opportunity() -> void:
+	#var d := difficulty + (watched_mod if is_watched() else ignored_mod)
+	#
+	#var x := rng.randi_range(0,20)
+	#if x < d:
+		#move_forward()
+#
+#func move_forward() -> void:
+	#var options: Array = route.get(position_id, [])
+	#if options.is_empty():
+		#return
+	#position_id = options[rng.randi_range(0, options.size() -1)]
+	#moved.emit(position_id)
+	#
+	#if position_id == 7:
+		#attacked.emit()
+	#

@@ -11,8 +11,9 @@
 [sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
 font_size = 48
 
-[node name="Main" type="Node2D" node_paths=PackedStringArray("cameraOverlay")]
+[node name="Main" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
 script = ExtResource("1_jyhfs")
+cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView")]
 cameraOverlay = NodePath("CameraOverlay")
 
 [node name="Pantry" type="Node2D" parent="."]
@@ -47,14 +48,6 @@ position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("4_o6xl0")
 
-[node name="Label" type="Label" parent="Bathroom"]
-offset_left = 456.0
-offset_top = 285.0
-offset_right = 690.0
-offset_bottom = 352.0
-text = "Bathroom"
-label_settings = SubResource("LabelSettings_sugp2")
-
 [node name="BathCam" type="Camera2D" parent="Bathroom"]
 position = Vector2(575, 324)
 
@@ -67,14 +60,6 @@ position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("5_tipki")
 
-[node name="Label" type="Label" parent="Warehouse1"]
-offset_left = 456.0
-offset_top = 285.0
-offset_right = 690.0
-offset_bottom = 352.0
-text = "Warehouse1"
-label_settings = SubResource("LabelSettings_sugp2")
-
 [node name="Ware1Cam" type="Camera2D" parent="Warehouse1"]
 position = Vector2(575, 324)
 
@@ -82,10 +67,11 @@ position = Vector2(575, 324)
 position = Vector2(1153, 650)
 
 [node name="Background" type="Sprite2D" parent="Warehouse2"]
+modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("6_85g3d")
+texture = ExtResource("3_tbgi4")
 
 [node name="Label" type="Label" parent="Warehouse2"]
 offset_left = 456.0
@@ -102,19 +88,10 @@ position = Vector2(575, 324)
 position = Vector2(2306, 651)
 
 [node name="Background" type="Sprite2D" parent="Warehouse3"]
-modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("3_tbgi4")
-
-[node name="Label" type="Label" parent="Warehouse3"]
-offset_left = 456.0
-offset_top = 285.0
-offset_right = 690.0
-offset_bottom = 352.0
-text = "Warehouse3"
-label_settings = SubResource("LabelSettings_sugp2")
+texture = ExtResource("6_85g3d")
 
 [node name="Ware3Cam" type="Camera2D" parent="Warehouse3"]
 position = Vector2(575, 324)
@@ -183,5 +160,7 @@ label_settings = SubResource("LabelSettings_sugp2")
 position = Vector2(575, 324)
 
 [node name="CameraOverlay" parent="." instance=ExtResource("2_jyhfs")]
+offset_left = -1.0
+offset_right = -1.0
 
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]

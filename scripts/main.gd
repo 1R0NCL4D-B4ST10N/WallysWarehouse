@@ -4,7 +4,7 @@ extends Node2D
 
 @export var cameraOverlay := Control
 
-@onready var bird: BirdEnemy = $scenes/bad_guys/bird.tscn
+#@onready var bird: BirdEnemy = $scenes/bad_guys/bird.tscn
 
 var cam_id := 7
 
