@@ -13,7 +13,7 @@ animation = &""
 autoplay = "First"
 
 [node name="BirdTimer" type="Timer" parent="."]
-wait_time = 4.95
+wait_time = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_r3pbi")

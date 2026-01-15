@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bga4uc81gqq52"]
+[gd_scene load_steps=3 format=3 uid="uid://bga4uc81gqq52"]
 
 [ext_resource type="Script" uid="uid://b0t16ifcmyt8x" path="res://scripts/bad guys/wally.gd" id="1_q5lgo"]
+[ext_resource type="Texture2D" uid="uid://d3o3u1j1p8ni3" path="res://icon.svg" id="2_o31dk"]
 
 [node name="Wally" type="Node2D"]
 script = ExtResource("1_q5lgo")
@@ -9,3 +10,9 @@ script = ExtResource("1_q5lgo")
 
 [node name="WallyTimer" type="Timer" parent="."]
 wait_time = 2.97
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.4716726, 0.21516007, 0.090650834, 1)
+texture = ExtResource("2_o31dk")
+
+[connection signal="timeout" from="WallyTimer" to="." method="_on_wally_timer_timeout"]

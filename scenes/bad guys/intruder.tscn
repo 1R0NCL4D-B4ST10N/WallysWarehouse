@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://b1v1ejkab43m3"]
+[gd_scene load_steps=3 format=3 uid="uid://b1v1ejkab43m3"]
 
 [ext_resource type="Script" uid="uid://ctauvjq07coeh" path="res://scripts/bad guys/intruder.gd" id="1_yjsjd"]
+[ext_resource type="Texture2D" uid="uid://d3o3u1j1p8ni3" path="res://icon.svg" id="2_7yp71"]
 
 [node name="Intruder" type="Node2D"]
 script = ExtResource("1_yjsjd")
@@ -9,3 +10,9 @@ script = ExtResource("1_yjsjd")
 
 [node name="IntruderTimer" type="Timer" parent="."]
 wait_time = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.9843137, 0, 0, 1)
+texture = ExtResource("2_7yp71")
+
+[connection signal="timeout" from="IntruderTimer" to="." method="_on_intruder_timer_timeout"]

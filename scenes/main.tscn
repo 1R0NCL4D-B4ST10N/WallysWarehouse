@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cbbtopbaffvyf"]
+[gd_scene load_steps=12 format=3 uid="uid://cbbtopbaffvyf"]
 
 [ext_resource type="Script" uid="uid://bp074ur3ivic5" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/pantry.png" id="1_sugp2"]
@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/bathroom.png" id="4_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/warehouse1.png" id="5_tipki"]
 [ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/warehouse2.png" id="6_85g3d"]
+[ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="9_85g3d"]
+[ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="10_choun"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
 font_size = 48
@@ -162,5 +165,11 @@ position = Vector2(575, 324)
 [node name="CameraOverlay" parent="." instance=ExtResource("2_jyhfs")]
 offset_left = -1.0
 offset_right = -1.0
+
+[node name="Bird" parent="." instance=ExtResource("8_tipki")]
+
+[node name="Intruder" parent="." instance=ExtResource("9_85g3d")]
+
+[node name="Wally" parent="." instance=ExtResource("10_choun")]
 
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]

@@ -4,10 +4,7 @@ extends Node2D
 
 @export var cameraOverlay := Control
 
-#@onready var bird: BirdEnemy = $scenes/bad_guys/bird.tscn
-
 var cam_id := 7
-
 
 func handle_cams(switch_index):
 	var chosen = cam_array.get(switch_index)
