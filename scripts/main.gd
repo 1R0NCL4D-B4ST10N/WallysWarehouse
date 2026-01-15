@@ -4,10 +4,7 @@ extends Node2D
 
 @export var cameraOverlay := Control
 
-#@onready var bird: BirdEnemy = $scenes/bad_guys/bird.tscn
-
 var cam_id := 7
-
 
 func handle_cams(switch_index):
 	var chosen = cam_array.get(switch_index)
@@ -20,3 +17,4 @@ func _on_camera_overlay_switch_cameras(int: Variant) -> void:
 	chosen.make_current()
 	if (int < 7):
 		cameraOverlay.global_position = Vector2(chosen.global_position.x - 576, chosen.global_position.y -324)
+	

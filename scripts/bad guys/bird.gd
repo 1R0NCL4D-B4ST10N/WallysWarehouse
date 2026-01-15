@@ -1,64 +1,61 @@
 extends Node2D
-class_name BirdEnemy
+class_name BirdAI
 
 @export var enemy_name := "The Bird"
 @export var difficulty := 7
-@export var aggression := 1.0
 @export var start_room: int = 4
 @export var watched_mod: int = -4
 @export var ignored_mod: int = 4
 
 
 @export var route := {
-	0: [3,4],
-	1: [0,4],
-	2: [0,3],
-	3: [4,2],
-	4: [5,1,0],
-	5: [6,4],
-	6: [5],
-	7: [7]
+	4 : [3, 4],
+	3 : [3, 4, 0, 7],
+	0 : [3, 7],
+	7 : []
 }
 
 @onready var bird_timer: Timer = $BirdTimer
 @onready var main := get_tree().current_scene
 
 var start_id := 4
-var position_id := 0;
+var position_id := 4
 var rng := RandomNumberGenerator.new()
 
 var can_move = [1,3,4,0] #can move through left side including at office
-var starting_pos = 4
 
 #signal moved(enemy: EnemyAI, new_position: int)
 #signal attacked(enemy: EnemyAI)
-#
-#func _ready():
-	#rng.randomize()
-	#position_id = start_id
-	#bird_timer.start()
-#
-#
-#func _on_bird_timer_timeout() -> void:
-	#movement_opportunity()
-#
-#func is_watched() -> bool:
-	#return int(main.cam_id) == position_id
-	#
-#func movement_opportunity() -> void:
-	#var d := difficulty + (watched_mod if is_watched() else ignored_mod)
-	#
-	#var x := rng.randi_range(0,20)
-	#if x < d:
-		#move_forward()
-#
-#func move_forward() -> void:
-	#var options: Array = route.get(position_id, [])
-	#if options.is_empty():
-		#return
-	#position_id = options[rng.randi_range(0, options.size() -1)]
+
+func _ready():
+	rng.randomize()
+	position_id = start_id
+	position = get_tree().current_scene.cam_array[position_id].global_position
+	bird_timer.start()
+
+
+func _on_bird_timer_timeout() -> void:
+	movement_opportunity()
+
+func is_watched() -> bool:
+	return int(main.cam_id) == position_id
+	
+func movement_opportunity() -> void:
+	var d := difficulty + (watched_mod if is_watched() else ignored_mod)
+	var x := rng.randi_range(0,20)
+	if x < d:
+		move_forward()
+
+func move_forward() -> void:
+	var options: Array = route.get(position_id, [])
+	if options.is_empty():
+		return
+	position_id = options[rng.randi_range(0, options.size() -1)]
+	print(enemy_name + str(position_id) + str(options))
+	position = get_tree().current_scene.cam_array[position_id].global_position
 	#moved.emit(position_id)
-	#
-	#if position_id == 7:
-		#attacked.emit()
-	#
+	
+	if position_id == 7:
+		print("got you!")
+		#attacked.emit(self)
+	

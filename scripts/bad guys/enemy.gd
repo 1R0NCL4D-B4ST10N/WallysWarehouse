@@ -9,9 +9,6 @@ var rng := RandomNumberGenerator.new()
 
 @onready var main := get_tree().current_scene
 
-signal moved(new_room: int)
-signal attacked()
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	rng.randomize()
@@ -23,4 +20,6 @@ func is_watched() -> bool:
 	
 func movement_opportunity(_delta: float) -> void:
 	pass
+
+
 	
