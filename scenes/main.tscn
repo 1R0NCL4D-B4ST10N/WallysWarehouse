@@ -1,16 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://cbbtopbaffvyf"]
+[gd_scene load_steps=9 format=3 uid="uid://cbbtopbaffvyf"]
 
 [ext_resource type="Script" uid="uid://bp074ur3ivic5" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/pantry.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/janitorcloset.png" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/bathroom.png" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/warehouse1.png" id="5_tipki"]
+[ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/warehouse2.png" id="6_85g3d"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
 font_size = 48
 
-[node name="Main" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
+[node name="Main" type="Node2D" node_paths=PackedStringArray("cameraOverlay")]
 script = ExtResource("1_jyhfs")
-cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView")]
 cameraOverlay = NodePath("CameraOverlay")
 
 [node name="Pantry" type="Node2D" parent="."]
@@ -40,11 +42,10 @@ position = Vector2(575, 324)
 position = Vector2(2306, 1)
 
 [node name="Background" type="Sprite2D" parent="Bathroom"]
-modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("3_tbgi4")
+texture = ExtResource("4_o6xl0")
 
 [node name="Label" type="Label" parent="Bathroom"]
 offset_left = 456.0
@@ -61,11 +62,10 @@ position = Vector2(575, 324)
 position = Vector2(0, 650)
 
 [node name="Background" type="Sprite2D" parent="Warehouse1"]
-modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("3_tbgi4")
+texture = ExtResource("5_tipki")
 
 [node name="Label" type="Label" parent="Warehouse1"]
 offset_left = 456.0
@@ -82,11 +82,10 @@ position = Vector2(575, 324)
 position = Vector2(1153, 650)
 
 [node name="Background" type="Sprite2D" parent="Warehouse2"]
-modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("3_tbgi4")
+texture = ExtResource("6_85g3d")
 
 [node name="Label" type="Label" parent="Warehouse2"]
 offset_left = 456.0
