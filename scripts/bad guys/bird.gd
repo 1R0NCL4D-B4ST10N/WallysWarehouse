@@ -2,7 +2,7 @@ extends Node2D
 class_name BirdEnemy
 
 @export var enemy_name := "The Bird"
-@export var difficulty := 5
+@export var difficulty := 7
 @export var aggression := 1.0
 @export var start_room: int = 4
 @export var watched_mod: int = -4
