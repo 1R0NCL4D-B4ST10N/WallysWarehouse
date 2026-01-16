@@ -1,21 +1,38 @@
-[gd_scene load_steps=3 format=3 uid="uid://bgblsvqnd0lvv"]
+[gd_scene load_steps=6 format=3 uid="uid://bgblsvqnd0lvv"]
 
 [ext_resource type="Script" uid="uid://cguqgmgqnyb1u" path="res://scripts/bad guys/bird.gd" id="1_te65m"]
-[ext_resource type="Texture2D" uid="uid://d3o3u1j1p8ni3" path="res://icon.svg" id="2_r3pbi"]
+[ext_resource type="Texture2D" uid="uid://dlmo5f7rpqhcn" path="res://assets/badguys/birdspritesheet.png" id="2_r3pbi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47dlv"]
+atlas = ExtResource("2_r3pbi")
+region = Rect2(0, 0, 130, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xisv"]
+atlas = ExtResource("2_r3pbi")
+region = Rect2(130, 0, 130, 149)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i1pq2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47dlv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xisv")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Bird" type="Node2D"]
 script = ExtResource("1_te65m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-visible = false
-position = Vector2(-3, 0)
-animation = &""
-autoplay = "First"
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_i1pq2")
 
 [node name="BirdTimer" type="Timer" parent="."]
 wait_time = 5.0
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_r3pbi")
 
 [connection signal="timeout" from="BirdTimer" to="." method="_on_bird_timer_timeout"]

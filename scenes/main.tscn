@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cbbtopbaffvyf"]
+[gd_scene load_steps=17 format=3 uid="uid://cbbtopbaffvyf"]
 
 [ext_resource type="Script" uid="uid://bp074ur3ivic5" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="1_sugp2"]
@@ -6,9 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/areas/janitorcloset.png" id="3_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/areas/bathroom.png" id="4_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/areas/warehouse1.png" id="5_tipki"]
-[ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/areas/warehouse2.png" id="6_85g3d"]
+[ext_resource type="Texture2D" uid="uid://bj8o4q8vvwm4k" path="res://assets/areas/warehouse2.png" id="6_85g3d"]
 [ext_resource type="Texture2D" uid="uid://bdichdn5mi0qi" path="res://assets/areas/generatorroom.png" id="7_85g3d"]
+[ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/areas/warehouse3.png" id="7_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://hbl2mu5xb4q0" path="res://assets/misc/generator.png" id="8_choun"]
+[ext_resource type="Texture2D" uid="uid://bgjpxoox23jg" path="res://assets/areas/warehouse4.png" id="8_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="10_choun"]
@@ -87,19 +89,11 @@ position = Vector2(575, 324)
 position = Vector2(1153, 650)
 
 [node name="Background" type="Sprite2D" parent="Warehouse2"]
-modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("3_tbgi4")
-
-[node name="Label" type="Label" parent="Warehouse2"]
-offset_left = 456.0
-offset_top = 285.0
-offset_right = 690.0
-offset_bottom = 352.0
-text = "Warehouse2"
-label_settings = SubResource("LabelSettings_sugp2")
+texture = ExtResource("6_85g3d")
+flip_h = true
 
 [node name="Ware2Cam" type="Camera2D" parent="Warehouse2"]
 position = Vector2(575, 324)
@@ -111,7 +105,7 @@ position = Vector2(2306, 651)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("6_85g3d")
+texture = ExtResource("7_a8y0u")
 
 [node name="Ware3Cam" type="Camera2D" parent="Warehouse3"]
 position = Vector2(575, 324)
@@ -120,19 +114,11 @@ position = Vector2(575, 324)
 position = Vector2(0, 1301)
 
 [node name="Background" type="Sprite2D" parent="Warehouse4"]
-modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("3_tbgi4")
-
-[node name="Label" type="Label" parent="Warehouse4"]
-offset_left = 456.0
-offset_top = 285.0
-offset_right = 690.0
-offset_bottom = 352.0
-text = "Warehouse4"
-label_settings = SubResource("LabelSettings_sugp2")
+texture = ExtResource("8_jkv2x")
+flip_h = true
 
 [node name="Ware4Cam" type="Camera2D" parent="Warehouse4"]
 position = Vector2(575, 324)
