@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgtngr1aii1n4"]
+
+[ext_resource type="Texture2D" uid="uid://bdichdn5mi0qi" path="res://assets/areas/generatorroom.png" id="1_w5vnv"]
+[ext_resource type="Texture2D" uid="uid://hbl2mu5xb4q0" path="res://assets/misc/generator.png" id="2_ef8yp"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_85g3d"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(5, 5, 5)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+initial_velocity_min = -200.0
+initial_velocity_max = -50.0
+gravity = Vector3(0, 98, 0)
+scale_min = 4.0
+scale_max = 4.0
+
+[node name="Generator" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("1_w5vnv")
+
+[node name="Generator" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(601, 515)
+scale = Vector2(3.39806, 4.08889)
+texture = ExtResource("2_ef8yp")
+
+[node name="GenElec" type="GPUParticles2D" parent="."]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(721, 456)
+rotation = -2.61799
+amount = 1
+lifetime = 5.0
+speed_scale = 1.5
+process_material = SubResource("ParticleProcessMaterial_85g3d")
+
+[node name="GenView" type="Camera2D" parent="."]
+position = Vector2(575, 324)
