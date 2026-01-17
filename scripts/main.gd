@@ -33,3 +33,11 @@ func _on_camera_button_pressed() -> void:
 
 func _on_generator_button_pressed() -> void:
 	cam_array.get(8).make_current()
+
+
+func _on_flash_button_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_office_button_pressed() -> void:
+	cam_array.get(7).make_current()

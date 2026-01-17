@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://cbbtopbaffvyf"]
+[gd_scene load_steps=18 format=3 uid="uid://cbbtopbaffvyf"]
 
 [ext_resource type="Script" uid="uid://bp074ur3ivic5" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="1_sugp2"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="9_85g3d"]
 [ext_resource type="Texture2D" uid="uid://cd5vwwbcy3jyp" path="res://assets/areas/office.png" id="9_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://b4mvmg8ashyxr" path="res://scenes/bad guys/tiamat.tscn" id="12_jbj1t"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_85g3d"]
 particle_flag_disable_z = true
@@ -162,6 +163,10 @@ position = Vector2(601, 515)
 scale = Vector2(3.39806, 4.08889)
 texture = ExtResource("8_choun")
 
+[node name="Tiamat" parent="Generator" instance=ExtResource("12_jbj1t")]
+position = Vector2(320, 500)
+scale = Vector2(1.25, 1.25)
+
 [node name="GenElec" type="GPUParticles2D" parent="Generator"]
 modulate = Color(1, 1, 0, 1)
 position = Vector2(721, 456)
@@ -174,13 +179,19 @@ process_material = SubResource("ParticleProcessMaterial_85g3d")
 [node name="GenView" type="Camera2D" parent="Generator"]
 position = Vector2(575, 324)
 
-[node name="Button" type="Button" parent="Generator"]
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="FlashButton" type="Button" parent="Generator"]
+offset_left = 288.0
+offset_top = 574.0
+offset_right = 388.0
+offset_bottom = 624.0
+text = "Flash"
 
-[node name="Button2" type="Button" parent="Generator"]
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="OfficeButton" type="Button" parent="Generator"]
+offset_left = 764.0
+offset_top = 574.0
+offset_right = 864.0
+offset_bottom = 624.0
+text = "Office"
 
 [node name="CameraOverlay" parent="." instance=ExtResource("2_jyhfs")]
 offset_left = -1.0
@@ -194,4 +205,6 @@ offset_right = -1.0
 
 [connection signal="pressed" from="Office/CameraButton" to="." method="_on_camera_button_pressed"]
 [connection signal="pressed" from="Office/GeneratorButton" to="." method="_on_generator_button_pressed"]
+[connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
+[connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]

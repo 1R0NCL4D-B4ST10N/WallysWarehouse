@@ -61,4 +61,7 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_36gr2")
 
 [node name="TiamatTimer" type="Timer" parent="."]
-wait_time = 4.0
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="TiamatTimer" to="." method="_on_tiamat_timer_timeout"]
