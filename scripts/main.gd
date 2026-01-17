@@ -4,7 +4,11 @@ extends Node2D
 
 @export var cameraOverlay := Control
 
-var cam_id := 7
+var cam_id := 0
+var lastCam := 0
+
+func _ready() -> void:
+	cam_array.get(7).make_current()
 
 func handle_cams(switch_index):
 	var chosen = cam_array.get(switch_index)
@@ -17,4 +21,15 @@ func _on_camera_overlay_switch_cameras(int: Variant) -> void:
 	chosen.make_current()
 	if (int < 7):
 		cameraOverlay.global_position = Vector2(chosen.global_position.x - 576, chosen.global_position.y -324)
+		lastCam = cam_id
 	
+
+func _on_camera_button_pressed() -> void:
+	var chosen = cam_array.get(lastCam)
+	chosen.make_current()
+	cameraOverlay.global_position = Vector2(chosen.global_position.x - 576, chosen.global_position.y -324)
+	cam_id = lastCam
+
+
+func _on_generator_button_pressed() -> void:
+	cam_array.get(8).make_current()

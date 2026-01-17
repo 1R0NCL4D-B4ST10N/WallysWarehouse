@@ -33,7 +33,7 @@ scale_max = 4.0
 
 [node name="Main" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
 script = ExtResource("1_jyhfs")
-cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView")]
+cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
 cameraOverlay = NodePath("CameraOverlay")
 
 [node name="Pantry" type="Node2D" parent="."]
@@ -133,6 +133,20 @@ texture = ExtResource("9_jkv2x")
 [node name="OfficeView" type="Camera2D" parent="Office"]
 position = Vector2(575, 324)
 
+[node name="CameraButton" type="Button" parent="Office"]
+offset_left = 288.0
+offset_top = 574.0
+offset_right = 388.0
+offset_bottom = 624.0
+text = "Camera"
+
+[node name="GeneratorButton" type="Button" parent="Office"]
+offset_left = 764.0
+offset_top = 574.0
+offset_right = 864.0
+offset_bottom = 624.0
+text = "Generator"
+
 [node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
 
@@ -160,6 +174,14 @@ process_material = SubResource("ParticleProcessMaterial_85g3d")
 [node name="GenView" type="Camera2D" parent="Generator"]
 position = Vector2(575, 324)
 
+[node name="Button" type="Button" parent="Generator"]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Button2" type="Button" parent="Generator"]
+offset_right = 8.0
+offset_bottom = 8.0
+
 [node name="CameraOverlay" parent="." instance=ExtResource("2_jyhfs")]
 offset_left = -1.0
 offset_right = -1.0
@@ -170,4 +192,6 @@ offset_right = -1.0
 
 [node name="Wally" parent="." instance=ExtResource("10_choun")]
 
+[connection signal="pressed" from="Office/CameraButton" to="." method="_on_camera_button_pressed"]
+[connection signal="pressed" from="Office/GeneratorButton" to="." method="_on_generator_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]
