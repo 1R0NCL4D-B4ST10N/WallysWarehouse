@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b0t16ifcmyt8x" path="res://scripts/bad guys/wally.gd" id="1_q5lgo"]
 [ext_resource type="Texture2D" uid="uid://d3o3u1j1p8ni3" path="res://icon.svg" id="2_o31dk"]
 
-[node name="Wally" type="Node2D"]
+[node name="Wally" type="Node2D" groups=["wally"]]
 script = ExtResource("1_q5lgo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

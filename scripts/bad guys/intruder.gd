@@ -5,7 +5,7 @@ class_name IntruderAI
 @export var difficulty := 7
 @export var start_room: int = 6
 
-@onready var intruder_timer = $IntruderTimer
+@onready var attack_interval = $IntruderTimer
 
 @export var route := {
 	0 : [3, 7],
@@ -29,7 +29,7 @@ func _ready():
 	rng.randomize()
 	position_id = start_id
 	position = get_tree().current_scene.cam_array[position_id].global_position
-	intruder_timer.start()
+	attack_interval.start()
 
 
 func _on_intruder_timer_timeout() -> void:

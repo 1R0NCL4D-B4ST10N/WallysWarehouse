@@ -15,7 +15,7 @@ class_name BirdAI
 	7 : []
 }
 
-@onready var bird_timer: Timer = $BirdTimer
+@onready var attack_interval: Timer = $BirdTimer
 @onready var main := get_tree().current_scene
 
 var start_id := 4
@@ -31,7 +31,8 @@ func _ready():
 	rng.randomize()
 	position_id = start_id
 	position = get_tree().current_scene.cam_array[position_id].global_position
-	bird_timer.start()
+	attack_interval.start()
+	
 
 
 func _on_bird_timer_timeout() -> void:

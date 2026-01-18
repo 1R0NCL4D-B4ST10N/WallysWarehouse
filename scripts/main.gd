@@ -4,6 +4,9 @@ extends Node2D
 
 @export var cameraOverlay := Control
 
+@onready var tiamat: Node2D = $Generator/Tiamat
+
+
 var cam_id := 0
 var lastCam := 0
 
@@ -36,7 +39,7 @@ func _on_generator_button_pressed() -> void:
 
 
 func _on_flash_button_pressed() -> void:
-	pass # Replace with function body.
+	tiamat.tiamat_regress()
 
 
 func _on_office_button_pressed() -> void:

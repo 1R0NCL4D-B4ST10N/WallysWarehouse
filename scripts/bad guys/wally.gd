@@ -5,7 +5,7 @@ class_name WallyAI
 @export var difficulty := 1
 @export var start_room: int = 6
 
-@onready var wally_timer = $WallyTimer
+@onready var attack_interval = $WallyTimer
 
 var can_move = [1,2,3,4,5,6,7,0] #can move throughout the warehouse normally
 var can_teleport = [1,2,3,5] #optional areas that he can teleport to
@@ -17,7 +17,7 @@ func _ready():
 	rng.randomize()
 	position_id = start_id
 	position = get_tree().current_scene.cam_array[position_id].global_position
-	wally_timer.start()
+	attack_interval.start()
 
 func _on_wally_timer_timeout() -> void:
 	movement_opportunity()

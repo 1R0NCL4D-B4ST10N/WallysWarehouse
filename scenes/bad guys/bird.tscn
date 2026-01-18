@@ -25,7 +25,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Bird" type="Node2D"]
+[node name="Bird" type="Node2D" groups=["bird"]]
 script = ExtResource("1_te65m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
