@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cbbtopbaffvyf"]
+[gd_scene load_steps=22 format=3 uid="uid://cbbtopbaffvyf"]
 
 [ext_resource type="Script" uid="uid://bp074ur3ivic5" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="1_sugp2"]
@@ -13,9 +13,38 @@
 [ext_resource type="Texture2D" uid="uid://bgjpxoox23jg" path="res://assets/areas/warehouse4.png" id="8_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="9_85g3d"]
-[ext_resource type="Texture2D" uid="uid://cd5vwwbcy3jyp" path="res://assets/areas/office.png" id="9_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://ddhn83k4pii75" path="res://assets/areas/officespritesheet.png" id="9_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="10_choun"]
 [ext_resource type="PackedScene" uid="uid://b4mvmg8ashyxr" path="res://scenes/bad guys/tiamat.tscn" id="12_jbj1t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muem4"]
+atlas = ExtResource("9_jbj1t")
+region = Rect2(0, 0, 275, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
+atlas = ExtResource("9_jbj1t")
+region = Rect2(275, 0, 275, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+atlas = ExtResource("9_jbj1t")
+region = Rect2(550, 0, 275, 168)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gqmmt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_muem4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp3eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ld40")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_85g3d"]
 particle_flag_disable_z = true
@@ -125,11 +154,11 @@ position = Vector2(575, 324)
 [node name="Office" type="Node2D" parent="."]
 position = Vector2(1152, 1301)
 
-[node name="Background" type="Sprite2D" parent="Office"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
 texture_filter = 1
-position = Vector2(573.714, 322.5)
-scale = Vector2(4.36905, 3.8631)
-texture = ExtResource("9_jkv2x")
+position = Vector2(575, 322.5)
+scale = Vector2(4.1818185, 3.8750005)
+sprite_frames = SubResource("SpriteFrames_gqmmt")
 
 [node name="OfficeView" type="Camera2D" parent="Office"]
 position = Vector2(575, 324)

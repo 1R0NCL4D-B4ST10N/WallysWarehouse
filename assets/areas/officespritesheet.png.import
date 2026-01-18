@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd5vwwbcy3jyp"
-path="res://.godot/imported/office.png-ba856ca4dd6bb1ec3c257fc5e42a7778.ctex"
+uid="uid://ddhn83k4pii75"
+path="res://.godot/imported/officespritesheet.png-d4ba14f8afc466be08838a8fee220b0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/areas/office.png"
-dest_files=["res://.godot/imported/office.png-ba856ca4dd6bb1ec3c257fc5e42a7778.ctex"]
+source_file="res://assets/areas/officespritesheet.png"
+dest_files=["res://.godot/imported/officespritesheet.png-d4ba14f8afc466be08838a8fee220b0c.ctex"]
 
 [params]
 

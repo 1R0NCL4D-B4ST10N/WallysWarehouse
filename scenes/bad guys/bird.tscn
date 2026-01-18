@@ -1,24 +1,38 @@
-[gd_scene load_steps=6 format=3 uid="uid://bgblsvqnd0lvv"]
+[gd_scene load_steps=8 format=3 uid="uid://bgblsvqnd0lvv"]
 
 [ext_resource type="Script" uid="uid://cguqgmgqnyb1u" path="res://scripts/bad guys/bird.gd" id="1_te65m"]
 [ext_resource type="Texture2D" uid="uid://dlmo5f7rpqhcn" path="res://assets/badguys/birdspritesheet.png" id="2_r3pbi"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_47dlv"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3pbi"]
 atlas = ExtResource("2_r3pbi")
-region = Rect2(0, 0, 130, 149)
+region = Rect2(2, 0, 262, 149)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2xisv"]
 atlas = ExtResource("2_r3pbi")
-region = Rect2(130, 0, 130, 149)
+region = Rect2(264, 0, 262, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47dlv"]
+atlas = ExtResource("2_r3pbi")
+region = Rect2(526, 0, 262, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1pq2"]
+atlas = ExtResource("2_r3pbi")
+region = Rect2(788, 0, 262, 149)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i1pq2"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_47dlv")
+"texture": SubResource("AtlasTexture_r3pbi")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2xisv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47dlv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1pq2")
 }],
 "loop": false,
 "name": &"default",
@@ -31,6 +45,8 @@ script = ExtResource("1_te65m")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_i1pq2")
+frame = 3
+frame_progress = 1.0
 
 [node name="BirdTimer" type="Timer" parent="."]
 wait_time = 5.0
