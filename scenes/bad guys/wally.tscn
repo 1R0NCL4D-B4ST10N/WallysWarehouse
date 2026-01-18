@@ -1,18 +1,86 @@
-[gd_scene load_steps=3 format=3 uid="uid://bga4uc81gqq52"]
+[gd_scene load_steps=13 format=3 uid="uid://bga4uc81gqq52"]
 
 [ext_resource type="Script" uid="uid://b0t16ifcmyt8x" path="res://scripts/bad guys/wally.gd" id="1_q5lgo"]
-[ext_resource type="Texture2D" uid="uid://d3o3u1j1p8ni3" path="res://icon.svg" id="2_o31dk"]
+[ext_resource type="Texture2D" uid="uid://7an1b4yxsbcw" path="res://assets/badguys/wallyspritesheet.png" id="2_o31dk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjp48"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(0, 0, 180, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tj1l6"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(180, 0, 180, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7drib"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(360, 0, 180, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w65mc"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(540, 0, 180, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrssc"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(720, 0, 180, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsdcb"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(900, 0, 180, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7n5l"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(1080, 0, 180, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwis6"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(1260, 0, 180, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sdwa"]
+atlas = ExtResource("2_o31dk")
+region = Rect2(1440, 0, 180, 168)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iw6yi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjp48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tj1l6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7drib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w65mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrssc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsdcb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7n5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwis6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sdwa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Wally" type="Node2D" groups=["wally"]]
 script = ExtResource("1_q5lgo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_iw6yi")
 
 [node name="WallyTimer" type="Timer" parent="."]
 wait_time = 2.97
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.471673, 0.21516, 0.0906508, 1)
-texture = ExtResource("2_o31dk")
 
 [connection signal="timeout" from="WallyTimer" to="." method="_on_wally_timer_timeout"]
