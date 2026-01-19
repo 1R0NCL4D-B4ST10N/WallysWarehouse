@@ -167,7 +167,7 @@ position = Vector2(1152, 1301)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
 texture_filter = 1
 position = Vector2(575, 322.5)
-scale = Vector2(4.1818185, 3.8750005)
+scale = Vector2(4.18182, 3.875)
 sprite_frames = SubResource("SpriteFrames_gqmmt")
 
 [node name="OfficeView" type="Camera2D" parent="Office"]
@@ -234,7 +234,7 @@ text = "Office"
 
 [node name="GenSmoke" type="GPUParticles2D" parent="Generator"]
 unique_name_in_owner = true
-position = Vector2(448.99997, 441.99997)
+position = Vector2(449, 442)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("13_muem4")
 process_material = SubResource("ParticleProcessMaterial_dp3eg")

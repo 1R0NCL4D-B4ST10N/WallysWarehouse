@@ -16,13 +16,12 @@ class_name BirdAI
 }
 
 @onready var attack_interval: Timer = $BirdTimer
+@onready var birdSprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var main := get_tree().current_scene
 
 var start_id := 4
 var position_id := 4
 var rng := RandomNumberGenerator.new()
-
-var can_move = [1,3,4,0] #can move through left side including at office
 
 #signal moved(enemy: EnemyAI, new_position: int)
 #signal attacked(enemy: EnemyAI)
@@ -32,6 +31,7 @@ func _ready():
 	position_id = start_id
 	position = get_tree().current_scene.cam_array[position_id].global_position
 	attack_interval.start()
+	handle_sprites(position_id)
 	
 
 
@@ -56,9 +56,28 @@ func move_forward() -> void:
 	position_id = options[rng.randi_range(0, options.size() -1)]
 	print(enemy_name + str(position_id) + str(options))
 	position = get_tree().current_scene.cam_array[position_id].global_position
+	handle_sprites(position_id)
 	#moved.emit(position_id)
 	
 	if position_id == 7:
 		print("got you!")
 		#attacked.emit(self)
-	
+
+func handle_sprites(position_id):
+	if (position_id == 3):
+		birdSprite.set_frame(1)
+		position.y += 105
+		position.x -= 25
+	elif (position_id == 4):
+		birdSprite.set_frame(0)
+		position.y += 125
+		position.x -= 25
+	elif (position_id == 7):
+		birdSprite.set_frame(3)
+		position.y += 100
+		position.x -= 30
+	else:
+		birdSprite.set_frame(2)
+		position.y += 110
+		position.x -= 240
+		
