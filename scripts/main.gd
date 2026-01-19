@@ -12,6 +12,7 @@ var lastCam := 0
 
 func _ready() -> void:
 	cam_array.get(7).make_current()
+	%GenSmoke.emitting = false
 
 func handle_cams(switch_index):
 	var chosen = cam_array.get(switch_index)

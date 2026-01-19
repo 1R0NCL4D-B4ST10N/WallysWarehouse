@@ -44,8 +44,10 @@ func is_watched() -> bool:
 func movement_opportunity() -> void:
 	var d := difficulty + (watched_mod if is_watched() else ignored_mod)
 	var x := rng.randi_range(0,20)
-	if x < d:
+	if x < d && !is_watched():
 		move_forward()
+	else:
+		pass
 
 func move_forward() -> void:
 	var options: Array = route.get(position_id, [])

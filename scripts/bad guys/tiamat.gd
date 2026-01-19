@@ -24,9 +24,12 @@ func tiamat_progression():
 			print(str(bird.attack_interval.get_wait_time()) + " " + str(intruder.attack_interval.get_wait_time()) + " " + str(wally.attack_interval.get_wait_time())) #+ " " + str(wizard.attack_interval))
 			is_broken = true
 			attack_interval.stop()
+			print("Ya snooze ya lose!")
+			%GenSmoke.emitting = true
 
 func tiamat_regress():
 	if (!is_broken):
+		print("Awwww shucks...")
 		stage-=1
 		tiamatSprite.set_frame(stage)
 

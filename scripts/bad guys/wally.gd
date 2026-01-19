@@ -7,8 +7,6 @@ class_name WallyAI
 
 @onready var attack_interval = $WallyTimer
 
-var can_move = [1,2,3,4,5,6,7,0] #can move throughout the warehouse normally
-var can_teleport = [1,2,3,5] #optional areas that he can teleport to
 var start_id = 1
 var position_id = 0
 var rng = RandomNumberGenerator.new()
