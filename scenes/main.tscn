@@ -191,6 +191,7 @@ offset_bottom = 624.0
 text = "Generator"
 
 [node name="LeftDoorButton" type="Button" parent="Office"]
+modulate = Color(1, 1, 1, 0)
 offset_left = 69.0
 offset_top = 56.0
 offset_right = 269.0
@@ -198,10 +199,11 @@ offset_bottom = 556.0
 action_mode = 0
 
 [node name="RightDoorButton" type="Button" parent="Office"]
-offset_left = 834.0
-offset_top = 56.0
-offset_right = 1034.0
-offset_bottom = 556.0
+modulate = Color(1, 1, 1, 0)
+offset_left = 873.0
+offset_top = 54.0
+offset_right = 1073.0
+offset_bottom = 554.0
 action_mode = 0
 
 [node name="Generator" type="Node2D" parent="."]
@@ -251,6 +253,7 @@ text = "Office"
 
 [node name="GenSmoke" type="GPUParticles2D" parent="Generator"]
 unique_name_in_owner = true
+visibility_layer = 0
 position = Vector2(449, 442)
 scale = Vector2(0.1, 0.1)
 amount = 100
