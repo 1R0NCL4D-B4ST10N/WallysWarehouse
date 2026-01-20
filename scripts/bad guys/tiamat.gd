@@ -30,8 +30,11 @@ func tiamat_progression():
 func tiamat_regress():
 	if (!is_broken):
 		print("Awwww shucks...")
-		stage-=1
+		if stage > 0:
+			stage-=1
 		tiamatSprite.set_frame(stage)
+		attack_interval.stop()
+		attack_interval.start()
 
 
 func _on_tiamat_timer_timeout() -> void:

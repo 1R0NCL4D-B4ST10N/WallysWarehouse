@@ -3,12 +3,11 @@ class_name WallyAI
 
 @export var enemy_name := "Wally"
 @export var difficulty := 1
-@export var start_room: int = 1
+@export var start_id: int = 1
 
 @onready var attack_interval = $WallyTimer
 @onready var wallySprite: AnimatedSprite2D = $AnimatedSprite2D
 
-var start_id = 1
 var position_id = 1
 var rng = RandomNumberGenerator.new()
 

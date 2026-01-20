@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cbbtopbaffvyf"]
+[gd_scene load_steps=25 format=3 uid="uid://cbbtopbaffvyf"]
 
 [ext_resource type="Script" uid="uid://bp074ur3ivic5" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="1_sugp2"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bgjpxoox23jg" path="res://assets/areas/warehouse4.png" id="8_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="9_85g3d"]
+[ext_resource type="Script" uid="uid://3fjo1pjfvolr" path="res://scripts/office.gd" id="9_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://ddhn83k4pii75" path="res://assets/areas/officespritesheet.png" id="9_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="10_choun"]
 [ext_resource type="PackedScene" uid="uid://b4mvmg8ashyxr" path="res://scenes/bad guys/tiamat.tscn" id="12_jbj1t"]
@@ -164,6 +165,7 @@ position = Vector2(575, 324)
 
 [node name="Office" type="Node2D" parent="."]
 position = Vector2(1152, 1301)
+script = ExtResource("9_dp3eg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
 texture_filter = 1
@@ -187,6 +189,20 @@ offset_top = 574.0
 offset_right = 864.0
 offset_bottom = 624.0
 text = "Generator"
+
+[node name="LeftDoorButton" type="Button" parent="Office"]
+offset_left = 69.0
+offset_top = 56.0
+offset_right = 269.0
+offset_bottom = 556.0
+action_mode = 0
+
+[node name="RightDoorButton" type="Button" parent="Office"]
+offset_left = 834.0
+offset_top = 56.0
+offset_right = 1034.0
+offset_bottom = 556.0
+action_mode = 0
 
 [node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
@@ -253,6 +269,10 @@ offset_right = -1.0
 
 [connection signal="pressed" from="Office/CameraButton" to="." method="_on_camera_button_pressed"]
 [connection signal="pressed" from="Office/GeneratorButton" to="." method="_on_generator_button_pressed"]
+[connection signal="button_down" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_down"]
+[connection signal="button_up" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_up"]
+[connection signal="button_down" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_down"]
+[connection signal="button_up" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_up"]
 [connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]

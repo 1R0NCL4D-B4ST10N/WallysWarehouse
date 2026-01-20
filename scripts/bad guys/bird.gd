@@ -2,8 +2,8 @@ extends Node2D
 class_name BirdAI
 
 @export var enemy_name := "The Bird"
-@export var difficulty := 7
-@export var start_room: int = 4
+@export var difficulty := 1
+@export var start_id: int = 4
 @export var watched_mod: int = -4
 @export var ignored_mod: int = 4
 
@@ -19,7 +19,6 @@ class_name BirdAI
 @onready var birdSprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var main := get_tree().current_scene
 
-var start_id := 4
 var position_id := 4
 var rng := RandomNumberGenerator.new()
 
@@ -33,7 +32,6 @@ func _ready():
 	attack_interval.start()
 	handle_sprites(position_id)
 	
-
 
 func _on_bird_timer_timeout() -> void:
 	movement_opportunity()

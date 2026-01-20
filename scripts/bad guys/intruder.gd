@@ -2,8 +2,8 @@ extends Node2D
 class_name IntruderAI
 
 @export var enemy_name := "The Intruder"
-@export var difficulty := 7
-@export var start_room: int = 6
+@export var difficulty := 1
+@export var start_id: int = 6
 
 @onready var attack_interval = $IntruderTimer
 @onready var intruderSprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -19,8 +19,7 @@ class_name IntruderAI
 	7 : []
 }
 
-var start_id = 6
-var position_id := 6
+var position_id := 0
 var rng := RandomNumberGenerator.new()
 
 @onready var main := get_tree().current_scene
