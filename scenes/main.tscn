@@ -253,7 +253,10 @@ text = "Office"
 unique_name_in_owner = true
 position = Vector2(449, 442)
 scale = Vector2(0.1, 0.1)
+amount = 100
 texture = ExtResource("13_muem4")
+explosiveness = 0.23
+randomness = 0.8
 process_material = SubResource("ParticleProcessMaterial_dp3eg")
 
 [node name="CameraOverlay" parent="." instance=ExtResource("2_jyhfs")]
