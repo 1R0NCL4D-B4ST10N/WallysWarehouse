@@ -15,33 +15,33 @@
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="9_85g3d"]
 [ext_resource type="Script" uid="uid://3fjo1pjfvolr" path="res://scripts/office.gd" id="9_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://ddhn83k4pii75" path="res://assets/areas/officespritesheet.png" id="9_jbj1t"]
-[ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scripts/wally.tscn" id="10_choun"]
 [ext_resource type="PackedScene" uid="uid://b4mvmg8ashyxr" path="res://scenes/bad guys/tiamat.tscn" id="12_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://636f7q423tb4" path="res://assets/fire2.png" id="13_muem4"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_muem4"]
-atlas = ExtResource("9_jbj1t")
-region = Rect2(0, 0, 275, 168)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
 atlas = ExtResource("9_jbj1t")
-region = Rect2(275, 0, 275, 168)
+region = Rect2(0, 0, 263, 168)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
 atlas = ExtResource("9_jbj1t")
-region = Rect2(550, 0, 275, 168)
+region = Rect2(263, 0, 263, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqmmt"]
+atlas = ExtResource("9_jbj1t")
+region = Rect2(526, 0, 263, 168)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gqmmt"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_muem4")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_dp3eg")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0ld40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqmmt")
 }],
 "loop": true,
 "name": &"default",
@@ -170,7 +170,7 @@ script = ExtResource("9_dp3eg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
 texture_filter = 1
 position = Vector2(575, 322.5)
-scale = Vector2(4.18182, 3.875)
+scale = Vector2(4.380228, 3.875)
 sprite_frames = SubResource("SpriteFrames_gqmmt")
 
 [node name="OfficeView" type="Camera2D" parent="Office"]
@@ -270,6 +270,8 @@ offset_right = -1.0
 
 [node name="Wally" parent="." instance=ExtResource("10_choun")]
 
+[connection signal="left_door_closed" from="Office" to="Bird" method="_on_office_left_door_closed"]
+[connection signal="right_door_closed" from="Office" to="Intruder" method="_on_office_right_door_closed"]
 [connection signal="pressed" from="Office/CameraButton" to="." method="_on_camera_button_pressed"]
 [connection signal="pressed" from="Office/GeneratorButton" to="." method="_on_generator_button_pressed"]
 [connection signal="button_down" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_down"]

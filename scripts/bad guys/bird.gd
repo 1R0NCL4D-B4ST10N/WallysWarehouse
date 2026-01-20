@@ -9,9 +9,9 @@ class_name BirdAI
 
 
 @export var route := {
-	4 : [3, 4],
-	3 : [3, 4, 0, 7],
-	0 : [3, 0],
+	4 : [3,4],
+	3 : [3,4, 0, 7],
+	0 : [3,0],
 	7 : []
 }
 
@@ -21,6 +21,7 @@ class_name BirdAI
 
 var position_id := 4
 var rng := RandomNumberGenerator.new()
+var isClosed = false
 
 #signal moved(enemy: EnemyAI, new_position: int)
 #signal attacked(enemy: EnemyAI)
@@ -42,7 +43,12 @@ func is_watched() -> bool:
 func movement_opportunity() -> void:
 	var d := difficulty + (watched_mod if is_watched() else ignored_mod)
 	var x := rng.randi_range(0,20)
-	if x < d && !is_watched():
+	if (position_id == 3 && isClosed == true):
+		position_id = 4
+		position = get_tree().current_scene.cam_array[position_id].global_position
+		handle_sprites(position_id)
+		print("Bird is blocked!")
+	elif x < d && !is_watched():
 		move_forward()
 	else:
 		pass
@@ -79,3 +85,7 @@ func handle_sprites(position_id):
 		position.y += 110
 		position.x -= 240
 		
+
+
+func _on_office_left_door_closed(doorState):
+	isClosed = doorState

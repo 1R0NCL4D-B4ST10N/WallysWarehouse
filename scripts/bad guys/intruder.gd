@@ -8,6 +8,8 @@ class_name IntruderAI
 @onready var attack_interval = $IntruderTimer
 @onready var intruderSprite: AnimatedSprite2D = $AnimatedSprite2D
 
+var isClosed = false
+
 @export var route := {
 	#0 : [3, 7],
 	#1 : [4, 6, 1],
@@ -38,8 +40,15 @@ func _on_intruder_timer_timeout() -> void:
 func movement_opportunity() -> void:
 	var d := difficulty
 	var x := rng.randi_range(0,20)
-	if x < d:
+	if (position_id == 5 && isClosed == true):
+		position_id = 6
+		position = get_tree().current_scene.cam_array[position_id].global_position
+		handle_sprites(position_id)
+		print("Intruder is blocked!")
+	elif x < d:
 		move_forward()
+	else:
+		pass
 
 func move_forward() -> void:
 	var options: Array = route.get(position_id, [])
@@ -75,3 +84,7 @@ func handle_sprites(position_id):
 		scale = Vector2(4.5,4.5)
 		position.y += 15
 		position.x += 210
+
+
+func _on_office_right_door_closed(doorState):
+	isClosed = doorState
