@@ -253,7 +253,6 @@ text = "Office"
 
 [node name="GenSmoke" type="GPUParticles2D" parent="Generator"]
 unique_name_in_owner = true
-visibility_layer = 0
 position = Vector2(449, 442)
 scale = Vector2(0.1, 0.1)
 amount = 100
