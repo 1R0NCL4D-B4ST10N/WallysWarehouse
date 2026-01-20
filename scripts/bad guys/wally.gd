@@ -3,12 +3,13 @@ class_name WallyAI
 
 @export var enemy_name := "Wally"
 @export var difficulty := 1
-@export var start_room: int = 6
+@export var start_room: int = 1
 
 @onready var attack_interval = $WallyTimer
+@onready var wallySprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var start_id = 1
-var position_id = 0
+var position_id = 1
 var rng = RandomNumberGenerator.new()
 
 func _ready():
@@ -16,6 +17,7 @@ func _ready():
 	position_id = start_id
 	position = get_tree().current_scene.cam_array[position_id].global_position
 	attack_interval.start()
+	handle_sprites(position_id)
 
 func _on_wally_timer_timeout() -> void:
 	movement_opportunity()
@@ -31,7 +33,57 @@ func move_forward() -> void:
 	print(enemy_name + str(position_id))
 	position = get_tree().current_scene.cam_array[position_id].global_position
 	#moved.emit(position_id)
-	
+	handle_sprites(position_id)
 	if position_id == 7:
 		print("got you!")
 		#attacked.emit(self)
+
+#NOTICE: This function will need to be replaced with something more simple
+#it would be way easier in terms of scaling if we didnt have all of these ifs
+#ALSO: since wally's tasks arent implemented yet, he can just teleport into
+#the office and kill you, which is kind of lame--but that's a problem for a 
+#later date.
+
+func handle_sprites(position_id):
+	wallySprite.flip_h = false
+	if (position_id == 1):
+		wallySprite.set_frame(0)
+		scale = Vector2(2.75,2.75)
+		position.y += 150
+	elif (position_id == 6):
+		wallySprite.set_frame(4)
+		scale = Vector2(2.75,2.75)
+		position.y += 100
+		position.x += 200
+		wallySprite.flip_h = true
+	elif (position_id == 4):
+		wallySprite.set_frame(1)
+		scale = Vector2(2.75,2.75)
+		position.y += 100
+		position.x += 435
+		wallySprite.flip_h = true
+	elif (position_id == 5):
+		wallySprite.set_frame(5)
+		scale = Vector2(5,5)
+		position.y += 147
+		position.x += 525
+	elif (position_id == 3):
+		wallySprite.set_frame(6)
+		scale = Vector2(4,4)
+		position.y += 185
+		position.x += 240
+	elif (position_id == 0):
+		wallySprite.set_frame(2)
+		scale = Vector2(4,4)
+		position.y += 100
+		position.x += 100
+	elif (position_id == 2):
+		wallySprite.set_frame(3)
+		scale = Vector2(4.5,4.5)
+		position.y += 0
+		position.x -= 195
+	else:
+		wallySprite.set_frame(8)
+		scale = Vector2(4,4)
+		position.y += 100
+		position.x -= 25

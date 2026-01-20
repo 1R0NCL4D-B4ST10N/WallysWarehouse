@@ -11,7 +11,7 @@ class_name BirdAI
 @export var route := {
 	4 : [3, 4],
 	3 : [3, 4, 0, 7],
-	0 : [3, 7],
+	0 : [3, 0],
 	7 : []
 }
 
@@ -66,8 +66,8 @@ func move_forward() -> void:
 func handle_sprites(position_id):
 	if (position_id == 3):
 		birdSprite.set_frame(1)
-		position.y += 105
-		position.x -= 25
+		position.y += 106
+		position.x -= 70
 	elif (position_id == 4):
 		birdSprite.set_frame(0)
 		position.y += 125
