@@ -10,6 +10,8 @@ class_name WallyAI
 @onready var wallySprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var position_id = 1
+var past_pos = 1
+var has_got_you = false
 var rng = RandomNumberGenerator.new()
 
 func _ready():
@@ -30,14 +32,18 @@ func movement_opportunity() -> void:
 		move_forward()
 		
 func move_forward() -> void:
-	position_id = rng.randi_range(0, 7)
-	print(enemy_name + str(position_id))
-	position = get_tree().current_scene.cam_array[position_id].global_position
-	#moved.emit(position_id)
-	handle_sprites(position_id)
-	if position_id == 7:
+	if (!has_got_you):
+		while (past_pos == position_id):
+			position_id = rng.randi_range(0, 7)
+		print(enemy_name + str(position_id))
+		position = get_tree().current_scene.cam_array[position_id].global_position
+		#moved.emit(position_id)
+		handle_sprites(position_id)
+	if position_id == 7 && !has_got_you:
 		print("got you!")
+		has_got_you = true
 		#attacked.emit(self)
+	past_pos = position_id
 
 #NOTICE: This function will need to be replaced with something more simple
 #it would be way easier in terms of scaling if we didnt have all of these ifs

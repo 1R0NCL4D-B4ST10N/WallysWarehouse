@@ -170,7 +170,7 @@ script = ExtResource("9_eiy71")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
 texture_filter = 1
 position = Vector2(575, 322.5)
-scale = Vector2(4.380228, 3.875)
+scale = Vector2(4.38023, 3.875)
 sprite_frames = SubResource("SpriteFrames_gqmmt")
 
 [node name="OfficeView" type="Camera2D" parent="Office"]
