@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="wallywarehouse"
-run/main_scene="uid://cbbtopbaffvyf"
-config/features=PackedStringArray("4.4", "Forward Plus")
+run/main_scene="uid://0fdx6cqhpmyg"
+config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
