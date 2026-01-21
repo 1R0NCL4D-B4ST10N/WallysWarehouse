@@ -82,6 +82,6 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_iw6yi")
 
 [node name="WallyTimer" type="Timer" parent="."]
-wait_time = 2.97
+wait_time = 3.0
 
 [connection signal="timeout" from="WallyTimer" to="." method="_on_wally_timer_timeout"]

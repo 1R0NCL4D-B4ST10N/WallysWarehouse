@@ -58,6 +58,7 @@ script = ExtResource("1_bg3o8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
+position = Vector2(-72, -1)
 sprite_frames = SubResource("SpriteFrames_36gr2")
 
 [node name="TiamatTimer" type="Timer" parent="."]

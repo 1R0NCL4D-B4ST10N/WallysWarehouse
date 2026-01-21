@@ -4,8 +4,8 @@ class_name BirdAI
 @export var enemy_name := "The Bird"
 @export var difficulty := 1
 @export var start_id: int = 4
-@export var watched_mod: int = -4
 @export var ignored_mod: int = 4
+@export var time: float = 5.0
 
 
 @export var route := {
@@ -30,6 +30,7 @@ func _ready():
 	rng.randomize()
 	position_id = start_id
 	position = get_tree().current_scene.cam_array[position_id].global_position
+	attack_interval.wait_time = time
 	attack_interval.start()
 	handle_sprites(position_id)
 	
@@ -41,7 +42,7 @@ func is_watched() -> bool:
 	return int(main.cam_id) == position_id
 	
 func movement_opportunity() -> void:
-	var d := difficulty + (watched_mod if is_watched() else ignored_mod)
+	var d := difficulty + (ignored_mod if !is_watched() else 0)
 	var x := rng.randi_range(0,20)
 	if (position_id == 3 && isClosed == true):
 		position_id = 4

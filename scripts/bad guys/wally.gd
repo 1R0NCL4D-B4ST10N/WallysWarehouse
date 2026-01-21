@@ -4,6 +4,7 @@ class_name WallyAI
 @export var enemy_name := "Wally"
 @export var difficulty := 1
 @export var start_id: int = 1
+@export var time: float = 3.0
 
 @onready var attack_interval = $WallyTimer
 @onready var wallySprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -15,6 +16,7 @@ func _ready():
 	rng.randomize()
 	position_id = start_id
 	position = get_tree().current_scene.cam_array[position_id].global_position
+	attack_interval.wait_time = time
 	attack_interval.start()
 	handle_sprites(position_id)
 

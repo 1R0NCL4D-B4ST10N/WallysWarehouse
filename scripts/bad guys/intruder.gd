@@ -4,6 +4,7 @@ class_name IntruderAI
 @export var enemy_name := "The Intruder"
 @export var difficulty := 1
 @export var start_id: int = 6
+@export var time: float = 5.0
 
 @onready var attack_interval = $IntruderTimer
 @onready var intruderSprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -30,6 +31,7 @@ func _ready():
 	rng.randomize()
 	position_id = start_id
 	position = get_tree().current_scene.cam_array[position_id].global_position
+	attack_interval.wait_time = time
 	attack_interval.start()
 	handle_sprites(position_id)
 
