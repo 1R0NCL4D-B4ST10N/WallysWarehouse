@@ -53,7 +53,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Tiamat" type="Node2D"]
+[node name="Tiamat" type="Node2D" groups=["tiamat"]]
 script = ExtResource("1_bg3o8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

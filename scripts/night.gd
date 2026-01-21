@@ -1,10 +1,9 @@
 extends Node2D
 
 @export var cam_array : Array[Camera2D]=[]
-
 @export var cameraOverlay := Control
+@export var enemies : Array[Node2D]=[]
 
-@onready var tiamat: Node2D = $Generator/Tiamat
 
 
 var cam_id := 0
@@ -30,6 +29,7 @@ func _on_camera_overlay_switch_cameras(int: Variant) -> void:
 
 
 func _on_flash_button_pressed() -> void:
+	var tiamat = get_tree().get_first_node_in_group("tiamat")
 	tiamat.tiamat_regress()
 
 

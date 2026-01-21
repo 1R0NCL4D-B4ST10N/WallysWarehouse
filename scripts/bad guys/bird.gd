@@ -4,7 +4,7 @@ class_name BirdAI
 @export var enemy_name := "The Bird"
 @export var difficulty := 1
 @export var start_id: int = 4
-@export var ignored_mod: int = 4
+@export var ignored_mod: int = 2
 @export var time: float = 5.0
 
 
