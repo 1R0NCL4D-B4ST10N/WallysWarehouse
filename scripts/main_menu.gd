@@ -1,12 +1,5 @@
 extends Node2D
 
-@onready var continue_game: Button = $Continue
-@onready var tutorial: CheckButton = $Tutorial
-@onready var new_game: Button = $NewGame
-@onready var options: Button = $Options
-@onready var quit: Button = $Quit
-@onready var back: Button = $Back
-
 var tutorialBool: bool = true
 var currentNight: int = 1
 
@@ -32,12 +25,12 @@ func _on_new_game_pressed() -> void:
 
 
 func _on_options_pressed() -> void:
-	continue_game.visible = false
-	new_game.visible = false
-	options.visible = false
-	quit.visible = false
-	tutorial.visible = true
-	back.visible = true
+	%ContinueGame.visible = false
+	%NewGame.visible = false
+	%Options.visible = false
+	%Quit.visible = false
+	%Tutorial.visible = true
+	%Back.visible = true
 
 
 func _on_quit_pressed() -> void:
@@ -45,12 +38,12 @@ func _on_quit_pressed() -> void:
 
 
 func _on_back_pressed() -> void:
-	continue_game.visible = true
-	new_game.visible = true
-	options.visible = true
-	quit.visible = true
-	tutorial.visible = false
-	back.visible = false
+	%ContinueGame.visible = true
+	%NewGame.visible = true
+	%Options.visible = true
+	%Quit.visible = true
+	%Tutorial.visible = false
+	%Back.visible = false
 
 
 func _on_tutorial_toggled(toggled_on: bool) -> void:
