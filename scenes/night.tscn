@@ -219,6 +219,7 @@ texture = ExtResource("11_4orbg")
 [node name="Generator" type="Sprite2D" parent="Generator"]
 light_mask = 2
 visibility_layer = 3
+z_index = 20
 texture_filter = 1
 position = Vector2(601, 515)
 scale = Vector2(3.39806, 4.08889)
@@ -275,6 +276,7 @@ scale = Vector2(2.5, 2.5)
 
 [node name="Wally" parent="." instance=ExtResource("18_t5mjf")]
 
+[connection signal="player_in_generator" from="." to="Tiamat" method="_on_night_player_in_generator"]
 [connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]
 [connection signal="generatorTravel" from="Office" to="." method="_on_office_generator_travel"]
 [connection signal="left_door_closed" from="Office" to="Bird" method="_on_office_left_door_closed"]

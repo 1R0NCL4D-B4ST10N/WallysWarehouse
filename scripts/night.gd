@@ -4,7 +4,7 @@ extends Node2D
 @export var cameraOverlay := Control
 @export var enemies : Array[Node2D]=[]
 
-
+signal player_in_generator(state : bool)
 
 var cam_id := 0
 var lastCam := 0
@@ -35,6 +35,7 @@ func _on_flash_button_pressed() -> void:
 
 func _on_office_button_pressed() -> void:
 	cam_array.get(7).make_current()
+	player_in_generator.emit(false)
 
 
 func _on_office_camera_opened() -> void:
@@ -46,3 +47,4 @@ func _on_office_camera_opened() -> void:
 
 func _on_office_generator_travel() -> void:
 	cam_array.get(8).make_current()
+	player_in_generator.emit(true)

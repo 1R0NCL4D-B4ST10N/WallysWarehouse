@@ -2,17 +2,19 @@ extends Node2D
 
 @export var enemy_name = "Tiamat"
 @export var difficulty: int = 1
-@export var time: float = 15.0
+@export var time: float = 5
 
 @onready var attack_interval = $TiamatTimer
 @onready var bird = get_tree().get_first_node_in_group("bird")
 @onready var intruder = get_tree().get_first_node_in_group("intruder")
 @onready var wally = get_tree().get_first_node_in_group("wally")
-@onready var tiamatSprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var tiamatSprite: AnimatedSprite2D = $Stages
+@onready var tiamat_jumpscare: Sprite2D = $Jumpscare
 
 var stage = 0	#progress through stages to attack generator/player
 var rng := RandomNumberGenerator.new()
 var is_broken = false
+var player_in_room = false
 
 func _ready() -> void:
 	attack_interval.wait_time = time
@@ -36,16 +38,12 @@ func tiamat_progression():
 			print("Ya snooze ya lose!")
 			%GenSmoke.emitting = true
 	elif (difficulty > 0):
-		movement_opportunity()
+		attack_check()
 
-func movement_opportunity() -> void:
-	var d := difficulty
-	var x := rng.randi_range(0,20)
-	if x < d:
-		position = get_tree().current_scene.cam_array[7].global_position
-		handle_sprites(6)
-	else:
-		pass
+func attack_check() -> void:
+	if (player_in_room):
+		tiamat_jumpscare.visible = true
+		print("Tiamat got you!")
 	
 	
 func tiamat_regress():
@@ -61,5 +59,5 @@ func tiamat_regress():
 func _on_tiamat_timer_timeout() -> void:
 	tiamat_progression()
 
-func handle_sprites(frame):
-	pass
+func _on_night_player_in_generator(state: bool) -> void:
+	player_in_room = state
