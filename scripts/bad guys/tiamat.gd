@@ -16,6 +16,8 @@ var rng := RandomNumberGenerator.new()
 var is_broken = false
 var player_in_room = false
 
+signal attacked
+
 func _ready() -> void:
 	attack_interval.wait_time = time
 	attack_interval.start()
@@ -44,6 +46,7 @@ func attack_check() -> void:
 	if (player_in_room):
 		tiamat_jumpscare.visible = true
 		print("Tiamat got you!")
+		attacked.emit()
 	
 	
 func tiamat_regress():

@@ -9,6 +9,8 @@ class_name IntruderAI
 @onready var attack_interval = $IntruderTimer
 @onready var intruderSprite: AnimatedSprite2D = $AnimatedSprite2D
 
+signal attacked
+
 var isClosed = false
 
 @export var route := {
@@ -63,7 +65,7 @@ func move_forward() -> void:
 	handle_sprites(position_id)
 	if position_id == 7:
 		print("got you!")
-		#attacked.emit(self)
+		attacked.emit()
 		
 func handle_sprites(position_id):
 	if (position_id == 6):

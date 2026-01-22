@@ -19,7 +19,6 @@ func _ready() -> void:
 	tutorialBool = SaveLoad.SaveFileData.tutorial
 	tutorial_button.set_pressed_no_signal(SaveLoad.SaveFileData.tutorial)
 	currentNight = SaveLoad.SaveFileData.night
-
 	
 	print(tutorialBool)
 	print(volume)
