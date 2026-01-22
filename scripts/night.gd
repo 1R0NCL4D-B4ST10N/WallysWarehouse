@@ -8,11 +8,9 @@ signal player_in_generator(state : bool)
 
 var cam_id := 0
 var lastCam := 0
-var night := 0
 
 func _ready() -> void:
 	cam_array.get(7).make_current()
-	night = SaveLoad.SaveFileData.night
 	%GenSmoke.emitting = false
 
 func handle_cams(switch_index):
@@ -53,5 +51,6 @@ func _on_office_generator_travel() -> void:
 
 
 func _on_timer_timeout() -> void:
-	night += 1
+	SaveLoad.SaveFileData.night += 1
+	SaveLoad._save()
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")

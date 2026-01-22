@@ -19,20 +19,23 @@ func _ready() -> void:
 	tutorialBool = SaveLoad.SaveFileData.tutorial
 	tutorial_button.set_pressed_no_signal(SaveLoad.SaveFileData.tutorial)
 	currentNight = SaveLoad.SaveFileData.night
-	Engine.time_scale = 5
+
 	
-	print()
 	print(tutorialBool)
 	print(volume)
+	print(currentNight)
 
 
 
 func _on_continue_game_pressed() -> void:
+	currentNight = SaveLoad.SaveFileData.night
 	get_tree().change_scene_to_packed(nightArray[currentNight])
 
 
 func _on_new_game_pressed() -> void:
 	currentNight = 0
+	SaveLoad.SaveFileData.night = 0
+	SaveLoad._save()
 	get_tree().change_scene_to_packed(nightArray[currentNight])
 
 
