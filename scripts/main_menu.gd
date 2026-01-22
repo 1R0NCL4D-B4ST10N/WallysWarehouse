@@ -1,12 +1,23 @@
 extends Node2D
 
 var tutorialBool: bool = true
+var volume: float = 100.0
 var currentNight: int = 1
+
+@onready var tutorial_button: CheckButton = $Tutorial
+@onready var volume_slider: HSlider = $Volume
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	SaveLoad._load()
+	volume = SaveLoad.SaveFileData.volume
+	volume_slider.value = SaveLoad.SaveFileData.volume
+	tutorialBool = SaveLoad.SaveFileData.tutorial
+	tutorial_button.set_pressed_no_signal(SaveLoad.SaveFileData.tutorial)
+	
+	print(tutorialBool)
+	print(volume)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -31,6 +42,8 @@ func _on_options_pressed() -> void:
 	%Quit.visible = false
 	%Tutorial.visible = true
 	%Back.visible = true
+	%Volume.visible = true
+	%VolumeLabel.visible = true
 
 
 func _on_quit_pressed() -> void:
@@ -44,10 +57,18 @@ func _on_back_pressed() -> void:
 	%Quit.visible = true
 	%Tutorial.visible = false
 	%Back.visible = false
-
+	%Volume.visible = false
+	%VolumeLabel.visible = false
 
 func _on_tutorial_toggled(toggled_on: bool) -> void:
 	if (toggled_on):
 		tutorialBool = true
 	else:
 		tutorialBool = false
+	SaveLoad.SaveFileData.tutorial = tutorialBool
+	SaveLoad._save()
+
+func _on_volume_value_changed(value: float) -> void:
+	volume = value
+	SaveLoad.SaveFileData.volume = volume
+	SaveLoad._save()
