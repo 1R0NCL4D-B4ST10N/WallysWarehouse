@@ -284,4 +284,5 @@ autostart = true
 [connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]
+[connection signal="attacked" from="Bird" to="." method="_on_bird_attacked"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

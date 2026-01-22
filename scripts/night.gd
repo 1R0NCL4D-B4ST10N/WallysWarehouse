@@ -54,3 +54,15 @@ func _on_timer_timeout() -> void:
 	SaveLoad.SaveFileData.night += 1
 	SaveLoad._save()
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
+
+
+func _on_intruder_attacked() -> void:
+	cam_array.get(7).make_current()
+	await get_tree().create_timer(3)
+	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
+
+
+func _on_bird_attacked() -> void:
+	cam_array.get(7).make_current()
+	await get_tree().create_timer(3)
+	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")

@@ -19,6 +19,8 @@ class_name BirdAI
 @onready var birdSprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var main := get_tree().current_scene
 
+signal attacked
+
 var position_id := 4
 var rng := RandomNumberGenerator.new()
 var isClosed = false
@@ -66,7 +68,7 @@ func move_forward() -> void:
 	
 	if position_id == 7:
 		print("got you!")
-		#attacked.emit(self)
+		attacked.emit()
 
 func handle_sprites(position_id):
 	if (position_id == 3):

@@ -71,10 +71,10 @@ initial_velocity_min = 658.82
 initial_velocity_max = 876.47
 gravity = Vector3(0, 0, 0)
 
-[node name="Night" type="Node2D"]
-visible = false
+[node name="Night" type="Node2D" node_paths=PackedStringArray("cam_array")]
 z_index = -50
 script = ExtResource("1_aepw5")
+cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
 
 [node name="Pantry" type="Node2D" parent="."]
 
@@ -289,4 +289,7 @@ autostart = true
 [connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]
+[connection signal="attacked" from="Tiamat" to="." method="_on_tiamat_attacked"]
+[connection signal="attacked" from="Bird" to="." method="_on_bird_attacked"]
+[connection signal="attacked" from="Intruder" to="." method="_on_intruder_attacked"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
