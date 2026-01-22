@@ -2,7 +2,7 @@ extends Node2D
 
 @export var enemy_name = "Tiamat"
 @export var difficulty: int = 1
-@export var time: float = 5
+@export var time: float = 15.0
 
 @onready var attack_interval = $TiamatTimer
 @onready var bird = get_tree().get_first_node_in_group("bird")
