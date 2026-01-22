@@ -1,0 +1,282 @@
+[gd_scene load_steps=23 format=3 uid="uid://chh7en34jl565"]
+
+[ext_resource type="Script" uid="uid://ygi3snq20fvs" path="res://scripts/night.gd" id="1_par8p"]
+[ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="2_07ayf"]
+[ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/areas/janitorcloset.png" id="3_qnba0"]
+[ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/areas/bathroom.png" id="4_te77x"]
+[ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/areas/warehouse1.png" id="5_dq75t"]
+[ext_resource type="Texture2D" uid="uid://bj8o4q8vvwm4k" path="res://assets/areas/warehouse2.png" id="6_qnbs5"]
+[ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/areas/warehouse3.png" id="7_pychg"]
+[ext_resource type="Texture2D" uid="uid://bgjpxoox23jg" path="res://assets/areas/warehouse4.png" id="8_dmflr"]
+[ext_resource type="Script" uid="uid://3fjo1pjfvolr" path="res://scripts/office.gd" id="9_6tetu"]
+[ext_resource type="Texture2D" uid="uid://ddhn83k4pii75" path="res://assets/areas/officespritesheet.png" id="10_saprx"]
+[ext_resource type="Texture2D" uid="uid://bdichdn5mi0qi" path="res://assets/areas/generatorroom.png" id="11_j10o5"]
+[ext_resource type="Texture2D" uid="uid://hbl2mu5xb4q0" path="res://assets/misc/generator.png" id="12_eu8ls"]
+[ext_resource type="Texture2D" uid="uid://636f7q423tb4" path="res://assets/fire2.png" id="13_mponr"]
+[ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="14_fbpcx"]
+[ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="16_ouyao"]
+[ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="17_605bi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
+atlas = ExtResource("10_saprx")
+region = Rect2(0, 0, 263, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+atlas = ExtResource("10_saprx")
+region = Rect2(263, 0, 263, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqmmt"]
+atlas = ExtResource("10_saprx")
+region = Rect2(526, 0, 263, 168)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gqmmt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp3eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ld40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqmmt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_85g3d"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(5, 5, 5)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+initial_velocity_min = -200.0
+initial_velocity_max = -50.0
+gravity = Vector3(0, 98, 0)
+scale_min = 4.0
+scale_max = 4.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dp3eg"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 33.889
+initial_velocity_min = 658.82
+initial_velocity_max = 876.47
+gravity = Vector3(0, 0, 0)
+
+[node name="Night" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
+z_index = -50
+script = ExtResource("1_par8p")
+cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
+cameraOverlay = NodePath("CameraOverlay")
+
+[node name="Pantry" type="Node2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="Pantry"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("2_07ayf")
+
+[node name="PantryCam" type="Camera2D" parent="Pantry"]
+position = Vector2(575, 324)
+
+[node name="Closet" type="Node2D" parent="."]
+position = Vector2(1153, 1)
+
+[node name="Background" type="Sprite2D" parent="Closet"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("3_qnba0")
+
+[node name="ClosetCam" type="Camera2D" parent="Closet"]
+position = Vector2(575, 324)
+
+[node name="Bathroom" type="Node2D" parent="."]
+position = Vector2(2306, 1)
+
+[node name="Background" type="Sprite2D" parent="Bathroom"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("4_te77x")
+
+[node name="BathCam" type="Camera2D" parent="Bathroom"]
+position = Vector2(575, 324)
+
+[node name="Warehouse1" type="Node2D" parent="."]
+position = Vector2(0, 650)
+
+[node name="Background" type="Sprite2D" parent="Warehouse1"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("5_dq75t")
+
+[node name="Ware1Cam" type="Camera2D" parent="Warehouse1"]
+position = Vector2(575, 324)
+
+[node name="Warehouse2" type="Node2D" parent="."]
+position = Vector2(1153, 650)
+
+[node name="Background" type="Sprite2D" parent="Warehouse2"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("6_qnbs5")
+flip_h = true
+
+[node name="Ware2Cam" type="Camera2D" parent="Warehouse2"]
+position = Vector2(575, 324)
+
+[node name="Warehouse3" type="Node2D" parent="."]
+position = Vector2(2306, 651)
+
+[node name="Background" type="Sprite2D" parent="Warehouse3"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("7_pychg")
+
+[node name="Ware3Cam" type="Camera2D" parent="Warehouse3"]
+position = Vector2(575, 324)
+
+[node name="Warehouse4" type="Node2D" parent="."]
+position = Vector2(0, 1301)
+
+[node name="Background" type="Sprite2D" parent="Warehouse4"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("8_dmflr")
+flip_h = true
+
+[node name="Ware4Cam" type="Camera2D" parent="Warehouse4"]
+position = Vector2(575, 324)
+
+[node name="Office" type="Node2D" parent="."]
+position = Vector2(1152, 1301)
+script = ExtResource("9_6tetu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
+texture_filter = 1
+position = Vector2(575, 322.5)
+scale = Vector2(4.38023, 3.875)
+sprite_frames = SubResource("SpriteFrames_gqmmt")
+
+[node name="OfficeView" type="Camera2D" parent="Office"]
+position = Vector2(575, 324)
+
+[node name="CameraButton" type="Button" parent="Office"]
+offset_left = 288.0
+offset_top = 574.0
+offset_right = 388.0
+offset_bottom = 624.0
+text = "Camera"
+
+[node name="GeneratorButton" type="Button" parent="Office"]
+offset_left = 764.0
+offset_top = 574.0
+offset_right = 864.0
+offset_bottom = 624.0
+text = "Generator"
+
+[node name="LeftDoorButton" type="Button" parent="Office"]
+modulate = Color(1, 1, 1, 0)
+offset_left = 69.0
+offset_top = 56.0
+offset_right = 269.0
+offset_bottom = 556.0
+action_mode = 0
+
+[node name="RightDoorButton" type="Button" parent="Office"]
+modulate = Color(1, 1, 1, 0)
+offset_left = 873.0
+offset_top = 54.0
+offset_right = 1073.0
+offset_bottom = 554.0
+action_mode = 0
+
+[node name="Generator" type="Node2D" parent="."]
+position = Vector2(2306, 1301)
+
+[node name="Background" type="Sprite2D" parent="Generator"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("11_j10o5")
+
+[node name="Generator" type="Sprite2D" parent="Generator"]
+light_mask = 2
+visibility_layer = 3
+z_index = 20
+texture_filter = 1
+position = Vector2(601, 515)
+scale = Vector2(3.39806, 4.08889)
+texture = ExtResource("12_eu8ls")
+
+[node name="GenElec" type="GPUParticles2D" parent="Generator"]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(721, 456)
+rotation = -2.61799
+amount = 1
+lifetime = 5.0
+speed_scale = 1.5
+process_material = SubResource("ParticleProcessMaterial_85g3d")
+
+[node name="GenView" type="Camera2D" parent="Generator"]
+position = Vector2(575, 324)
+
+[node name="FlashButton" type="Button" parent="Generator"]
+offset_left = 288.0
+offset_top = 574.0
+offset_right = 388.0
+offset_bottom = 624.0
+text = "Flash"
+
+[node name="OfficeButton" type="Button" parent="Generator"]
+offset_left = 764.0
+offset_top = 574.0
+offset_right = 864.0
+offset_bottom = 624.0
+text = "Office"
+
+[node name="GenSmoke" type="GPUParticles2D" parent="Generator"]
+unique_name_in_owner = true
+position = Vector2(449, 442)
+scale = Vector2(0.1, 0.1)
+amount = 100
+texture = ExtResource("13_mponr")
+explosiveness = 0.23
+randomness = 0.8
+process_material = SubResource("ParticleProcessMaterial_dp3eg")
+
+[node name="CameraOverlay" parent="." instance=ExtResource("14_fbpcx")]
+z_index = 50
+offset_left = -1.0
+offset_right = -1.0
+
+[node name="Bird" parent="." instance=ExtResource("16_ouyao")]
+
+[node name="Intruder" parent="." instance=ExtResource("17_605bi")]
+
+[connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]
+[connection signal="generatorTravel" from="Office" to="." method="_on_office_generator_travel"]
+[connection signal="left_door_closed" from="Office" to="Bird" method="_on_office_left_door_closed"]
+[connection signal="right_door_closed" from="Office" to="Intruder" method="_on_office_right_door_closed"]
+[connection signal="pressed" from="Office/CameraButton" to="Office" method="_on_camera_button_pressed"]
+[connection signal="pressed" from="Office/GeneratorButton" to="Office" method="_on_generator_button_pressed"]
+[connection signal="button_down" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_down"]
+[connection signal="button_up" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_up"]
+[connection signal="button_down" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_down"]
+[connection signal="button_up" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_up"]
+[connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
+[connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
+[connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]

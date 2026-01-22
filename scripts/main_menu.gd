@@ -1,8 +1,10 @@
 extends Node2D
 
+@export var nightArray: Array[PackedScene]=[]
+
 var tutorialBool: bool = true
 var volume: float = 100.0
-var currentNight: int = 1
+var currentNight: int = 0
 
 @onready var tutorial_button: CheckButton = $Tutorial
 @onready var volume_slider: HSlider = $Volume
@@ -15,7 +17,9 @@ func _ready() -> void:
 	volume_slider.value = SaveLoad.SaveFileData.volume
 	tutorialBool = SaveLoad.SaveFileData.tutorial
 	tutorial_button.set_pressed_no_signal(SaveLoad.SaveFileData.tutorial)
+	currentNight = SaveLoad.SaveFileData.night
 	
+	print()
 	print(tutorialBool)
 	print(volume)
 
@@ -31,8 +35,8 @@ func _on_continue_game_pressed() -> void:
 
 
 func _on_new_game_pressed() -> void:
-	currentNight = 1
-	get_tree().change_scene_to_file("res://scenes/night.tscn")
+	currentNight = 0
+	get_tree().change_scene_to_file("res://scenes/night1.tscn")
 
 
 func _on_options_pressed() -> void:

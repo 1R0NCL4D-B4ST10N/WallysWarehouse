@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="SaveDataResource" load_steps=2 format=3 uid="uid://dnglpq0ty46pf"]
+[gd_resource type="Resource" script_class="SaveDataResource" load_steps=2 format=3]
 
-[ext_resource type="Script" uid="uid://cwabaixnd20ox" path="res://scripts/SaveData.gd" id="1_j2dgk"]
+[ext_resource type="Script" path="res://scripts/SaveData.gd" id="1_j2dgk"]
 
 [resource]
 script = ExtResource("1_j2dgk")

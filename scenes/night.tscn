@@ -1,6 +1,6 @@
 [gd_scene load_steps=25 format=3 uid="uid://cbbtopbaffvyf"]
 
-[ext_resource type="Script" uid="uid://ygi3snq20fvs" path="res://scripts/night.gd" id="1_mxwfo"]
+[ext_resource type="Script" uid="uid://om8w210gyv3v" path="res://scripts/night4.gd" id="1_mxwfo"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="2_7xgsy"]
 [ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/areas/janitorcloset.png" id="3_dfdsg"]
 [ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/areas/bathroom.png" id="4_f6bwt"]
@@ -72,12 +72,9 @@ initial_velocity_min = 658.82
 initial_velocity_max = 876.47
 gravity = Vector3(0, 0, 0)
 
-[node name="Night" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay", "enemies")]
+[node name="Night" type="Node2D"]
 z_index = -50
 script = ExtResource("1_mxwfo")
-cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
-cameraOverlay = NodePath("CameraOverlay")
-enemies = [NodePath("Intruder"), NodePath("Bird"), NodePath("Tiamat"), NodePath("Wally")]
 
 [node name="Pantry" type="Node2D" parent="."]
 
