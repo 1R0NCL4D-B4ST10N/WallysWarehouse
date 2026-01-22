@@ -264,6 +264,10 @@ offset_right = -1.0
 
 [node name="Intruder" parent="." instance=ExtResource("17_50vg7")]
 
+[node name="Timer" type="Timer" parent="."]
+wait_time = 180.0
+autostart = true
+
 [connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]
 [connection signal="generatorTravel" from="Office" to="." method="_on_office_generator_travel"]
 [connection signal="right_door_closed" from="Office" to="Intruder" method="_on_office_right_door_closed"]
@@ -276,3 +280,4 @@ offset_right = -1.0
 [connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

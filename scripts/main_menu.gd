@@ -1,5 +1,6 @@
 extends Node2D
 
+
 @export var nightArray: Array[PackedScene]=[]
 
 var tutorialBool: bool = true
@@ -18,25 +19,21 @@ func _ready() -> void:
 	tutorialBool = SaveLoad.SaveFileData.tutorial
 	tutorial_button.set_pressed_no_signal(SaveLoad.SaveFileData.tutorial)
 	currentNight = SaveLoad.SaveFileData.night
+	Engine.time_scale = 5
 	
 	print()
 	print(tutorialBool)
 	print(volume)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 
 func _on_continue_game_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/night.tscn")
+	get_tree().change_scene_to_packed(nightArray[currentNight])
 
 
 func _on_new_game_pressed() -> void:
 	currentNight = 0
-	get_tree().change_scene_to_file("res://scenes/night1.tscn")
+	get_tree().change_scene_to_packed(nightArray[currentNight])
 
 
 func _on_options_pressed() -> void:
