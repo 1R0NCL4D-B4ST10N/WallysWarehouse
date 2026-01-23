@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var cam_array : Array[Camera2D]=[]
-@export var cameraOverlay := Control
+@export var cameraOverlay := Node2D
 
 
 signal player_in_generator(state : bool)
@@ -43,7 +43,7 @@ func _on_office_button_pressed() -> void:
 func _on_office_camera_opened() -> void:
 	var chosen = cam_array.get(lastCam)
 	chosen.make_current()
-	cameraOverlay.global_position = Vector2(chosen.global_position.x - 576, chosen.global_position.y -324)
+	cameraOverlay.position = chosen.global_position - Vector2(576, 324)
 	cam_id = lastCam
 
 
@@ -59,17 +59,17 @@ func _on_timer_timeout() -> void:
 
 func _on_intruder_attacked() -> void:
 	cam_array.get(7).make_current()
-	await get_tree().create_timer(3)
+	get_tree().create_timer(3)
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
 
 
 func _on_bird_attacked() -> void:
 	cam_array.get(7).make_current()
-	await get_tree().create_timer(3)
+	get_tree().create_timer(3)
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
 
 
 func _on_tiamat_attacked() -> void:
 	cam_array.get(8).make_current()
-	await get_tree().create_timer(3)
+	get_tree().create_timer(3)
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")

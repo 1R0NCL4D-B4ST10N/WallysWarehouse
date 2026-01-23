@@ -72,9 +72,11 @@ initial_velocity_min = 658.82
 initial_velocity_max = 876.47
 gravity = Vector3(0, 0, 0)
 
-[node name="Night" type="Node2D"]
+[node name="Night" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
 z_index = -50
 script = ExtResource("1_mxwfo")
+cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
+cameraOverlay = NodePath("CameraOverlay")
 
 [node name="Pantry" type="Node2D" parent="."]
 

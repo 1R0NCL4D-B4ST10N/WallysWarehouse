@@ -29,7 +29,8 @@ func _on_camera_overlay_switch_cameras(int: Variant) -> void:
 
 
 func _on_flash_button_pressed() -> void:
-	pass
+	var tiamat = get_tree().get_first_node_in_group("tiamat")
+	tiamat.tiamat_regress()
 
 
 func _on_office_button_pressed() -> void:
@@ -51,18 +52,28 @@ func _on_office_generator_travel() -> void:
 
 
 func _on_timer_timeout() -> void:
-	SaveLoad.SaveFileData.night += 1
+	if SaveLoad.SaveFileData.night < 4:
+		SaveLoad.SaveFileData.night += 1
 	SaveLoad._save()
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
 
 
 func _on_intruder_attacked() -> void:
 	cam_array.get(7).make_current()
+	print("You died!")
 	await get_tree().create_timer(3)
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
 
 
 func _on_bird_attacked() -> void:
 	cam_array.get(7).make_current()
+	print("You died!")
+	await get_tree().create_timer(3)
+	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
+
+
+func _on_tiamat_attacked() -> void:
+	cam_array.get(8).make_current()
+	print("You died!")
 	await get_tree().create_timer(3)
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
