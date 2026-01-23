@@ -22,6 +22,7 @@ offset_left = 140.0
 offset_top = 129.0
 offset_right = 278.0
 offset_bottom = 263.0
+toggle_mode = true
 text = "0"
 
 [node name="OneButton" type="Button" parent="Buttons"]
@@ -29,6 +30,7 @@ offset_left = 325.0
 offset_top = 129.0
 offset_right = 463.0
 offset_bottom = 263.0
+toggle_mode = true
 text = "1"
 
 [node name="TwoButton" type="Button" parent="Buttons"]
@@ -36,27 +38,31 @@ offset_left = 518.0
 offset_top = 128.0
 offset_right = 656.0
 offset_bottom = 262.0
+toggle_mode = true
 text = "2"
 
 [node name="ThreeButton" type="Button" parent="Buttons"]
-offset_left = 880.0
-offset_top = 127.0
-offset_right = 1018.0
-offset_bottom = 261.0
-text = "4"
+offset_left = 702.0
+offset_top = 128.0
+offset_right = 840.0
+offset_bottom = 262.0
+toggle_mode = true
+text = "3"
 
 [node name="FourButton" type="Button" parent="Buttons"]
-offset_left = 703.0
-offset_top = 128.0
-offset_right = 841.0
-offset_bottom = 262.0
-text = "3"
+offset_left = 878.0
+offset_top = 127.0
+offset_right = 1016.0
+offset_bottom = 261.0
+toggle_mode = true
+text = "4"
 
 [node name="FiveButton" type="Button" parent="Buttons"]
 offset_left = 141.0
 offset_top = 288.0
 offset_right = 279.0
 offset_bottom = 422.0
+toggle_mode = true
 text = "5"
 
 [node name="SixButton" type="Button" parent="Buttons"]
@@ -64,6 +70,7 @@ offset_left = 326.0
 offset_top = 287.0
 offset_right = 464.0
 offset_bottom = 421.0
+toggle_mode = true
 text = "6"
 
 [node name="SevenButton" type="Button" parent="Buttons"]
@@ -71,6 +78,7 @@ offset_left = 519.0
 offset_top = 286.0
 offset_right = 657.0
 offset_bottom = 420.0
+toggle_mode = true
 text = "7"
 
 [node name="EightButton" type="Button" parent="Buttons"]
@@ -78,6 +86,7 @@ offset_left = 703.0
 offset_top = 285.0
 offset_right = 841.0
 offset_bottom = 419.0
+toggle_mode = true
 text = "8"
 
 [node name="NineButton" type="Button" parent="Buttons"]
@@ -85,6 +94,7 @@ offset_left = 880.0
 offset_top = 285.0
 offset_right = 1018.0
 offset_bottom = 419.0
+toggle_mode = true
 text = "9"
 
 [node name="Label" type="Label" parent="."]
@@ -110,4 +120,14 @@ offset_right = 968.0
 offset_bottom = 555.0
 text = "Finish"
 
+[connection signal="toggled" from="Buttons/ZeroButton" to="." method="_on_zero_button_toggled"]
+[connection signal="toggled" from="Buttons/OneButton" to="." method="_on_one_button_toggled"]
+[connection signal="toggled" from="Buttons/TwoButton" to="." method="_on_two_button_toggled"]
+[connection signal="toggled" from="Buttons/ThreeButton" to="." method="_on_three_button_toggled"]
+[connection signal="toggled" from="Buttons/FourButton" to="." method="_on_four_button_toggled"]
+[connection signal="toggled" from="Buttons/FiveButton" to="." method="_on_five_button_toggled"]
+[connection signal="toggled" from="Buttons/SixButton" to="." method="_on_six_button_toggled"]
+[connection signal="toggled" from="Buttons/SevenButton" to="." method="_on_seven_button_toggled"]
+[connection signal="toggled" from="Buttons/EightButton" to="." method="_on_eight_button_toggled"]
+[connection signal="toggled" from="Buttons/NineButton" to="." method="_on_nine_button_toggled"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
