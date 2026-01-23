@@ -32,9 +32,9 @@ func tiamat_progression():
 			#TODO drain some power, speed up/randomize attack timers
 			bird.attack_interval.set_wait_time(randf_range(2.5,4.5))
 			intruder.attack_interval.set_wait_time(randf_range(2.5,4.5))
-			wally.attack_interval.set_wait_time(randf_range(2.5,2.75))
+			if get_tree().get_first_node_in_group("wally") != null:
+				wally.attack_interval.set_wait_time(randf_range(2.5,2.75))
 			#wizard.attack_interval.set_wait_time(randf_range(2,2.4))
-			print(str(bird.attack_interval.get_wait_time()) + " " + str(intruder.attack_interval.get_wait_time()) + " " + str(wally.attack_interval.get_wait_time())) #+ " " + str(wizard.attack_interval))
 			is_broken = true
 			attack_interval.wait_time = 5
 			print("Ya snooze ya lose!")

@@ -205,6 +205,23 @@ offset_right = 1073.0
 offset_bottom = 554.0
 action_mode = 0
 
+[node name="Tutorial" type="Label" parent="Office"]
+modulate = Color(0, 1, 0, 1)
+z_index = 15
+offset_left = 432.0
+offset_top = 138.0
+offset_right = 732.0
+offset_bottom = 291.0
+text = "Tiamat is now active. Behind you in the generator room, Tiamat will slowly wake up. When they wake up, they will randomize the intervals of the other characters and speed them up. They'll also attack you after that."
+autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="Office/Tutorial"]
+z_index = -1
+layout_mode = 0
+offset_right = 301.0
+offset_bottom = 160.0
+color = Color(0, 0, 0, 1)
+
 [node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
 
@@ -267,10 +284,14 @@ offset_right = -1.0
 [node name="Tiamat" parent="." instance=ExtResource("15_v1xut")]
 position = Vector2(3065, 1683)
 scale = Vector2(2.5, 2.5)
+difficulty = 5
+time = 5.0
 
 [node name="Bird" parent="." instance=ExtResource("16_yha5l")]
+difficulty = 6
 
 [node name="Intruder" parent="." instance=ExtResource("17_stmmg")]
+difficulty = 6
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 180.0

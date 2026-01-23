@@ -206,6 +206,23 @@ offset_right = 1073.0
 offset_bottom = 554.0
 action_mode = 0
 
+[node name="Tutorial" type="Label" parent="Office"]
+modulate = Color(0, 1, 0, 1)
+z_index = 15
+offset_left = 432.0
+offset_top = 138.0
+offset_right = 732.0
+offset_bottom = 291.0
+text = "Wally is now active. He teleports around the building and also enters your office. Good luck!"
+autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="Office/Tutorial"]
+z_index = -1
+layout_mode = 0
+offset_right = 301.0
+offset_bottom = 160.0
+color = Color(0, 0, 0, 1)
+
 [node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
 
@@ -268,12 +285,16 @@ offset_right = -1.0
 [node name="Tiamat" parent="." instance=ExtResource("15_x2d2t")]
 position = Vector2(3065, 1683)
 scale = Vector2(2.5, 2.5)
+difficulty = 10
 
 [node name="Bird" parent="." instance=ExtResource("16_bkqxm")]
+difficulty = 7
 
 [node name="Intruder" parent="." instance=ExtResource("17_vbb3v")]
+difficulty = 8
 
 [node name="Wally" parent="." instance=ExtResource("18_8sxdv")]
+difficulty = 3
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 180.0

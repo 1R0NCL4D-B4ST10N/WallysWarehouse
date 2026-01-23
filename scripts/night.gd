@@ -3,8 +3,12 @@ extends Node2D
 @export var cam_array : Array[Camera2D]=[]
 @export var cameraOverlay := Control
 
+@onready var tutorial: Label = $Office/Tutorial
+@onready var timer: Timer = $Timer
 
 signal player_in_generator(state : bool)
+
+const MAIN_MENU = preload("uid://0fdx6cqhpmyg")
 
 var cam_id := 0
 var lastCam := 0
@@ -12,6 +16,14 @@ var lastCam := 0
 func _ready() -> void:
 	cam_array.get(7).make_current()
 	%GenSmoke.emitting = false
+	if SaveLoad.SaveFileData.tutorial == true:
+		tutorial.visible = true
+	else:
+		tutorial.visible = false
+
+func _process(delta: float) -> void:
+	if timer.time_left < 160:
+		tutorial.visible = false
 
 func handle_cams(switch_index):
 	var chosen = cam_array.get(switch_index)
@@ -29,8 +41,9 @@ func _on_camera_overlay_switch_cameras(int: Variant) -> void:
 
 
 func _on_flash_button_pressed() -> void:
-	var tiamat = get_tree().get_first_node_in_group("tiamat")
-	tiamat.tiamat_regress()
+	if get_tree().get_first_node_in_group("tiamat") != null:
+		var tiamat = get_tree().get_first_node_in_group("tiamat")
+		tiamat.tiamat_regress()
 
 
 func _on_office_button_pressed() -> void:
@@ -55,25 +68,25 @@ func _on_timer_timeout() -> void:
 	if SaveLoad.SaveFileData.night < 4:
 		SaveLoad.SaveFileData.night += 1
 	SaveLoad._save()
-	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
+	get_tree().change_scene_to_packed(MAIN_MENU)
 
 
 func _on_intruder_attacked() -> void:
 	cam_array.get(7).make_current()
 	print("You died!")
-	await get_tree().create_timer(3)
-	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
+	await get_tree().create_timer(3).timeout
+	get_tree().change_scene_to_packed(MAIN_MENU)
 
 
 func _on_bird_attacked() -> void:
 	cam_array.get(7).make_current()
 	print("You died!")
-	await get_tree().create_timer(3)
-	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
+	await get_tree().create_timer(3).timeout
+	get_tree().change_scene_to_packed(MAIN_MENU)
 
 
 func _on_tiamat_attacked() -> void:
 	cam_array.get(8).make_current()
 	print("You died!")
-	await get_tree().create_timer(3)
-	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
+	await get_tree().create_timer(3).timeout
+	get_tree().change_scene_to_packed(MAIN_MENU)
