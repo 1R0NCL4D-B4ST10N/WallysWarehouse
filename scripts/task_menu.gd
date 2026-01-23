@@ -1,0 +1,40 @@
+extends Node2D
+
+@onready var background : ColorRect = $Background
+@onready var ordering_task = $OrderingTask
+@onready var typing_task = $TypingTask
+@onready var trivia_task = $TriviaTask
+
+func _on_ordering_button_pressed() -> void:
+	handle_task_menu(false)
+	ordering_task.visible = true
+
+func _on_trivia_button_pressed() -> void:
+	handle_task_menu(false)
+	trivia_task.visible = true
+
+func _on_type_button_pressed() -> void:
+	handle_task_menu(false)
+	typing_task.visible = true
+	
+func handle_task_menu(is_visible : bool):
+	background.visible = is_visible
+	%OrderingTaskManager.visible = is_visible
+	%TriviaManager.visible = is_visible
+	%TypingManager.visible = is_visible
+	%WallyTaskManager.visible = is_visible
+
+
+func _on_ordering_task_go_back() -> void:
+	handle_task_menu(true)
+	ordering_task.visible = false
+
+
+func _on_trivia_task_go_back() -> void:
+	handle_task_menu(true)
+	trivia_task.visible = false
+
+
+func _on_typing_task_go_back() -> void:
+	handle_task_menu(true)
+	typing_task.visible = false
