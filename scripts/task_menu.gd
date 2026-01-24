@@ -5,9 +5,12 @@ extends Node2D
 @onready var typing_task = $TypingTask
 @onready var trivia_task = $TriviaTask
 
+signal randomize_pos()
+
 func _on_ordering_button_pressed() -> void:
 	handle_task_menu(false)
 	ordering_task.visible = true
+	emit_signal("randomize_pos")
 
 func _on_trivia_button_pressed() -> void:
 	handle_task_menu(false)

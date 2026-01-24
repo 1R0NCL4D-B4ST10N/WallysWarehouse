@@ -24,24 +24,33 @@ var second_button = -1
 @onready var eight_button: Button = $Buttons/EightButton
 @onready var nine_button: Button = $Buttons/NineButton
 
-var buttons = [zero_button, one_button, two_button,
-three_button,four_button,five_button,six_button,
-seven_button,eight_button,nine_button]
+var buttons = []
 
-func _ready():
-	#randomize_pos()
-	pass
+func _ready() -> void:
+	randomize_pos()
 
 func _on_back_button_pressed():
 	emit_signal("go_back")
 
 #currently W.I.P due to null refs
 func randomize_pos():
+	#this code should hopefully be temporary due to how much it takes
+	#up, but it does handle the null refs
+	buttons.append(zero_button)
+	buttons.append(one_button)
+	buttons.append(two_button)
+	buttons.append(three_button)
+	buttons.append(four_button)
+	buttons.append(five_button)
+	buttons.append(six_button)
+	buttons.append(seven_button)
+	buttons.append(eight_button)
+	buttons.append(nine_button)
 	while !buttons.is_empty():
-		first_swap = randi_range(0,buttons.size())
-		second_swap = randi_range(0,buttons.size())
+		first_swap = randi_range(0,buttons.size()-1)
+		second_swap = randi_range(0,buttons.size()-1)
 		while first_swap == second_swap:
-			second_swap = randi_range(0,buttons.size())
+			second_swap = randi_range(0,buttons.size()-1)
 		
 		first_button = buttons.get(first_swap)
 		second_button = buttons.get(second_swap)
@@ -64,6 +73,16 @@ func reset_buttons():
 	seven_button.disabled = false
 	eight_button.disabled = false
 	nine_button.disabled = false
+	zero_button.button_pressed = false
+	one_button.button_pressed = false
+	two_button.button_pressed = false
+	three_button.button_pressed = false
+	four_button.button_pressed = false
+	five_button.button_pressed = false
+	six_button.button_pressed = false
+	seven_button.button_pressed = false
+	eight_button.button_pressed = false
+	nine_button.button_pressed = false
 
 func _on_zero_button_toggled(toggled_on: bool) -> void:
 	if current_val == -1:

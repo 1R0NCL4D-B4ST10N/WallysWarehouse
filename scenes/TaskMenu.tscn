@@ -102,6 +102,7 @@ visible = false
 [node name="TriviaTask" parent="." instance=ExtResource("4_u5ypx")]
 visible = false
 
+[connection signal="randomize_pos" from="." to="OrderingTask" method="randomize_pos"]
 [connection signal="pressed" from="OrderingTaskManager/OrderingButton" to="." method="_on_ordering_button_pressed"]
 [connection signal="pressed" from="TriviaManager/TriviaButton" to="." method="_on_trivia_button_pressed"]
 [connection signal="pressed" from="TypingManager/TypeButton" to="." method="_on_type_button_pressed"]
