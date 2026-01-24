@@ -6,6 +6,7 @@ extends Node2D
 @onready var trivia_task = $TriviaTask
 
 signal randomize_pos()
+signal randomize_question()
 
 func _on_ordering_button_pressed() -> void:
 	handle_task_menu(false)
@@ -15,6 +16,7 @@ func _on_ordering_button_pressed() -> void:
 func _on_trivia_button_pressed() -> void:
 	handle_task_menu(false)
 	trivia_task.visible = true
+	emit_signal("randomize_question")
 
 func _on_type_button_pressed() -> void:
 	handle_task_menu(false)
