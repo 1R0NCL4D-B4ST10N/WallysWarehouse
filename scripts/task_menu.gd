@@ -7,6 +7,7 @@ extends Node2D
 
 signal randomize_pos()
 signal randomize_question()
+signal randomize_sequence()
 
 func _on_ordering_button_pressed() -> void:
 	handle_task_menu(false)
@@ -21,6 +22,7 @@ func _on_trivia_button_pressed() -> void:
 func _on_type_button_pressed() -> void:
 	handle_task_menu(false)
 	typing_task.visible = true
+	emit_signal("randomize_sequence")
 	
 func handle_task_menu(is_visible : bool):
 	background.visible = is_visible
