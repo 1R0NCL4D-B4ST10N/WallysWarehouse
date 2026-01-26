@@ -166,18 +166,19 @@ script = ExtResource("9_od3um")
 [node name="Tutorial" type="Label" parent="Office"]
 modulate = Color(0, 1, 0, 1)
 z_index = 15
-offset_left = 432.0
-offset_top = 138.0
-offset_right = 732.0
-offset_bottom = 291.0
-text = "This is the office! You can check the cameras to look around the building for enemies, and close your doors if someone is there by clicking on them. You can only close one door at a time though."
+offset_left = 346.0
+offset_top = 57.0
+offset_right = 806.0
+offset_bottom = 262.0
+text = "This is the office! You can check the cameras to look around the building for enemies, and close your doors if someone is there by clicking on them. You can only close one door at a time though.
+To complete a night, you do a set amount of tasks during each night."
 autowrap_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="Office/Tutorial"]
 z_index = -1
 layout_mode = 0
-offset_right = 301.0
-offset_bottom = 160.0
+offset_right = 463.0
+offset_bottom = 262.0
 color = Color(0, 0, 0, 1)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]

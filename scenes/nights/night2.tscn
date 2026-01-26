@@ -206,18 +206,18 @@ action_mode = 0
 [node name="Tutorial" type="Label" parent="Office"]
 modulate = Color(0, 1, 0, 1)
 z_index = 15
-offset_left = 432.0
-offset_top = 138.0
-offset_right = 732.0
-offset_bottom = 291.0
+offset_left = 346.0
+offset_top = 59.0
+offset_right = 811.0
+offset_bottom = 318.0
 text = "The Intruder is now active. He will come from your right side. Close the door to make him go away."
 autowrap_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="Office/Tutorial"]
 z_index = -1
 layout_mode = 0
-offset_right = 301.0
-offset_bottom = 160.0
+offset_right = 464.0
+offset_bottom = 260.0
 color = Color(0, 0, 0, 1)
 
 [node name="Generator" type="Node2D" parent="."]

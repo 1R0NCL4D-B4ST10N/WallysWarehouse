@@ -207,18 +207,18 @@ action_mode = 0
 [node name="Tutorial" type="Label" parent="Office"]
 modulate = Color(0, 1, 0, 1)
 z_index = 15
-offset_left = 432.0
-offset_top = 138.0
-offset_right = 732.0
-offset_bottom = 291.0
+offset_left = 347.0
+offset_top = 58.0
+offset_right = 810.0
+offset_bottom = 317.0
 text = "The Bird is now active. They will come from your left side. They don't like being watched, and watching them slows them down. Closing the door also works on them."
 autowrap_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="Office/Tutorial"]
 z_index = -1
 layout_mode = 0
-offset_right = 301.0
-offset_bottom = 160.0
+offset_right = 464.0
+offset_bottom = 262.0
 color = Color(0, 0, 0, 1)
 
 [node name="Generator" type="Node2D" parent="."]
