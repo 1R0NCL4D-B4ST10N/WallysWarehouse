@@ -26,6 +26,9 @@ var second_pos = -1
 var first_button = -1
 var second_button = -1
 
+var is_completed = false
+var is_wally = false
+
 func _ready():
 	randomize_question()
 
@@ -34,16 +37,18 @@ func _ready():
 #and that the correct option is always in the first spot
 
 func randomize_question():
-	choice = randi_range(0,questions_list.size()-1)
-	question_label.text = "Question: " + questions_list.get(choice)
 	
-	#choice = randi_range(0,wally_questions.size()-1)
-	#question_label.text = "Question: " + wally_questions.get(choice)
+	if (!is_wally):
+		choice = randi_range(0,questions_list.size()-1)
+		question_label.text = "Question: " + questions_list.get(choice)
+		options = options_list.get(choice)
+	else:
+		choice = randi_range(0,wally_questions.size()-1)
+		question_label.text = "Question: " + wally_questions.get(choice)
+		options = wally_options.get(choice)
 	
 	#options assigned to buttons
-	
-	options = options_list.get(choice)
-	#options = wally_options.get(choice)
+
 	correct_choice.text = options.get(0)
 	second_choice.text = options.get(1)
 	third_choice.text = options.get(2)
@@ -82,6 +87,7 @@ func _on_back_button_pressed() -> void:
 
 func _on_correct_choice_pressed() -> void:
 	print("RIGHT!")
+	is_completed = true
 	disableAll()
 
 func _on_second_choice_pressed() -> void:
@@ -104,3 +110,13 @@ func disableAll():
 	second_choice.disabled = true
 	third_choice.disabled = true
 	fourth_choice.disabled = true
+
+
+func _on_finish_button_pressed() -> void:
+	if (is_completed):
+		emit_signal("go_back")
+
+
+func wally_mode() -> void:
+	is_wally = true
+	randomize_question()

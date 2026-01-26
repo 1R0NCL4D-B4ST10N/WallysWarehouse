@@ -104,7 +104,7 @@ func _on_tiamat_attacked() -> void:
 
 func _on_wally_attacked() -> void:
 	cam_array.get(7).make_current()
-	wally.wallySprite.z_index = 500
+	wally.wallySprite.z_index = 1000
 	jumpscare.play()
 	print("You died!")
 	await get_tree().create_timer(3).timeout

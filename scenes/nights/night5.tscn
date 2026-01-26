@@ -217,16 +217,90 @@ z_index = 15
 offset_left = 347.0
 offset_top = 59.0
 offset_right = 811.0
-offset_bottom = 316.0
+offset_bottom = 308.0
 text = "Wally is now active. He teleports around the building and also enters your office to give you a task. Good luck!
 "
 autowrap_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="Office/Tutorial"]
+[node name="Cover" type="Node2D" parent="Office/Tutorial"]
+
+[node name="ColorRect" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
-layout_mode = 0
+offset_left = -2.0
 offset_right = 462.0
-offset_bottom = 262.0
+offset_bottom = 229.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 335.0
+offset_top = 228.0
+offset_right = 341.0
+offset_bottom = 233.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 330.0
+offset_top = 232.0
+offset_right = 336.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 326.0
+offset_top = 232.0
+offset_right = 332.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 326.0
+offset_top = 236.0
+offset_right = 332.0
+offset_bottom = 241.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 322.0
+offset_top = 236.0
+offset_right = 328.0
+offset_bottom = 241.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 322.0
+offset_top = 240.0
+offset_right = 328.0
+offset_bottom = 245.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 317.0
+offset_top = 243.0
+offset_right = 323.0
+offset_bottom = 248.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 370.0
+offset_top = 228.0
+offset_right = 420.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect10" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 70.0
+offset_top = 227.0
+offset_right = 192.0
+offset_bottom = 236.0
 color = Color(0, 0, 0, 1)
 
 [node name="door_open" type="AudioStreamPlayer" parent="Office"]

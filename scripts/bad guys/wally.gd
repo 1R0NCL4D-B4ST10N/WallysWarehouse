@@ -3,7 +3,7 @@ class_name WallyAI
 
 @export var enemy_name := "Wally"
 @export var difficulty := 1
-@export var start_id: int = 1
+@export var start_id: int = 7
 @export var time: float = 3.0
 
 @onready var attack_interval = $WallyTimer
@@ -42,9 +42,9 @@ func move_forward() -> void:
 		#moved.emit(position_id)
 		handle_sprites(position_id)
 	if position_id == 7 && !has_got_you:
-		print("got you!")
-		has_got_you = true
-		attacked.emit
+		print("task time!")
+		#has_got_you = true
+		#attacked.emit
 	past_pos = position_id
 
 #NOTICE: This function will need to be replaced with something more simple
@@ -91,6 +91,11 @@ func handle_sprites(position_id):
 		scale = Vector2(4.5,4.5)
 		position.y += 0
 		position.x -= 195
+	elif (position_id == 7 && !has_got_you):
+		wallySprite.set_frame(7)
+		scale = Vector2(4,4)
+		position.y += 8
+		position.x += 200
 	else:
 		wallySprite.set_frame(8)
 		scale = Vector2(4,4)
