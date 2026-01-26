@@ -2,6 +2,8 @@ extends Node2D
 
 @export var cam_array : Array[Camera2D]=[]
 @export var cameraOverlay := Control
+@export var tasksArray: Array[PackedScene]=[]
+@export var numTasks: int = 0;
 
 @onready var tutorial: Label = $Office/Tutorial
 @onready var timer: Timer = $Timer
