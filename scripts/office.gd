@@ -12,6 +12,10 @@ signal right_door_closed(bool)
 signal cameraOpened
 signal generatorTravel
 
+func _ready() -> void:
+	door_close.volume_linear = SaveLoad.SaveFileData.volume
+	door_open.volume_linear = SaveLoad.SaveFileData.volume
+
 func _on_left_door_button_button_down() -> void:
 	leftDoorClosed = true
 	officeSprite.set_frame(1)

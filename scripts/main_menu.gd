@@ -29,6 +29,7 @@ func _ready() -> void:
 func _on_continue_game_pressed() -> void:
 	currentNight = SaveLoad.SaveFileData.night
 	get_tree().change_scene_to_packed(nightArray[currentNight])
+	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
 
 
 func _on_new_game_pressed() -> void:
