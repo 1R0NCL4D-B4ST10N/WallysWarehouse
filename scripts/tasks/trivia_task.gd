@@ -11,7 +11,7 @@ signal go_back
 var questions_list = ["What camera does 'the bird' start on?", "Who is the purple guy in the warehouse?", "What is the dragon's name?", "What is the Intruder's starting camera?", "What is the name of the walrus?", "What kind of bird is 'the bird'?", "How many heads does Tiamat have?"]
 var options_list = [["W2","W4","J1", "W1"], ["The Intruder", "Obviously William", "Some Guy", "Evil Dude"], ["Tiamat", "Smaug", "Mushu", "Hookfang"],["W4", "W2", "J1", "W3"],["Wally", "William", "Willy", "John"],["Penguin", "Parrot", "Eagle", "Shoebill"],["5", "6", "7", "4"]]
 var wally_questions = ["Is Wally a cheater?", "Who is the best of the cast?", "Do you like my warehouse?"]
-var wally_options = [["No", "Yes", "Yeah", "Yup"], ["Wally (i agree)", "The Bird (yawn)", "The Intruder (gross)", "Tiamat (too scary)"], ["Yes!!", "Uh..","Maybe?"]]
+var wally_options = [["No", "Yes", "Yeah", "Yup"], ["Wally (i agree)", "The Bird (yawn)", "The Intruder (gross)", "Tiamat (too scary)"], ["Yes!!", "Uh..","Maybe?", "No..."]]
 var buttons = []
 var options = []
 
@@ -37,9 +37,13 @@ func randomize_question():
 	choice = randi_range(0,questions_list.size()-1)
 	question_label.text = "Question: " + questions_list.get(choice)
 	
+	#choice = randi_range(0,wally_questions.size()-1)
+	#question_label.text = "Question: " + wally_questions.get(choice)
+	
 	#options assigned to buttons
 	
 	options = options_list.get(choice)
+	#options = wally_options.get(choice)
 	correct_choice.text = options.get(0)
 	second_choice.text = options.get(1)
 	third_choice.text = options.get(2)

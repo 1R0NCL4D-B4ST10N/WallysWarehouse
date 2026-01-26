@@ -6,7 +6,7 @@
 font_size = 40
 
 [sub_resource type="LabelSettings" id="LabelSettings_pu33y"]
-font_size = 64
+font_size = 50
 
 [sub_resource type="LabelSettings" id="LabelSettings_ybruq"]
 font_size = 32
@@ -36,6 +36,7 @@ offset_right = 862.0
 offset_bottom = 392.0
 text = "A-B-C-D-E-F"
 label_settings = SubResource("LabelSettings_pu33y")
+autowrap_mode = 3
 
 [node name="BackButton" type="Button" parent="."]
 offset_left = 111.0

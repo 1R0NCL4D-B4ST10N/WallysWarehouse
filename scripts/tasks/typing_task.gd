@@ -20,6 +20,7 @@ var is_completed = false
 
 func _ready() -> void:
 	randomize_sequence()
+	#random_wally()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and not event.is_pressed() and !is_completed:
@@ -48,6 +49,15 @@ func randomize_sequence():
 		choice = randi_range(0,25)
 		sequence += alphabet.get(choice)
 		sequence_size -= 1
+	sequence_label.text = sequence
+	sequence.to_lower()
+	keys_to_press = sequence.split()
+	letter_count = keys_to_press.size()
+	remaining_count.text = "Letters Remaining: " + str(letter_count)
+
+func random_wally():
+	choice = randi_range(0,3)
+	sequence = wally_sequence.get(choice)
 	sequence_label.text = sequence
 	sequence.to_lower()
 	keys_to_press = sequence.split()
