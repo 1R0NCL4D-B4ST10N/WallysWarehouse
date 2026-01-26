@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://gea58tk1w10m"]
+[gd_scene load_steps=30 format=3 uid="uid://gea58tk1w10m"]
 
 [ext_resource type="Script" uid="uid://ygi3snq20fvs" path="res://scripts/night.gd" id="1_dyld2"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="2_jkdur"]
@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://3fjo1pjfvolr" path="res://scripts/office.gd" id="9_7fuv2"]
 [ext_resource type="Texture2D" uid="uid://ddhn83k4pii75" path="res://assets/areas/officespritesheet.png" id="10_pkt0k"]
 [ext_resource type="Texture2D" uid="uid://bdichdn5mi0qi" path="res://assets/areas/generatorroom.png" id="11_8fr5q"]
+[ext_resource type="AudioStream" uid="uid://6gb1flydt3v6" path="res://assets/sfx/door_open.wav" id="11_upqqh"]
+[ext_resource type="AudioStream" uid="uid://da15skwt1asku" path="res://assets/sfx/door_close.wav" id="12_18yfv"]
 [ext_resource type="Texture2D" uid="uid://hbl2mu5xb4q0" path="res://assets/misc/generator.png" id="12_dklhu"]
 [ext_resource type="Texture2D" uid="uid://636f7q423tb4" path="res://assets/fire2.png" id="13_cpxeq"]
 [ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="14_tfgrp"]
@@ -18,6 +20,9 @@
 [ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="16_bkqxm"]
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="17_vbb3v"]
 [ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="18_8sxdv"]
+[ext_resource type="AudioStream" uid="uid://c3qj8flkkcu08" path="res://assets/sfx/jumpscare.wav" id="21_3ue2b"]
+[ext_resource type="AudioStream" uid="uid://b3p23x8pnesjj" path="res://assets/sfx/bump.wav" id="22_sbxc6"]
+[ext_resource type="AudioStream" uid="uid://dy7r32r0hep8q" path="res://assets/sfx/ambience.wav" id="23_yymtc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
 atlas = ExtResource("10_pkt0k")
@@ -224,6 +229,12 @@ offset_right = 462.0
 offset_bottom = 262.0
 color = Color(0, 0, 0, 1)
 
+[node name="door_open" type="AudioStreamPlayer" parent="Office"]
+stream = ExtResource("11_upqqh")
+
+[node name="door_close" type="AudioStreamPlayer" parent="Office"]
+stream = ExtResource("12_18yfv")
+
 [node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
 
@@ -301,6 +312,15 @@ difficulty = 3
 wait_time = 180.0
 autostart = true
 
+[node name="jumpscare" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_3ue2b")
+
+[node name="bump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_sbxc6")
+
+[node name="ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_yymtc")
+
 [connection signal="player_in_generator" from="." to="Tiamat" method="_on_night_player_in_generator"]
 [connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]
 [connection signal="generatorTravel" from="Office" to="." method="_on_office_generator_travel"]
@@ -315,4 +335,8 @@ autostart = true
 [connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]
+[connection signal="attacked" from="Tiamat" to="." method="_on_tiamat_attacked"]
+[connection signal="attacked" from="Bird" to="." method="_on_bird_attacked"]
+[connection signal="attacked" from="Intruder" to="." method="_on_intruder_attacked"]
+[connection signal="attacked" from="Wally" to="." method="_on_wally_attacked"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

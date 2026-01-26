@@ -9,6 +9,8 @@ class_name WallyAI
 @onready var attack_interval = $WallyTimer
 @onready var wallySprite: AnimatedSprite2D = $AnimatedSprite2D
 
+signal attacked
+
 var position_id = 1
 var past_pos = 1
 var has_got_you = false
@@ -42,7 +44,7 @@ func move_forward() -> void:
 	if position_id == 7 && !has_got_you:
 		print("got you!")
 		has_got_you = true
-		#attacked.emit(self)
+		attacked.emit
 	past_pos = position_id
 
 #NOTICE: This function will need to be replaced with something more simple

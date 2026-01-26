@@ -1,4 +1,5 @@
 extends Node2D
+class_name TiamatAI
 
 @export var enemy_name = "Tiamat"
 @export var difficulty: int = 1

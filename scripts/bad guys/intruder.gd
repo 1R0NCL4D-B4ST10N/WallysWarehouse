@@ -8,6 +8,7 @@ class_name IntruderAI
 
 @onready var attack_interval = $IntruderTimer
 @onready var intruderSprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var bump: AudioStreamPlayer = $"../bump"
 
 signal attacked
 
@@ -49,6 +50,7 @@ func movement_opportunity() -> void:
 		position = get_tree().current_scene.cam_array[position_id].global_position
 		handle_sprites(position_id)
 		print("Intruder is blocked!")
+		bump.play()
 	elif x < d:
 		move_forward()
 	else:
