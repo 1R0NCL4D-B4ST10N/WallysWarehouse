@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_j2dgk")
-volume = 5.0
+volume = 0.6
 tutorial = false
 night = 3
