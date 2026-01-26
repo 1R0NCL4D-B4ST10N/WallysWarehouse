@@ -9,6 +9,7 @@ var currentNight: int = 0
 
 @onready var tutorial_button: CheckButton = $Tutorial
 @onready var volume_slider: HSlider = $Volume
+@onready var ambience: AudioStreamPlayer = $ambience
 
 
 # Called when the node enters the scene tree for the first time.
@@ -23,6 +24,11 @@ func _ready() -> void:
 	print(tutorialBool)
 	print(volume)
 	print(currentNight)
+	
+
+func _process(delta: float) -> void:
+	if (!ambience.playing):
+		ambience.play()
 
 
 

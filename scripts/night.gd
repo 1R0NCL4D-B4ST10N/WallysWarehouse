@@ -6,7 +6,6 @@ extends Node2D
 @onready var tutorial: Label = $Office/Tutorial
 @onready var timer: Timer = $Timer
 @onready var jumpscare: AudioStreamPlayer = $jumpscare
-@onready var ambience: AudioStreamPlayer = $ambience
 @onready var tiamat: TiamatAI = $Tiamat
 @onready var bird: BirdAI = $Bird
 @onready var intruder: IntruderAI = $Intruder
@@ -28,7 +27,6 @@ func _ready() -> void:
 	else:
 		tutorial.visible = false
 	jumpscare.volume_db = SaveLoad.SaveFileData.volume
-	ambience.volume_db = SaveLoad.SaveFileData.volume
 
 
 func handle_cams(switch_index):

@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://chh7en34jl565"]
+[gd_scene load_steps=27 format=3 uid="uid://chh7en34jl565"]
 
 [ext_resource type="Script" uid="uid://ygi3snq20fvs" path="res://scripts/night.gd" id="1_par8p"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="2_07ayf"]
@@ -20,7 +20,6 @@
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="17_605bi"]
 [ext_resource type="AudioStream" uid="uid://c3qj8flkkcu08" path="res://assets/sfx/jumpscare.wav" id="19_amkfg"]
 [ext_resource type="AudioStream" uid="uid://b3p23x8pnesjj" path="res://assets/sfx/bump.wav" id="20_cmuwi"]
-[ext_resource type="AudioStream" uid="uid://dy7r32r0hep8q" path="res://assets/sfx/ambience.wav" id="21_ltla5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
 atlas = ExtResource("10_saprx")
@@ -306,9 +305,6 @@ stream = ExtResource("19_amkfg")
 
 [node name="bump" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("20_cmuwi")
-
-[node name="ambience" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("21_ltla5")
 
 [connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]
 [connection signal="generatorTravel" from="Office" to="." method="_on_office_generator_travel"]
