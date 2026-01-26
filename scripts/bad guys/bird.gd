@@ -36,6 +36,7 @@ func _ready():
 	attack_interval.wait_time = time
 	attack_interval.start()
 	handle_sprites(position_id)
+	bump.volume_db = SaveLoad.SaveFileData.volume
 	
 
 func _on_bird_timer_timeout() -> void:

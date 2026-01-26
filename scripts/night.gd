@@ -27,6 +27,8 @@ func _ready() -> void:
 		tutorial.visible = true
 	else:
 		tutorial.visible = false
+	jumpscare.volume_db = SaveLoad.SaveFileData.volume
+	ambience.volume_db = SaveLoad.SaveFileData.volume
 
 
 func handle_cams(switch_index):
