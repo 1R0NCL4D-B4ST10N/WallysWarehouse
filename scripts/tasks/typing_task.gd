@@ -9,6 +9,7 @@ signal go_back
 @onready var remaining_count = $RemainingCount
 var alphabet = ["A","B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L",
 "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+var wally_sequence = ["ILOVEWALLY","ABCDEFGHIJKLMNOPQRSTUVWXYZ","ODOVAINOPHOBIA","HIPPOPOTOMONSTROSESQUIPPEDALIOPHOBIA"]
 var sequence_size = -1
 var choice = -1
 var sequence = ""

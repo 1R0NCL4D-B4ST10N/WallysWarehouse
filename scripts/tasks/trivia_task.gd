@@ -8,8 +8,10 @@ signal go_back
 @onready var fourth_choice = $Buttons/FourthChoice
 @onready var question_label = $Question
 
-var questions_list = ["Test1", "Test2", "Test3"]
-var options_list = [["1","2","3", "4"], ["5", "6", "7", "8"], ["9", "10", "11", "12"]]
+var questions_list = ["What camera does 'the bird' start on?", "Who is the purple guy in the warehouse?", "What is the dragon's name?", "What is the Intruder's starting camera?", "What is the name of the walrus?", "What kind of bird is 'the bird'?", "How many heads does Tiamat have?"]
+var options_list = [["W2","W4","J1", "W1"], ["The Intruder", "Obviously William", "Some Guy", "Evil Dude"], ["Tiamat", "Smaug", "Mushu", "Hookfang"],["W4", "W2", "J1", "W3"],["Wally", "William", "Willy", "John"],["Penguin", "Parrot", "Eagle", "Shoebill"],["5", "6", "7", "4"]]
+var wally_questions = ["Is Wally a cheater?", "Who is the best of the cast?", "Do you like my warehouse?"]
+var wally_options = [["No", "Yes", "Yeah", "Yup"], ["Wally (i agree)", "The Bird (yawn)", "The Intruder (gross)", "Tiamat (too scary)"], ["Yes!!", "Uh..","Maybe?"]]
 var buttons = []
 var options = []
 
