@@ -76,6 +76,7 @@ label_settings = SubResource("LabelSettings_teyv1")
 
 [node name="WallyTaskManager" type="Node2D" parent="."]
 unique_name_in_owner = true
+visible = false
 position = Vector2(364, 281)
 
 [node name="WallyButton" type="Button" parent="WallyTaskManager"]
