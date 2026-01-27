@@ -9,6 +9,7 @@
 font_size = 22
 
 [node name="TaskMenu" type="Node2D" unique_id=1814657075]
+visible = false
 script = ExtResource("1_frai8")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1266469823]
