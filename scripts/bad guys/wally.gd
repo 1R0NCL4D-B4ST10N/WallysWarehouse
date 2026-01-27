@@ -3,7 +3,7 @@ class_name WallyAI
 
 @export var enemy_name := "Wally"
 @export var difficulty := 1
-@export var start_id: int = 1
+@export var start_id: int = 3
 @export var time: float = 3.0
 
 @onready var attack_interval = $WallyTimer
@@ -54,7 +54,7 @@ func move_forward() -> void:
 			if (position_id == 3 || position_id == 5):
 				position_id = 7
 				has_got_you = true
-				attacked.emit
+				attacked.emit()
 			else:
 				position_id = rng.randi_range(0, 7)
 		print(enemy_name + str(position_id))
