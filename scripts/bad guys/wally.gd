@@ -12,6 +12,8 @@ class_name WallyAI
 var position_id = 1
 var past_pos = 1
 var has_got_you = false
+var rightIsClosed = false
+var leftIsClosed = false
 var rng = RandomNumberGenerator.new()
 
 func _ready():
@@ -34,7 +36,10 @@ func movement_opportunity() -> void:
 func move_forward() -> void:
 	if (!has_got_you):
 		while (past_pos == position_id):
-			position_id = rng.randi_range(0, 7)
+			if (position_id == 3 || position_id == 5):
+				pass
+			else:
+				position_id = rng.randi_range(0, 7)
 		print(enemy_name + str(position_id))
 		position = get_tree().current_scene.cam_array[position_id].global_position
 		#moved.emit(position_id)
@@ -47,9 +52,6 @@ func move_forward() -> void:
 
 #NOTICE: This function will need to be replaced with something more simple
 #it would be way easier in terms of scaling if we didnt have all of these ifs
-#ALSO: since wally's tasks arent implemented yet, he can just teleport into
-#the office and kill you, which is kind of lame--but that's a problem for a 
-#later date.
 
 func handle_sprites(position_id):
 	wallySprite.flip_h = false
@@ -94,3 +96,8 @@ func handle_sprites(position_id):
 		scale = Vector2(4,4)
 		position.y += 100
 		position.x -= 25
+		
+func _on_office_right_door_closed(doorState):
+	rightIsClosed = doorState
+func _on_office_left_door_closed(doorState):
+	leftIsClosed = doorState
