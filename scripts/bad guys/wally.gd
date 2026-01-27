@@ -3,11 +3,12 @@ class_name WallyAI
 
 @export var enemy_name := "Wally"
 @export var difficulty := 1
-@export var start_id: int = 7
+@export var start_id: int = 1
 @export var time: float = 3.0
 
 @onready var attack_interval = $WallyTimer
 @onready var wallySprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var bump: AudioStreamPlayer = $"../bump"
 
 signal attacked
 
@@ -32,14 +33,28 @@ func _on_wally_timer_timeout() -> void:
 func movement_opportunity() -> void:
 	var d := difficulty
 	var x := rng.randi_range(0,20)
-	if x < d:
-		move_forward()
-		
+	if (position_id == 5 && rightIsClosed == true):
+		position_id = 1
+		position = get_tree().current_scene.cam_array[position_id].global_position
+		handle_sprites(position_id)
+		print("Wally is blocked! (Right)")
+		bump.play()
+	elif (position_id == 3 && leftIsClosed == true):
+		position_id = 1
+		position = get_tree().current_scene.cam_array[position_id].global_position
+		handle_sprites(position_id)
+		print("Wally is blocked! (Left)")
+		bump.play()
+	else:
+		if (x < d):
+			move_forward()
 func move_forward() -> void:
 	if (!has_got_you):
 		while (past_pos == position_id):
 			if (position_id == 3 || position_id == 5):
-				pass
+				position_id = 7
+				has_got_you = true
+				attacked.emit
 			else:
 				position_id = rng.randi_range(0, 7)
 		print(enemy_name + str(position_id))

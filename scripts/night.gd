@@ -8,7 +8,7 @@ extends Node2D
 @onready var tutorial: Label = $Office/Tutorial
 @onready var timer: Timer = $Timer
 @onready var jumpscare: AudioStreamPlayer = $jumpscare
-@onready var tiamat: TiamatAI = $Tiamat
+@onready var tiamat = $Tiamat
 @onready var bird: BirdAI = $Bird
 @onready var intruder: IntruderAI = $Intruder
 @onready var wally: WallyAI = $Wally
