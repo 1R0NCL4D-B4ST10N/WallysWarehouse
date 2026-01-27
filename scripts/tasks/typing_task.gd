@@ -66,11 +66,13 @@ func randomize_wally_typing():
 
 func _on_back_button_pressed() -> void:
 	emit_signal("go_back")
+	is_completed = false
 
 
 func _on_finish_button_pressed() -> void:
 	if (is_completed):
 		emit_signal("go_back")
+		is_completed = false
 
 
 func wally_mode() -> void:

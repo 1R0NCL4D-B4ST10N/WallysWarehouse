@@ -1,23 +1,23 @@
-[gd_scene load_steps=3 format=3 uid="uid://0x3o13k5adtp"]
+[gd_scene format=3 uid="uid://0x3o13k5adtp"]
 
 [ext_resource type="Script" uid="uid://dffk3toxor8g6" path="res://scripts/tasks/ordering_task.gd" id="1_02s7e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u421d"]
 font_size = 24
 
-[node name="OrderingTask" type="Node2D"]
+[node name="OrderingTask" type="Node2D" unique_id=871690031]
 script = ExtResource("1_02s7e")
 
-[node name="Background" type="ColorRect" parent="."]
-modulate = Color(0, 0, 0, 0.258824)
+[node name="Background" type="ColorRect" parent="." unique_id=1547984489]
+modulate = Color(0.3882353, 0.3764706, 0.36862746, 0.5529412)
 offset_left = 76.0
 offset_top = 69.0
 offset_right = 1074.0
 offset_bottom = 576.0
 
-[node name="Buttons" type="Node2D" parent="."]
+[node name="Buttons" type="Node2D" parent="." unique_id=1023630240]
 
-[node name="ZeroButton" type="Button" parent="Buttons"]
+[node name="ZeroButton" type="Button" parent="Buttons" unique_id=453765377]
 offset_left = 140.0
 offset_top = 129.0
 offset_right = 278.0
@@ -25,7 +25,7 @@ offset_bottom = 263.0
 toggle_mode = true
 text = "0"
 
-[node name="OneButton" type="Button" parent="Buttons"]
+[node name="OneButton" type="Button" parent="Buttons" unique_id=1985401739]
 offset_left = 325.0
 offset_top = 129.0
 offset_right = 463.0
@@ -33,7 +33,7 @@ offset_bottom = 263.0
 toggle_mode = true
 text = "1"
 
-[node name="TwoButton" type="Button" parent="Buttons"]
+[node name="TwoButton" type="Button" parent="Buttons" unique_id=780466432]
 offset_left = 518.0
 offset_top = 128.0
 offset_right = 656.0
@@ -41,7 +41,7 @@ offset_bottom = 262.0
 toggle_mode = true
 text = "2"
 
-[node name="ThreeButton" type="Button" parent="Buttons"]
+[node name="ThreeButton" type="Button" parent="Buttons" unique_id=960573628]
 offset_left = 702.0
 offset_top = 128.0
 offset_right = 840.0
@@ -49,7 +49,7 @@ offset_bottom = 262.0
 toggle_mode = true
 text = "3"
 
-[node name="FourButton" type="Button" parent="Buttons"]
+[node name="FourButton" type="Button" parent="Buttons" unique_id=147562917]
 offset_left = 878.0
 offset_top = 127.0
 offset_right = 1016.0
@@ -57,7 +57,7 @@ offset_bottom = 261.0
 toggle_mode = true
 text = "4"
 
-[node name="FiveButton" type="Button" parent="Buttons"]
+[node name="FiveButton" type="Button" parent="Buttons" unique_id=1220606655]
 offset_left = 141.0
 offset_top = 288.0
 offset_right = 279.0
@@ -65,7 +65,7 @@ offset_bottom = 422.0
 toggle_mode = true
 text = "5"
 
-[node name="SixButton" type="Button" parent="Buttons"]
+[node name="SixButton" type="Button" parent="Buttons" unique_id=734244431]
 offset_left = 326.0
 offset_top = 287.0
 offset_right = 464.0
@@ -73,7 +73,7 @@ offset_bottom = 421.0
 toggle_mode = true
 text = "6"
 
-[node name="SevenButton" type="Button" parent="Buttons"]
+[node name="SevenButton" type="Button" parent="Buttons" unique_id=2108586587]
 offset_left = 519.0
 offset_top = 286.0
 offset_right = 657.0
@@ -81,7 +81,7 @@ offset_bottom = 420.0
 toggle_mode = true
 text = "7"
 
-[node name="EightButton" type="Button" parent="Buttons"]
+[node name="EightButton" type="Button" parent="Buttons" unique_id=2009396420]
 offset_left = 703.0
 offset_top = 285.0
 offset_right = 841.0
@@ -89,7 +89,7 @@ offset_bottom = 419.0
 toggle_mode = true
 text = "8"
 
-[node name="NineButton" type="Button" parent="Buttons"]
+[node name="NineButton" type="Button" parent="Buttons" unique_id=758241762]
 offset_left = 880.0
 offset_top = 285.0
 offset_right = 1018.0
@@ -97,7 +97,7 @@ offset_bottom = 419.0
 toggle_mode = true
 text = "9"
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1122970466]
 offset_left = 370.0
 offset_top = 481.0
 offset_right = 804.0
@@ -105,7 +105,7 @@ offset_bottom = 522.0
 text = "Press the buttons in increasing order!"
 label_settings = SubResource("LabelSettings_u421d")
 
-[node name="BackButton" type="Button" parent="."]
+[node name="BackButton" type="Button" parent="." unique_id=756090795]
 offset_left = 200.0
 offset_top = 503.0
 offset_right = 314.0
@@ -113,7 +113,7 @@ offset_bottom = 557.0
 text = "Back
 "
 
-[node name="FinishButton" type="Button" parent="."]
+[node name="FinishButton" type="Button" parent="." unique_id=1597495700]
 offset_left = 854.0
 offset_top = 501.0
 offset_right = 968.0

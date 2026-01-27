@@ -3,7 +3,7 @@ class_name WallyAI
 
 @export var enemy_name := "Wally"
 @export var difficulty := 1
-@export var start_id: int = 3
+@export var start_id: int = 1
 @export var time: float = 3.0
 
 @onready var attack_interval = $WallyTimer

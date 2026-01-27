@@ -12,7 +12,7 @@ font_size = 22
 script = ExtResource("1_frai8")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1266469823]
-modulate = Color(0, 0, 0, 0.258824)
+modulate = Color(0.40871853, 0.37711036, 0.35603818, 0.5803922)
 offset_left = 76.0
 offset_top = 69.0
 offset_right = 1074.0
@@ -103,6 +103,14 @@ visible = false
 [node name="TriviaTask" parent="." unique_id=132366818 instance=ExtResource("4_u5ypx")]
 visible = false
 
+[node name="BackButton" type="Button" parent="." unique_id=1950166168]
+offset_left = 121.0
+offset_top = 498.0
+offset_right = 215.0
+offset_bottom = 542.0
+text = "Go Back
+"
+
 [connection signal="randomize_pos" from="." to="OrderingTask" method="randomize_pos"]
 [connection signal="randomize_question" from="." to="TriviaTask" method="randomize_question"]
 [connection signal="randomize_sequence" from="." to="TypingTask" method="randomize_sequence"]
@@ -115,3 +123,4 @@ visible = false
 [connection signal="go_back" from="OrderingTask" to="." method="_on_ordering_task_go_back"]
 [connection signal="go_back" from="TypingTask" to="." method="_on_typing_task_go_back"]
 [connection signal="go_back" from="TriviaTask" to="." method="_on_trivia_task_go_back"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

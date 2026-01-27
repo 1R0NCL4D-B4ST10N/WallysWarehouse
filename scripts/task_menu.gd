@@ -4,6 +4,7 @@ extends Node2D
 @onready var ordering_task = $OrderingTask
 @onready var typing_task = $TypingTask
 @onready var trivia_task = $TriviaTask
+@onready var back_button = $BackButton
 
 var choice = -1
 
@@ -33,7 +34,7 @@ func handle_task_menu(is_visible : bool):
 	%OrderingTaskManager.visible = is_visible
 	%TriviaManager.visible = is_visible
 	%TypingManager.visible = is_visible
-	%WallyTaskManager.visible = is_visible
+	back_button.visible = is_visible
 
 
 func _on_ordering_task_go_back() -> void:
@@ -61,3 +62,7 @@ func _on_wally_button_pressed() -> void:
 		handle_task_menu(false)
 		typing_task.visible = true
 		emit_signal("wally_mode")
+
+
+func _on_back_button_pressed() -> void:
+	visible = false

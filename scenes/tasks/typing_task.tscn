@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://daab5pmil2rfp"]
+[gd_scene format=3 uid="uid://daab5pmil2rfp"]
 
 [ext_resource type="Script" uid="uid://db6dbjmq2nr4u" path="res://scripts/tasks/typing_task.gd" id="1_pu33y"]
 
@@ -11,17 +11,17 @@ font_size = 50
 [sub_resource type="LabelSettings" id="LabelSettings_ybruq"]
 font_size = 32
 
-[node name="TypingTask" type="Node2D"]
+[node name="TypingTask" type="Node2D" unique_id=758864483]
 script = ExtResource("1_pu33y")
 
-[node name="Background" type="ColorRect" parent="."]
-modulate = Color(0, 0, 0, 0.258824)
+[node name="Background" type="ColorRect" parent="." unique_id=420142567]
+modulate = Color(0.38039216, 0.3764706, 0.38039216, 0.5686275)
 offset_left = 76.0
 offset_top = 69.0
 offset_right = 1074.0
 offset_bottom = 576.0
 
-[node name="Instructions" type="Label" parent="."]
+[node name="Instructions" type="Label" parent="." unique_id=463402562]
 offset_left = 249.0
 offset_top = 118.0
 offset_right = 915.0
@@ -29,7 +29,7 @@ offset_bottom = 173.0
 text = "Type the sequence shown below!"
 label_settings = SubResource("LabelSettings_q8xvi")
 
-[node name="Sequence" type="Label" parent="."]
+[node name="Sequence" type="Label" parent="." unique_id=1236424501]
 offset_left = 384.0
 offset_top = 269.0
 offset_right = 862.0
@@ -38,7 +38,7 @@ text = "A-B-C-D-E-F"
 label_settings = SubResource("LabelSettings_pu33y")
 autowrap_mode = 3
 
-[node name="BackButton" type="Button" parent="."]
+[node name="BackButton" type="Button" parent="." unique_id=365317575]
 offset_left = 111.0
 offset_top = 498.0
 offset_right = 225.0
@@ -46,7 +46,7 @@ offset_bottom = 552.0
 text = "Back
 "
 
-[node name="RemainingCount" type="Label" parent="."]
+[node name="RemainingCount" type="Label" parent="." unique_id=1035766712]
 offset_left = 392.0
 offset_top = 497.0
 offset_right = 727.0
@@ -54,7 +54,7 @@ offset_bottom = 550.0
 text = "Letters Remaining: 99"
 label_settings = SubResource("LabelSettings_ybruq")
 
-[node name="FinishButton" type="Button" parent="."]
+[node name="FinishButton" type="Button" parent="." unique_id=1368285933]
 offset_left = 891.0
 offset_top = 496.0
 offset_right = 1007.0

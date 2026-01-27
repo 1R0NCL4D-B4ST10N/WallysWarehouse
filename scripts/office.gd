@@ -4,6 +4,7 @@ extends Node2D
 
 @onready var leftDoorClosed: bool = false
 @onready var rightDoorClosed: bool = false
+@onready var taskMenu = $TaskMenu
 @onready var door_open: AudioStreamPlayer = $door_open
 @onready var door_close: AudioStreamPlayer = $door_close
 
@@ -47,3 +48,7 @@ func _on_camera_button_pressed() -> void:
 
 func _on_generator_button_pressed() -> void:
 	generatorTravel.emit()
+
+
+func _on_task_button_pressed() -> void:
+	taskMenu.visible = true

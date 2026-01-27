@@ -83,6 +83,7 @@ func _on_back_button_pressed() -> void:
 	second_choice.disabled = false
 	third_choice.disabled = false
 	fourth_choice.disabled = false
+	is_completed = false
 
 
 func _on_correct_choice_pressed() -> void:
@@ -115,6 +116,11 @@ func disableAll():
 func _on_finish_button_pressed() -> void:
 	if (is_completed):
 		emit_signal("go_back")
+		correct_choice.disabled = false
+		second_choice.disabled = false
+		third_choice.disabled = false
+		fourth_choice.disabled = false
+		is_completed = false
 
 
 func wally_mode() -> void:

@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="14_tfgrp"]
 [ext_resource type="PackedScene" uid="uid://b4mvmg8ashyxr" path="res://scenes/bad guys/tiamat.tscn" id="15_x2d2t"]
 [ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="16_bkqxm"]
+[ext_resource type="PackedScene" uid="uid://d0sktijtl1vwt" path="res://scenes/TaskMenu.tscn" id="16_sbxc6"]
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="17_vbb3v"]
 [ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="18_8sxdv"]
 [ext_resource type="AudioStream" uid="uid://c3qj8flkkcu08" path="res://assets/sfx/jumpscare.wav" id="21_3ue2b"]
@@ -313,6 +314,17 @@ stream = ExtResource("11_upqqh")
 [node name="door_close" type="AudioStreamPlayer" parent="Office" unique_id=815508946]
 stream = ExtResource("12_18yfv")
 
+[node name="TaskMenu" parent="Office" unique_id=1814657075 instance=ExtResource("16_sbxc6")]
+z_index = 48
+
+[node name="TaskButton" type="Button" parent="Office" unique_id=158624268]
+offset_left = 518.0
+offset_top = 447.0
+offset_right = 640.0
+offset_bottom = 497.0
+text = "Tasks
+"
+
 [node name="Generator" type="Node2D" parent="." unique_id=1510549374]
 position = Vector2(2306, 1301)
 
@@ -410,6 +422,12 @@ stream = ExtResource("22_sbxc6")
 [connection signal="button_up" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_up"]
 [connection signal="button_down" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_down"]
 [connection signal="button_up" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_up"]
+[connection signal="randomize_pos" from="Office/TaskMenu" to="Office/TaskMenu/OrderingTask" method="randomize_pos"]
+[connection signal="randomize_question" from="Office/TaskMenu" to="Office/TaskMenu/TriviaTask" method="randomize_question"]
+[connection signal="randomize_sequence" from="Office/TaskMenu" to="Office/TaskMenu/TypingTask" method="randomize_sequence"]
+[connection signal="wally_mode" from="Office/TaskMenu" to="Office/TaskMenu/TypingTask" method="wally_mode"]
+[connection signal="wally_mode" from="Office/TaskMenu" to="Office/TaskMenu/TriviaTask" method="wally_mode"]
+[connection signal="pressed" from="Office/TaskButton" to="Office" method="_on_task_button_pressed"]
 [connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]

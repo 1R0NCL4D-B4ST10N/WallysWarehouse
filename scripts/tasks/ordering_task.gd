@@ -31,6 +31,9 @@ func _ready() -> void:
 	randomize_pos()
 
 func _on_back_button_pressed():
+	#for some reason reset buttons in this way only works after called twice
+	reset_buttons()
+	reset_buttons()
 	emit_signal("go_back")
 
 #currently W.I.P due to null refs
@@ -164,4 +167,6 @@ func _on_finish_button_pressed() -> void:
 		#TODO subtract from total ordering amount
 	else:
 		print("Not all of the buttons are pressed!")
+	#for some reason reset buttons only works after called twice
+	reset_buttons()
 	reset_buttons()
