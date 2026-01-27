@@ -9,6 +9,7 @@ signal go_back
 @onready var remaining_count = $RemainingCount
 var alphabet = ["A","B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L",
 "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+var wally_sequence = ["ILOVEWALLY","ABCDEFGHIJKLMNOPQRSTUVWXYZ","ODOVAINOPHOBIA","HIPPOPOTOMONSTROSESQUIPPEDALIOPHOBIA"]
 var sequence_size = -1
 var choice = -1
 var sequence = ""
@@ -19,6 +20,7 @@ var is_completed = false
 
 func _ready() -> void:
 	randomize_sequence()
+	
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and not event.is_pressed() and !is_completed:
@@ -53,5 +55,23 @@ func randomize_sequence():
 	letter_count = keys_to_press.size()
 	remaining_count.text = "Letters Remaining: " + str(letter_count)
 
+func randomize_wally_typing():
+	choice = randi_range(0,3)
+	sequence = wally_sequence.get(choice)
+	sequence_label.text = sequence
+	sequence.to_lower()
+	keys_to_press = sequence.split()
+	letter_count = keys_to_press.size()
+	remaining_count.text = "Letters Remaining: " + str(letter_count)
+
 func _on_back_button_pressed() -> void:
 	emit_signal("go_back")
+
+
+func _on_finish_button_pressed() -> void:
+	if (is_completed):
+		emit_signal("go_back")
+
+
+func wally_mode() -> void:
+	randomize_wally_typing()

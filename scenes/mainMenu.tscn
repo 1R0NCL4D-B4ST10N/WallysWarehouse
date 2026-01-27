@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://0fdx6cqhpmyg"]
+[gd_scene load_steps=8 format=3 uid="uid://0fdx6cqhpmyg"]
 
 [ext_resource type="Script" uid="uid://x6nbjqmh1s7e" path="res://scripts/main_menu.gd" id="1_qkhwq"]
 [ext_resource type="PackedScene" uid="uid://bx4nqpaw2c7vl" path="res://scenes/nights/night1.tscn" id="2_7nrmo"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://chh7en34jl565" path="res://scenes/nights/night3.tscn" id="4_ldpc3"]
 [ext_resource type="PackedScene" uid="uid://d2k7h3ms25yiw" path="res://scenes/nights/night4.tscn" id="5_clbkb"]
 [ext_resource type="PackedScene" uid="uid://gea58tk1w10m" path="res://scenes/nights/night5.tscn" id="5_y35fp"]
+[ext_resource type="AudioStream" uid="uid://dy7r32r0hep8q" path="res://assets/sfx/ambience.wav" id="7_ldpc3"]
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_qkhwq")
@@ -73,7 +74,8 @@ offset_left = 51.0
 offset_top = 67.0
 offset_right = 205.0
 offset_bottom = 93.0
-value = 100.0
+max_value = 1.0
+step = 0.1
 
 [node name="VolumeLabel" type="Label" parent="."]
 unique_name_in_owner = true
@@ -83,6 +85,9 @@ offset_top = 94.0
 offset_right = 206.0
 offset_bottom = 117.0
 text = "Volume"
+
+[node name="ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ldpc3")
 
 [connection signal="pressed" from="ContinueGame" to="." method="_on_continue_game_pressed"]
 [connection signal="toggled" from="Tutorial" to="." method="_on_tutorial_toggled"]

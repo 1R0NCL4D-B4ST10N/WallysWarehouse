@@ -8,8 +8,10 @@ signal go_back
 @onready var fourth_choice = $Buttons/FourthChoice
 @onready var question_label = $Question
 
-var questions_list = ["Test1", "Test2", "Test3"]
-var options_list = [["1","2","3", "4"], ["5", "6", "7", "8"], ["9", "10", "11", "12"]]
+var questions_list = ["What camera does 'the bird' start on?", "Who is the purple guy in the warehouse?", "What is the dragon's name?", "What is the Intruder's starting camera?", "What is the name of the walrus?", "What kind of bird is 'the bird'?", "How many heads does Tiamat have?"]
+var options_list = [["W2","W4","J1", "W1"], ["The Intruder", "Obviously William", "Some Guy", "Evil Dude"], ["Tiamat", "Smaug", "Mushu", "Hookfang"],["W4", "W2", "J1", "W3"],["Wally", "William", "Willy", "John"],["Penguin", "Parrot", "Eagle", "Shoebill"],["5", "6", "7", "4"]]
+var wally_questions = ["Is Wally a cheater?", "Who is the best of the cast?", "Do you like my warehouse?"]
+var wally_options = [["No", "Yes", "Yeah", "Yup"], ["Wally (i agree)", "The Bird (yawn)", "The Intruder (gross)", "Tiamat (too scary)"], ["Yes!!", "Uh..","Maybe?", "No..."]]
 var buttons = []
 var options = []
 
@@ -24,6 +26,9 @@ var second_pos = -1
 var first_button = -1
 var second_button = -1
 
+var is_completed = false
+var is_wally = false
+
 func _ready():
 	randomize_question()
 
@@ -32,12 +37,18 @@ func _ready():
 #and that the correct option is always in the first spot
 
 func randomize_question():
-	choice = randi_range(0,questions_list.size()-1)
-	question_label.text = "Question: " + questions_list.get(choice)
+	
+	if (!is_wally):
+		choice = randi_range(0,questions_list.size()-1)
+		question_label.text = "Question: " + questions_list.get(choice)
+		options = options_list.get(choice)
+	else:
+		choice = randi_range(0,wally_questions.size()-1)
+		question_label.text = "Question: " + wally_questions.get(choice)
+		options = wally_options.get(choice)
 	
 	#options assigned to buttons
-	
-	options = options_list.get(choice)
+
 	correct_choice.text = options.get(0)
 	second_choice.text = options.get(1)
 	third_choice.text = options.get(2)
@@ -76,6 +87,7 @@ func _on_back_button_pressed() -> void:
 
 func _on_correct_choice_pressed() -> void:
 	print("RIGHT!")
+	is_completed = true
 	disableAll()
 
 func _on_second_choice_pressed() -> void:
@@ -98,3 +110,13 @@ func disableAll():
 	second_choice.disabled = true
 	third_choice.disabled = true
 	fourth_choice.disabled = true
+
+
+func _on_finish_button_pressed() -> void:
+	if (is_completed):
+		emit_signal("go_back")
+
+
+func wally_mode() -> void:
+	is_wally = true
+	randomize_question()

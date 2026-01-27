@@ -1,8 +1,11 @@
-[gd_scene load_steps=22 format=3 uid="uid://bqrljivq8uspn"]
+[gd_scene load_steps=29 format=3 uid="uid://bqrljivq8uspn"]
 
 [ext_resource type="Script" uid="uid://ygi3snq20fvs" path="res://scripts/night.gd" id="1_fgjna"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="2_cx3lr"]
+[ext_resource type="PackedScene" uid="uid://b0o0g5pq3ui6k" path="res://scenes/tasks/trivia_task.tscn" id="2_qk5mh"]
 [ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/areas/janitorcloset.png" id="3_1gif7"]
+[ext_resource type="PackedScene" uid="uid://daab5pmil2rfp" path="res://scenes/tasks/typing_task.tscn" id="3_j0r7g"]
+[ext_resource type="PackedScene" uid="uid://0x3o13k5adtp" path="res://scenes/tasks/ordering_task.tscn" id="4_va385"]
 [ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/areas/bathroom.png" id="4_ytdwj"]
 [ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/areas/warehouse1.png" id="5_8s0mn"]
 [ext_resource type="Texture2D" uid="uid://bj8o4q8vvwm4k" path="res://assets/areas/warehouse2.png" id="6_rkcqs"]
@@ -10,11 +13,15 @@
 [ext_resource type="Texture2D" uid="uid://bgjpxoox23jg" path="res://assets/areas/warehouse4.png" id="8_ggaln"]
 [ext_resource type="Script" uid="uid://3fjo1pjfvolr" path="res://scripts/office.gd" id="9_yn506"]
 [ext_resource type="Texture2D" uid="uid://ddhn83k4pii75" path="res://assets/areas/officespritesheet.png" id="10_ndbec"]
+[ext_resource type="AudioStream" uid="uid://6gb1flydt3v6" path="res://assets/sfx/door_open.wav" id="11_6362d"]
 [ext_resource type="Texture2D" uid="uid://bdichdn5mi0qi" path="res://assets/areas/generatorroom.png" id="11_hydbx"]
+[ext_resource type="AudioStream" uid="uid://da15skwt1asku" path="res://assets/sfx/door_close.wav" id="12_ddm1c"]
 [ext_resource type="Texture2D" uid="uid://hbl2mu5xb4q0" path="res://assets/misc/generator.png" id="12_gkayb"]
 [ext_resource type="Texture2D" uid="uid://636f7q423tb4" path="res://assets/fire2.png" id="13_xw6kg"]
 [ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="14_o16g4"]
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="17_50vg7"]
+[ext_resource type="AudioStream" uid="uid://c3qj8flkkcu08" path="res://assets/sfx/jumpscare.wav" id="18_qk5mh"]
+[ext_resource type="AudioStream" uid="uid://b3p23x8pnesjj" path="res://assets/sfx/bump.wav" id="19_j0r7g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
 atlas = ExtResource("10_ndbec")
@@ -74,6 +81,8 @@ z_index = -50
 script = ExtResource("1_fgjna")
 cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
 cameraOverlay = NodePath("CameraOverlay")
+tasksArray = Array[PackedScene]([ExtResource("2_qk5mh"), ExtResource("3_j0r7g"), ExtResource("4_va385")])
+numTasks = 5
 
 [node name="Pantry" type="Node2D" parent="."]
 
@@ -206,19 +215,25 @@ action_mode = 0
 [node name="Tutorial" type="Label" parent="Office"]
 modulate = Color(0, 1, 0, 1)
 z_index = 15
-offset_left = 432.0
-offset_top = 138.0
-offset_right = 732.0
-offset_bottom = 291.0
+offset_left = 346.0
+offset_top = 59.0
+offset_right = 811.0
+offset_bottom = 318.0
 text = "The Intruder is now active. He will come from your right side. Close the door to make him go away."
 autowrap_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="Office/Tutorial"]
 z_index = -1
 layout_mode = 0
-offset_right = 301.0
-offset_bottom = 160.0
+offset_right = 464.0
+offset_bottom = 260.0
 color = Color(0, 0, 0, 1)
+
+[node name="door_open" type="AudioStreamPlayer" parent="Office"]
+stream = ExtResource("11_6362d")
+
+[node name="door_close" type="AudioStreamPlayer" parent="Office"]
+stream = ExtResource("12_ddm1c")
 
 [node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
@@ -285,6 +300,12 @@ difficulty = 3
 [node name="Timer" type="Timer" parent="."]
 wait_time = 180.0
 autostart = true
+
+[node name="jumpscare" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_qk5mh")
+
+[node name="bump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_j0r7g")
 
 [connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]
 [connection signal="generatorTravel" from="Office" to="." method="_on_office_generator_travel"]

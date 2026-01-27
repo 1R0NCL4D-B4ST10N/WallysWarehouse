@@ -25,6 +25,7 @@ var second_button = -1
 @onready var nine_button: Button = $Buttons/NineButton
 
 var buttons = []
+var is_completed = false
 
 func _ready() -> void:
 	randomize_pos()
@@ -152,6 +153,15 @@ func _on_nine_button_toggled(toggled_on: bool) -> void:
 	if current_val == 8:
 		current_val = 9
 		nine_button.disabled = true
-		reset_buttons()
+		is_completed = true
 	else:
 		reset_buttons()
+
+
+func _on_finish_button_pressed() -> void:
+	if is_completed:
+		emit_signal("go_back")
+		#TODO subtract from total ordering amount
+	else:
+		print("Not all of the buttons are pressed!")
+	reset_buttons()

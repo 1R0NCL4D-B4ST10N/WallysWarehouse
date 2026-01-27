@@ -9,6 +9,7 @@ var currentNight: int = 0
 
 @onready var tutorial_button: CheckButton = $Tutorial
 @onready var volume_slider: HSlider = $Volume
+@onready var ambience: AudioStreamPlayer = $ambience
 
 
 # Called when the node enters the scene tree for the first time.
@@ -23,12 +24,18 @@ func _ready() -> void:
 	print(tutorialBool)
 	print(volume)
 	print(currentNight)
+	
+
+func _process(delta: float) -> void:
+	if (!ambience.playing):
+		ambience.play()
 
 
 
 func _on_continue_game_pressed() -> void:
 	currentNight = SaveLoad.SaveFileData.night
 	get_tree().change_scene_to_packed(nightArray[currentNight])
+	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
 
 
 func _on_new_game_pressed() -> void:

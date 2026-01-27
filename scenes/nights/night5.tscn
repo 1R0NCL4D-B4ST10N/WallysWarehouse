@@ -1,9 +1,12 @@
-[gd_scene load_steps=25 format=3 uid="uid://gea58tk1w10m"]
+[gd_scene load_steps=32 format=3 uid="uid://gea58tk1w10m"]
 
 [ext_resource type="Script" uid="uid://ygi3snq20fvs" path="res://scripts/night.gd" id="1_dyld2"]
+[ext_resource type="PackedScene" uid="uid://b0o0g5pq3ui6k" path="res://scenes/tasks/trivia_task.tscn" id="2_3ue2b"]
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="2_jkdur"]
 [ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/areas/janitorcloset.png" id="3_cbh01"]
+[ext_resource type="PackedScene" uid="uid://daab5pmil2rfp" path="res://scenes/tasks/typing_task.tscn" id="3_sbxc6"]
 [ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/areas/bathroom.png" id="4_0hntf"]
+[ext_resource type="PackedScene" uid="uid://0x3o13k5adtp" path="res://scenes/tasks/ordering_task.tscn" id="4_yymtc"]
 [ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/areas/warehouse1.png" id="5_q6qk0"]
 [ext_resource type="Texture2D" uid="uid://bj8o4q8vvwm4k" path="res://assets/areas/warehouse2.png" id="6_tepyw"]
 [ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/areas/warehouse3.png" id="7_tw1v3"]
@@ -11,6 +14,8 @@
 [ext_resource type="Script" uid="uid://3fjo1pjfvolr" path="res://scripts/office.gd" id="9_7fuv2"]
 [ext_resource type="Texture2D" uid="uid://ddhn83k4pii75" path="res://assets/areas/officespritesheet.png" id="10_pkt0k"]
 [ext_resource type="Texture2D" uid="uid://bdichdn5mi0qi" path="res://assets/areas/generatorroom.png" id="11_8fr5q"]
+[ext_resource type="AudioStream" uid="uid://6gb1flydt3v6" path="res://assets/sfx/door_open.wav" id="11_upqqh"]
+[ext_resource type="AudioStream" uid="uid://da15skwt1asku" path="res://assets/sfx/door_close.wav" id="12_18yfv"]
 [ext_resource type="Texture2D" uid="uid://hbl2mu5xb4q0" path="res://assets/misc/generator.png" id="12_dklhu"]
 [ext_resource type="Texture2D" uid="uid://636f7q423tb4" path="res://assets/fire2.png" id="13_cpxeq"]
 [ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="14_tfgrp"]
@@ -18,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="16_bkqxm"]
 [ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="17_vbb3v"]
 [ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="18_8sxdv"]
+[ext_resource type="AudioStream" uid="uid://c3qj8flkkcu08" path="res://assets/sfx/jumpscare.wav" id="21_3ue2b"]
+[ext_resource type="AudioStream" uid="uid://b3p23x8pnesjj" path="res://assets/sfx/bump.wav" id="22_sbxc6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
 atlas = ExtResource("10_pkt0k")
@@ -77,6 +84,8 @@ z_index = -50
 script = ExtResource("1_dyld2")
 cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
 cameraOverlay = NodePath("CameraOverlay")
+tasksArray = Array[PackedScene]([ExtResource("2_3ue2b"), ExtResource("3_sbxc6"), ExtResource("4_yymtc")])
+numTasks = 11
 
 [node name="Pantry" type="Node2D" parent="."]
 
@@ -209,19 +218,100 @@ action_mode = 0
 [node name="Tutorial" type="Label" parent="Office"]
 modulate = Color(0, 1, 0, 1)
 z_index = 15
-offset_left = 432.0
-offset_top = 138.0
-offset_right = 732.0
-offset_bottom = 291.0
-text = "Wally is now active. He teleports around the building and also enters your office. Good luck!"
+offset_left = 347.0
+offset_top = 59.0
+offset_right = 811.0
+offset_bottom = 308.0
+text = "Wally is now active. He teleports around the building and also enters your office to give you a task. Good luck!
+"
 autowrap_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="Office/Tutorial"]
+[node name="Cover" type="Node2D" parent="Office/Tutorial"]
+
+[node name="ColorRect" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
-layout_mode = 0
-offset_right = 301.0
-offset_bottom = 160.0
+offset_left = -2.0
+offset_right = 462.0
+offset_bottom = 229.0
 color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 335.0
+offset_top = 228.0
+offset_right = 341.0
+offset_bottom = 233.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 330.0
+offset_top = 232.0
+offset_right = 336.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 326.0
+offset_top = 232.0
+offset_right = 332.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 326.0
+offset_top = 236.0
+offset_right = 332.0
+offset_bottom = 241.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 322.0
+offset_top = 236.0
+offset_right = 328.0
+offset_bottom = 241.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 322.0
+offset_top = 240.0
+offset_right = 328.0
+offset_bottom = 245.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 317.0
+offset_top = 243.0
+offset_right = 323.0
+offset_bottom = 248.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 370.0
+offset_top = 228.0
+offset_right = 420.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect10" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 70.0
+offset_top = 227.0
+offset_right = 192.0
+offset_bottom = 236.0
+color = Color(0, 0, 0, 1)
+
+[node name="door_open" type="AudioStreamPlayer" parent="Office"]
+stream = ExtResource("11_upqqh")
+
+[node name="door_close" type="AudioStreamPlayer" parent="Office"]
+stream = ExtResource("12_18yfv")
 
 [node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
@@ -300,6 +390,12 @@ difficulty = 3
 wait_time = 180.0
 autostart = true
 
+[node name="jumpscare" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_3ue2b")
+
+[node name="bump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_sbxc6")
+
 [connection signal="player_in_generator" from="." to="Tiamat" method="_on_night_player_in_generator"]
 [connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]
 [connection signal="generatorTravel" from="Office" to="." method="_on_office_generator_travel"]
@@ -314,4 +410,8 @@ autostart = true
 [connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
 [connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]
+[connection signal="attacked" from="Tiamat" to="." method="_on_tiamat_attacked"]
+[connection signal="attacked" from="Bird" to="." method="_on_bird_attacked"]
+[connection signal="attacked" from="Intruder" to="." method="_on_intruder_attacked"]
+[connection signal="attacked" from="Wally" to="." method="_on_wally_attacked"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

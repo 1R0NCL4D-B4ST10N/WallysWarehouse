@@ -59,15 +59,23 @@ offset_bottom = 497.0
 text = "Fourth"
 
 [node name="BackButton" type="Button" parent="."]
-offset_left = 518.0
-offset_top = 509.0
-offset_right = 632.0
-offset_bottom = 563.0
+offset_left = 356.0
+offset_top = 507.0
+offset_right = 470.0
+offset_bottom = 561.0
 text = "Back
 "
+
+[node name="FinishButton" type="Button" parent="."]
+offset_left = 683.0
+offset_top = 506.0
+offset_right = 785.0
+offset_bottom = 560.0
+text = "Finish"
 
 [connection signal="pressed" from="Buttons/CorrectChoice" to="." method="_on_correct_choice_pressed"]
 [connection signal="pressed" from="Buttons/SecondChoice" to="." method="_on_second_choice_pressed"]
 [connection signal="pressed" from="Buttons/ThirdChoice" to="." method="_on_third_choice_pressed"]
 [connection signal="pressed" from="Buttons/FourthChoice" to="." method="_on_fourth_choice_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="FinishButton" to="." method="_on_finish_button_pressed"]

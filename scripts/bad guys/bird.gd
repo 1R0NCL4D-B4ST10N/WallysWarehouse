@@ -18,6 +18,7 @@ class_name BirdAI
 @onready var attack_interval: Timer = $BirdTimer
 @onready var birdSprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var main := get_tree().current_scene
+@onready var bump: AudioStreamPlayer = $"../bump"
 
 signal attacked
 
@@ -35,6 +36,7 @@ func _ready():
 	attack_interval.wait_time = time
 	attack_interval.start()
 	handle_sprites(position_id)
+	bump.volume_db = SaveLoad.SaveFileData.volume
 	
 
 func _on_bird_timer_timeout() -> void:
@@ -51,6 +53,7 @@ func movement_opportunity() -> void:
 		position = get_tree().current_scene.cam_array[position_id].global_position
 		handle_sprites(position_id)
 		print("Bird is blocked!")
+		bump.play()
 	elif x < d && !is_watched():
 		move_forward()
 	else:

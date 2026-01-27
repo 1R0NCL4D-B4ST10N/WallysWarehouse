@@ -2,9 +2,17 @@ extends Node2D
 
 @export var cam_array : Array[Camera2D]=[]
 @export var cameraOverlay := Control
+@export var tasksArray: Array[PackedScene]=[]
+@export var numTasks: int = 0;
 
 @onready var tutorial: Label = $Office/Tutorial
 @onready var timer: Timer = $Timer
+@onready var jumpscare: AudioStreamPlayer = $jumpscare
+@onready var tiamat: TiamatAI = $Tiamat
+@onready var bird: BirdAI = $Bird
+@onready var intruder: IntruderAI = $Intruder
+@onready var wally: WallyAI = $Wally
+
 
 signal player_in_generator(state : bool)
 
@@ -20,10 +28,8 @@ func _ready() -> void:
 		tutorial.visible = true
 	else:
 		tutorial.visible = false
+	jumpscare.volume_db = SaveLoad.SaveFileData.volume
 
-func _process(delta: float) -> void:
-	if timer.time_left < 160:
-		tutorial.visible = false
 
 func handle_cams(switch_index):
 	var chosen = cam_array.get(switch_index)
@@ -73,6 +79,8 @@ func _on_timer_timeout() -> void:
 
 func _on_intruder_attacked() -> void:
 	cam_array.get(7).make_current()
+	intruder.intruderSprite.z_index = 500
+	jumpscare.play()
 	print("You died!")
 	await get_tree().create_timer(3).timeout
 	get_tree().change_scene_to_packed(MAIN_MENU)
@@ -80,6 +88,8 @@ func _on_intruder_attacked() -> void:
 
 func _on_bird_attacked() -> void:
 	cam_array.get(7).make_current()
+	bird.birdSprite.z_index = 500
+	jumpscare.play()
 	print("You died!")
 	await get_tree().create_timer(3).timeout
 	get_tree().change_scene_to_packed(MAIN_MENU)
@@ -87,6 +97,17 @@ func _on_bird_attacked() -> void:
 
 func _on_tiamat_attacked() -> void:
 	cam_array.get(8).make_current()
+	tiamat.tiamatSprite.z_index = 500
+	jumpscare.play()
+	print("You died!")
+	await get_tree().create_timer(3).timeout
+	get_tree().change_scene_to_packed(MAIN_MENU)
+
+
+func _on_wally_attacked() -> void:
+	cam_array.get(7).make_current()
+	wally.wallySprite.z_index = 1000
+	jumpscare.play()
 	print("You died!")
 	await get_tree().create_timer(3).timeout
 	get_tree().change_scene_to_packed(MAIN_MENU)

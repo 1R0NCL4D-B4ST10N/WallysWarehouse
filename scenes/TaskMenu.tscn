@@ -76,6 +76,7 @@ label_settings = SubResource("LabelSettings_teyv1")
 
 [node name="WallyTaskManager" type="Node2D" parent="." unique_id=697842948]
 unique_name_in_owner = true
+visible = false
 position = Vector2(364, 281)
 
 [node name="WallyButton" type="Button" parent="WallyTaskManager" unique_id=45959269]
@@ -105,9 +106,12 @@ visible = false
 [connection signal="randomize_pos" from="." to="OrderingTask" method="randomize_pos"]
 [connection signal="randomize_question" from="." to="TriviaTask" method="randomize_question"]
 [connection signal="randomize_sequence" from="." to="TypingTask" method="randomize_sequence"]
+[connection signal="wally_mode" from="." to="TypingTask" method="wally_mode"]
+[connection signal="wally_mode" from="." to="TriviaTask" method="wally_mode"]
 [connection signal="pressed" from="OrderingTaskManager/OrderingButton" to="." method="_on_ordering_button_pressed"]
 [connection signal="pressed" from="TriviaManager/TriviaButton" to="." method="_on_trivia_button_pressed"]
 [connection signal="pressed" from="TypingManager/TypeButton" to="." method="_on_type_button_pressed"]
+[connection signal="pressed" from="WallyTaskManager/WallyButton" to="." method="_on_wally_button_pressed"]
 [connection signal="go_back" from="OrderingTask" to="." method="_on_ordering_task_go_back"]
 [connection signal="go_back" from="TypingTask" to="." method="_on_typing_task_go_back"]
 [connection signal="go_back" from="TriviaTask" to="." method="_on_trivia_task_go_back"]
