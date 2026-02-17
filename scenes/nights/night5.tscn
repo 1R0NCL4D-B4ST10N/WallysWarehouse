@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://gea58tk1w10m"]
+[gd_scene load_steps=33 format=3 uid="uid://gea58tk1w10m"]
 
 [ext_resource type="Script" uid="uid://ygi3snq20fvs" path="res://scripts/night.gd" id="1_dyld2"]
 [ext_resource type="PackedScene" uid="uid://b0o0g5pq3ui6k" path="res://scenes/tasks/trivia_task.tscn" id="2_3ue2b"]
@@ -80,7 +80,7 @@ initial_velocity_min = 658.82
 initial_velocity_max = 876.47
 gravity = Vector3(0, 0, 0)
 
-[node name="Night" type="Node2D" unique_id=1184110514 node_paths=PackedStringArray("cam_array", "cameraOverlay")]
+[node name="Night" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
 z_index = -50
 script = ExtResource("1_dyld2")
 cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
@@ -88,119 +88,119 @@ cameraOverlay = NodePath("CameraOverlay")
 tasksArray = Array[PackedScene]([ExtResource("2_3ue2b"), ExtResource("3_sbxc6"), ExtResource("4_yymtc")])
 numTasks = 11
 
-[node name="Pantry" type="Node2D" parent="." unique_id=236447263]
+[node name="Pantry" type="Node2D" parent="."]
 
-[node name="Background" type="Sprite2D" parent="Pantry" unique_id=1577441983]
+[node name="Background" type="Sprite2D" parent="Pantry"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("2_jkdur")
 
-[node name="PantryCam" type="Camera2D" parent="Pantry" unique_id=2066951839]
+[node name="PantryCam" type="Camera2D" parent="Pantry"]
 position = Vector2(575, 324)
 
-[node name="Closet" type="Node2D" parent="." unique_id=1224840551]
+[node name="Closet" type="Node2D" parent="."]
 position = Vector2(1153, 1)
 
-[node name="Background" type="Sprite2D" parent="Closet" unique_id=1251330532]
+[node name="Background" type="Sprite2D" parent="Closet"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("3_cbh01")
 
-[node name="ClosetCam" type="Camera2D" parent="Closet" unique_id=425478200]
+[node name="ClosetCam" type="Camera2D" parent="Closet"]
 position = Vector2(575, 324)
 
-[node name="Bathroom" type="Node2D" parent="." unique_id=1508954873]
+[node name="Bathroom" type="Node2D" parent="."]
 position = Vector2(2306, 1)
 
-[node name="Background" type="Sprite2D" parent="Bathroom" unique_id=984317356]
+[node name="Background" type="Sprite2D" parent="Bathroom"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("4_0hntf")
 
-[node name="BathCam" type="Camera2D" parent="Bathroom" unique_id=49634192]
+[node name="BathCam" type="Camera2D" parent="Bathroom"]
 position = Vector2(575, 324)
 
-[node name="Warehouse1" type="Node2D" parent="." unique_id=518709003]
+[node name="Warehouse1" type="Node2D" parent="."]
 position = Vector2(0, 650)
 
-[node name="Background" type="Sprite2D" parent="Warehouse1" unique_id=104504484]
+[node name="Background" type="Sprite2D" parent="Warehouse1"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("5_q6qk0")
 
-[node name="Ware1Cam" type="Camera2D" parent="Warehouse1" unique_id=679615851]
+[node name="Ware1Cam" type="Camera2D" parent="Warehouse1"]
 position = Vector2(575, 324)
 
-[node name="Warehouse2" type="Node2D" parent="." unique_id=447551530]
+[node name="Warehouse2" type="Node2D" parent="."]
 position = Vector2(1153, 650)
 
-[node name="Background" type="Sprite2D" parent="Warehouse2" unique_id=1381444312]
+[node name="Background" type="Sprite2D" parent="Warehouse2"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("6_tepyw")
 flip_h = true
 
-[node name="Ware2Cam" type="Camera2D" parent="Warehouse2" unique_id=1605447792]
+[node name="Ware2Cam" type="Camera2D" parent="Warehouse2"]
 position = Vector2(575, 324)
 
-[node name="Warehouse3" type="Node2D" parent="." unique_id=1530291569]
+[node name="Warehouse3" type="Node2D" parent="."]
 position = Vector2(2306, 651)
 
-[node name="Background" type="Sprite2D" parent="Warehouse3" unique_id=1496821087]
+[node name="Background" type="Sprite2D" parent="Warehouse3"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("7_tw1v3")
 
-[node name="Ware3Cam" type="Camera2D" parent="Warehouse3" unique_id=873266627]
+[node name="Ware3Cam" type="Camera2D" parent="Warehouse3"]
 position = Vector2(575, 324)
 
-[node name="Warehouse4" type="Node2D" parent="." unique_id=965433607]
+[node name="Warehouse4" type="Node2D" parent="."]
 position = Vector2(0, 1301)
 
-[node name="Background" type="Sprite2D" parent="Warehouse4" unique_id=1336090626]
+[node name="Background" type="Sprite2D" parent="Warehouse4"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("8_ncs0o")
 flip_h = true
 
-[node name="Ware4Cam" type="Camera2D" parent="Warehouse4" unique_id=454916734]
+[node name="Ware4Cam" type="Camera2D" parent="Warehouse4"]
 position = Vector2(575, 324)
 
-[node name="Office" type="Node2D" parent="." unique_id=2078207163]
+[node name="Office" type="Node2D" parent="."]
 position = Vector2(1152, 1301)
 script = ExtResource("9_7fuv2")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office" unique_id=2145478891]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
 texture_filter = 1
 position = Vector2(575, 322.5)
 scale = Vector2(4.38023, 3.875)
 sprite_frames = SubResource("SpriteFrames_gqmmt")
 
-[node name="OfficeView" type="Camera2D" parent="Office" unique_id=448240152]
+[node name="OfficeView" type="Camera2D" parent="Office"]
 position = Vector2(575, 324)
 
-[node name="CameraButton" type="Button" parent="Office" unique_id=1935395138]
+[node name="CameraButton" type="Button" parent="Office"]
 offset_left = 288.0
 offset_top = 574.0
 offset_right = 388.0
 offset_bottom = 624.0
 text = "Camera"
 
-[node name="GeneratorButton" type="Button" parent="Office" unique_id=2015427804]
+[node name="GeneratorButton" type="Button" parent="Office"]
 offset_left = 764.0
 offset_top = 574.0
 offset_right = 864.0
 offset_bottom = 624.0
 text = "Generator"
 
-[node name="LeftDoorButton" type="Button" parent="Office" unique_id=1278929734]
+[node name="LeftDoorButton" type="Button" parent="Office"]
 modulate = Color(1, 1, 1, 0)
 offset_left = 69.0
 offset_top = 56.0
@@ -208,7 +208,7 @@ offset_right = 269.0
 offset_bottom = 556.0
 action_mode = 0
 
-[node name="RightDoorButton" type="Button" parent="Office" unique_id=1176167065]
+[node name="RightDoorButton" type="Button" parent="Office"]
 modulate = Color(1, 1, 1, 0)
 offset_left = 873.0
 offset_top = 54.0
@@ -216,7 +216,7 @@ offset_right = 1073.0
 offset_bottom = 554.0
 action_mode = 0
 
-[node name="Tutorial" type="Label" parent="Office" unique_id=1759665897]
+[node name="Tutorial" type="Label" parent="Office"]
 modulate = Color(0, 1, 0, 1)
 z_index = 15
 offset_left = 347.0
@@ -227,16 +227,16 @@ text = "Wally is now active. He teleports around the building and also enters yo
 "
 autowrap_mode = 2
 
-[node name="Cover" type="Node2D" parent="Office/Tutorial" unique_id=1459423135]
+[node name="Cover" type="Node2D" parent="Office/Tutorial"]
 
-[node name="ColorRect" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=175661113]
+[node name="ColorRect" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = -2.0
 offset_right = 462.0
 offset_bottom = 229.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect2" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=550874490]
+[node name="ColorRect2" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 335.0
 offset_top = 228.0
@@ -244,7 +244,7 @@ offset_right = 341.0
 offset_bottom = 233.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect3" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=1953759056]
+[node name="ColorRect3" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 330.0
 offset_top = 232.0
@@ -252,7 +252,7 @@ offset_right = 336.0
 offset_bottom = 237.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect4" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=1760184823]
+[node name="ColorRect4" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 326.0
 offset_top = 232.0
@@ -260,7 +260,7 @@ offset_right = 332.0
 offset_bottom = 237.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect5" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=891366104]
+[node name="ColorRect5" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 326.0
 offset_top = 236.0
@@ -268,7 +268,7 @@ offset_right = 332.0
 offset_bottom = 241.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect6" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=1038733320]
+[node name="ColorRect6" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 322.0
 offset_top = 236.0
@@ -276,7 +276,7 @@ offset_right = 328.0
 offset_bottom = 241.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect7" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=1583309516]
+[node name="ColorRect7" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 322.0
 offset_top = 240.0
@@ -284,7 +284,7 @@ offset_right = 328.0
 offset_bottom = 245.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect8" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=1614143158]
+[node name="ColorRect8" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 317.0
 offset_top = 243.0
@@ -292,7 +292,7 @@ offset_right = 323.0
 offset_bottom = 248.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect9" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=1646532489]
+[node name="ColorRect9" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 370.0
 offset_top = 228.0
@@ -300,7 +300,7 @@ offset_right = 420.0
 offset_bottom = 237.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect10" type="ColorRect" parent="Office/Tutorial/Cover" unique_id=790539660]
+[node name="ColorRect10" type="ColorRect" parent="Office/Tutorial/Cover"]
 z_index = -1
 offset_left = 70.0
 offset_top = 227.0
@@ -308,16 +308,16 @@ offset_right = 192.0
 offset_bottom = 236.0
 color = Color(0, 0, 0, 1)
 
-[node name="door_open" type="AudioStreamPlayer" parent="Office" unique_id=2147010684]
+[node name="door_open" type="AudioStreamPlayer" parent="Office"]
 stream = ExtResource("11_upqqh")
 
-[node name="door_close" type="AudioStreamPlayer" parent="Office" unique_id=815508946]
+[node name="door_close" type="AudioStreamPlayer" parent="Office"]
 stream = ExtResource("12_18yfv")
 
-[node name="TaskMenu" parent="Office" unique_id=1814657075 instance=ExtResource("16_sbxc6")]
+[node name="TaskMenu" parent="Office" instance=ExtResource("16_sbxc6")]
 z_index = 48
 
-[node name="TaskButton" type="Button" parent="Office" unique_id=158624268]
+[node name="TaskButton" type="Button" parent="Office"]
 offset_left = 518.0
 offset_top = 447.0
 offset_right = 640.0
@@ -325,16 +325,16 @@ offset_bottom = 497.0
 text = "Tasks
 "
 
-[node name="Generator" type="Node2D" parent="." unique_id=1510549374]
+[node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
 
-[node name="Background" type="Sprite2D" parent="Generator" unique_id=2105776154]
+[node name="Background" type="Sprite2D" parent="Generator"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("11_8fr5q")
 
-[node name="Generator" type="Sprite2D" parent="Generator" unique_id=1398012931]
+[node name="Generator" type="Sprite2D" parent="Generator"]
 light_mask = 2
 visibility_layer = 3
 z_index = 20
@@ -343,7 +343,7 @@ position = Vector2(601, 515)
 scale = Vector2(3.39806, 4.08889)
 texture = ExtResource("12_dklhu")
 
-[node name="GenElec" type="GPUParticles2D" parent="Generator" unique_id=1207209889]
+[node name="GenElec" type="GPUParticles2D" parent="Generator"]
 modulate = Color(1, 1, 0, 1)
 position = Vector2(721, 456)
 rotation = -2.61799
@@ -352,24 +352,24 @@ lifetime = 5.0
 speed_scale = 1.5
 process_material = SubResource("ParticleProcessMaterial_85g3d")
 
-[node name="GenView" type="Camera2D" parent="Generator" unique_id=1766107945]
+[node name="GenView" type="Camera2D" parent="Generator"]
 position = Vector2(575, 324)
 
-[node name="FlashButton" type="Button" parent="Generator" unique_id=1318400889]
+[node name="FlashButton" type="Button" parent="Generator"]
 offset_left = 288.0
 offset_top = 574.0
 offset_right = 388.0
 offset_bottom = 624.0
 text = "Flash"
 
-[node name="OfficeButton" type="Button" parent="Generator" unique_id=244125614]
+[node name="OfficeButton" type="Button" parent="Generator"]
 offset_left = 764.0
 offset_top = 574.0
 offset_right = 864.0
 offset_bottom = 624.0
 text = "Office"
 
-[node name="GenSmoke" type="GPUParticles2D" parent="Generator" unique_id=692638006]
+[node name="GenSmoke" type="GPUParticles2D" parent="Generator"]
 unique_name_in_owner = true
 position = Vector2(449, 442)
 scale = Vector2(0.1, 0.1)
@@ -379,34 +379,34 @@ explosiveness = 0.23
 randomness = 0.8
 process_material = SubResource("ParticleProcessMaterial_dp3eg")
 
-[node name="CameraOverlay" parent="." unique_id=1414055273 instance=ExtResource("14_tfgrp")]
+[node name="CameraOverlay" parent="." instance=ExtResource("14_tfgrp")]
 z_index = 50
 offset_left = -1.0
 offset_right = -1.0
 
-[node name="Tiamat" parent="." unique_id=1729536699 instance=ExtResource("15_x2d2t")]
+[node name="Tiamat" parent="." instance=ExtResource("15_x2d2t")]
 position = Vector2(3065, 1683)
 scale = Vector2(2.5, 2.5)
 difficulty = 10
 
-[node name="Bird" parent="." unique_id=2091580570 instance=ExtResource("16_bkqxm")]
+[node name="Bird" parent="." instance=ExtResource("16_bkqxm")]
 difficulty = 7
 
-[node name="Intruder" parent="." unique_id=1911366571 instance=ExtResource("17_vbb3v")]
+[node name="Intruder" parent="." instance=ExtResource("17_vbb3v")]
 difficulty = 8
 
-[node name="Wally" parent="." unique_id=1444180336 instance=ExtResource("18_8sxdv")]
+[node name="Wally" parent="." instance=ExtResource("18_8sxdv")]
 z_index = 49
 difficulty = 3
 
-[node name="Timer" type="Timer" parent="." unique_id=2029151740]
+[node name="Timer" type="Timer" parent="."]
 wait_time = 180.0
 autostart = true
 
-[node name="jumpscare" type="AudioStreamPlayer" parent="." unique_id=1110102888]
+[node name="jumpscare" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("21_3ue2b")
 
-[node name="bump" type="AudioStreamPlayer" parent="." unique_id=415730333]
+[node name="bump" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("22_sbxc6")
 
 [connection signal="player_in_generator" from="." to="Tiamat" method="_on_night_player_in_generator"]
@@ -422,11 +422,6 @@ stream = ExtResource("22_sbxc6")
 [connection signal="button_up" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_up"]
 [connection signal="button_down" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_down"]
 [connection signal="button_up" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_up"]
-[connection signal="randomize_pos" from="Office/TaskMenu" to="Office/TaskMenu/OrderingTask" method="randomize_pos"]
-[connection signal="randomize_question" from="Office/TaskMenu" to="Office/TaskMenu/TriviaTask" method="randomize_question"]
-[connection signal="randomize_sequence" from="Office/TaskMenu" to="Office/TaskMenu/TypingTask" method="randomize_sequence"]
-[connection signal="wally_mode" from="Office/TaskMenu" to="Office/TaskMenu/TypingTask" method="wally_mode"]
-[connection signal="wally_mode" from="Office/TaskMenu" to="Office/TaskMenu/TriviaTask" method="wally_mode"]
 [connection signal="pressed" from="Office/TaskButton" to="Office" method="_on_task_button_pressed"]
 [connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]

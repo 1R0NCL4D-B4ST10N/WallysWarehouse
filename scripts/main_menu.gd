@@ -4,8 +4,9 @@ extends Node2D
 @export var nightArray: Array[PackedScene]=[]
 
 var tutorialBool: bool = true
-var volume: float = 100.0
+var volume: float = 1.0
 var currentNight: int = 0
+var complete: bool = false
 
 @onready var tutorial_button: CheckButton = $Tutorial
 @onready var volume_slider: HSlider = $Volume
@@ -17,9 +18,13 @@ func _ready() -> void:
 	SaveLoad._load()
 	volume = SaveLoad.SaveFileData.volume
 	volume_slider.value = SaveLoad.SaveFileData.volume
+	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
 	tutorialBool = SaveLoad.SaveFileData.tutorial
 	tutorial_button.set_pressed_no_signal(SaveLoad.SaveFileData.tutorial)
 	currentNight = SaveLoad.SaveFileData.night
+	if currentNight == 4:
+		%CustomNightMenu.visible = true
+		
 	
 	print(tutorialBool)
 	print(volume)
@@ -81,4 +86,5 @@ func _on_tutorial_toggled(toggled_on: bool) -> void:
 func _on_volume_value_changed(value: float) -> void:
 	volume = value
 	SaveLoad.SaveFileData.volume = volume
+	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
 	SaveLoad._save()

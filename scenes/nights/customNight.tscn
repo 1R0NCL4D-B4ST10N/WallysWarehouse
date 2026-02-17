@@ -1,0 +1,438 @@
+[gd_scene load_steps=33 format=3 uid="uid://cnxs1ingo3b58"]
+
+[ext_resource type="Script" uid="uid://ygi3snq20fvs" path="res://scripts/night.gd" id="1_n4owp"]
+[ext_resource type="PackedScene" uid="uid://b0o0g5pq3ui6k" path="res://scenes/tasks/trivia_task.tscn" id="2_r4424"]
+[ext_resource type="PackedScene" uid="uid://daab5pmil2rfp" path="res://scenes/tasks/typing_task.tscn" id="3_l72vd"]
+[ext_resource type="PackedScene" uid="uid://0x3o13k5adtp" path="res://scenes/tasks/ordering_task.tscn" id="4_ow8kj"]
+[ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="5_8xcxa"]
+[ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/areas/janitorcloset.png" id="6_jnpd3"]
+[ext_resource type="Texture2D" uid="uid://dqd4rytslqxqy" path="res://assets/areas/bathroom.png" id="7_gx38g"]
+[ext_resource type="Texture2D" uid="uid://bi7l384k5uerw" path="res://assets/areas/warehouse1.png" id="8_352o3"]
+[ext_resource type="Texture2D" uid="uid://bj8o4q8vvwm4k" path="res://assets/areas/warehouse2.png" id="9_pvvx6"]
+[ext_resource type="Texture2D" uid="uid://bpbdi0wsik5ll" path="res://assets/areas/warehouse3.png" id="10_ur8cy"]
+[ext_resource type="Texture2D" uid="uid://bgjpxoox23jg" path="res://assets/areas/warehouse4.png" id="11_5aqo6"]
+[ext_resource type="Script" uid="uid://3fjo1pjfvolr" path="res://scripts/office.gd" id="12_f6mqp"]
+[ext_resource type="Texture2D" uid="uid://ddhn83k4pii75" path="res://assets/areas/officespritesheet.png" id="13_22yve"]
+[ext_resource type="AudioStream" uid="uid://6gb1flydt3v6" path="res://assets/sfx/door_open.wav" id="14_k78im"]
+[ext_resource type="AudioStream" uid="uid://da15skwt1asku" path="res://assets/sfx/door_close.wav" id="15_vpgep"]
+[ext_resource type="PackedScene" uid="uid://d0sktijtl1vwt" path="res://scenes/TaskMenu.tscn" id="16_15iko"]
+[ext_resource type="Texture2D" uid="uid://bdichdn5mi0qi" path="res://assets/areas/generatorroom.png" id="17_hcj70"]
+[ext_resource type="Texture2D" uid="uid://hbl2mu5xb4q0" path="res://assets/misc/generator.png" id="18_0v4mn"]
+[ext_resource type="Texture2D" uid="uid://636f7q423tb4" path="res://assets/fire2.png" id="19_yshgi"]
+[ext_resource type="PackedScene" uid="uid://q70sj280jkm3" path="res://scenes/camera_overlay.tscn" id="20_2w7h7"]
+[ext_resource type="PackedScene" uid="uid://b4mvmg8ashyxr" path="res://scenes/bad guys/tiamat.tscn" id="21_0cyom"]
+[ext_resource type="PackedScene" uid="uid://bgblsvqnd0lvv" path="res://scenes/bad guys/bird.tscn" id="22_5s825"]
+[ext_resource type="PackedScene" uid="uid://b1v1ejkab43m3" path="res://scenes/bad guys/intruder.tscn" id="23_p7uh7"]
+[ext_resource type="PackedScene" uid="uid://bga4uc81gqq52" path="res://scenes/bad guys/wally.tscn" id="24_pas2a"]
+[ext_resource type="AudioStream" uid="uid://c3qj8flkkcu08" path="res://assets/sfx/jumpscare.wav" id="25_odyos"]
+[ext_resource type="AudioStream" uid="uid://b3p23x8pnesjj" path="res://assets/sfx/bump.wav" id="26_l218l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
+atlas = ExtResource("13_22yve")
+region = Rect2(0, 0, 263, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+atlas = ExtResource("13_22yve")
+region = Rect2(263, 0, 263, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqmmt"]
+atlas = ExtResource("13_22yve")
+region = Rect2(526, 0, 263, 168)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gqmmt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp3eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ld40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqmmt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_85g3d"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(5, 5, 5)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+initial_velocity_min = -200.0
+initial_velocity_max = -50.0
+gravity = Vector3(0, 98, 0)
+scale_min = 4.0
+scale_max = 4.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dp3eg"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 33.889
+initial_velocity_min = 658.82
+initial_velocity_max = 876.47
+gravity = Vector3(0, 0, 0)
+
+[node name="Night" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
+z_index = -50
+script = ExtResource("1_n4owp")
+cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
+cameraOverlay = NodePath("CameraOverlay")
+tasksArray = Array[PackedScene]([ExtResource("2_r4424"), ExtResource("3_l72vd"), ExtResource("4_ow8kj")])
+numTasks = 11
+
+[node name="Pantry" type="Node2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="Pantry"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("5_8xcxa")
+
+[node name="PantryCam" type="Camera2D" parent="Pantry"]
+position = Vector2(575, 324)
+
+[node name="Closet" type="Node2D" parent="."]
+position = Vector2(1153, 1)
+
+[node name="Background" type="Sprite2D" parent="Closet"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("6_jnpd3")
+
+[node name="ClosetCam" type="Camera2D" parent="Closet"]
+position = Vector2(575, 324)
+
+[node name="Bathroom" type="Node2D" parent="."]
+position = Vector2(2306, 1)
+
+[node name="Background" type="Sprite2D" parent="Bathroom"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("7_gx38g")
+
+[node name="BathCam" type="Camera2D" parent="Bathroom"]
+position = Vector2(575, 324)
+
+[node name="Warehouse1" type="Node2D" parent="."]
+position = Vector2(0, 650)
+
+[node name="Background" type="Sprite2D" parent="Warehouse1"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("8_352o3")
+
+[node name="Ware1Cam" type="Camera2D" parent="Warehouse1"]
+position = Vector2(575, 324)
+
+[node name="Warehouse2" type="Node2D" parent="."]
+position = Vector2(1153, 650)
+
+[node name="Background" type="Sprite2D" parent="Warehouse2"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("9_pvvx6")
+flip_h = true
+
+[node name="Ware2Cam" type="Camera2D" parent="Warehouse2"]
+position = Vector2(575, 324)
+
+[node name="Warehouse3" type="Node2D" parent="."]
+position = Vector2(2306, 651)
+
+[node name="Background" type="Sprite2D" parent="Warehouse3"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("10_ur8cy")
+
+[node name="Ware3Cam" type="Camera2D" parent="Warehouse3"]
+position = Vector2(575, 324)
+
+[node name="Warehouse4" type="Node2D" parent="."]
+position = Vector2(0, 1301)
+
+[node name="Background" type="Sprite2D" parent="Warehouse4"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("11_5aqo6")
+flip_h = true
+
+[node name="Ware4Cam" type="Camera2D" parent="Warehouse4"]
+position = Vector2(575, 324)
+
+[node name="Office" type="Node2D" parent="."]
+position = Vector2(1152, 1301)
+script = ExtResource("12_f6mqp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
+texture_filter = 1
+position = Vector2(575, 322.5)
+scale = Vector2(4.38023, 3.875)
+sprite_frames = SubResource("SpriteFrames_gqmmt")
+
+[node name="OfficeView" type="Camera2D" parent="Office"]
+position = Vector2(575, 324)
+
+[node name="CameraButton" type="Button" parent="Office"]
+offset_left = 288.0
+offset_top = 574.0
+offset_right = 388.0
+offset_bottom = 624.0
+text = "Camera"
+
+[node name="GeneratorButton" type="Button" parent="Office"]
+offset_left = 764.0
+offset_top = 574.0
+offset_right = 864.0
+offset_bottom = 624.0
+text = "Generator"
+
+[node name="LeftDoorButton" type="Button" parent="Office"]
+modulate = Color(1, 1, 1, 0)
+offset_left = 69.0
+offset_top = 56.0
+offset_right = 269.0
+offset_bottom = 556.0
+action_mode = 0
+
+[node name="RightDoorButton" type="Button" parent="Office"]
+modulate = Color(1, 1, 1, 0)
+offset_left = 873.0
+offset_top = 54.0
+offset_right = 1073.0
+offset_bottom = 554.0
+action_mode = 0
+
+[node name="Tutorial" type="Label" parent="Office"]
+modulate = Color(0, 1, 0, 1)
+z_index = 15
+offset_left = 347.0
+offset_top = 59.0
+offset_right = 811.0
+offset_bottom = 308.0
+text = "Wally is now active. He teleports around the building and also enters your office to give you a task. He is rather vain though, so you should probably flatter him. Good luck!
+"
+autowrap_mode = 2
+
+[node name="Cover" type="Node2D" parent="Office/Tutorial"]
+
+[node name="ColorRect" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = -2.0
+offset_right = 462.0
+offset_bottom = 229.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 335.0
+offset_top = 228.0
+offset_right = 341.0
+offset_bottom = 233.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 330.0
+offset_top = 232.0
+offset_right = 336.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 326.0
+offset_top = 232.0
+offset_right = 332.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 326.0
+offset_top = 236.0
+offset_right = 332.0
+offset_bottom = 241.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 322.0
+offset_top = 236.0
+offset_right = 328.0
+offset_bottom = 241.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 322.0
+offset_top = 240.0
+offset_right = 328.0
+offset_bottom = 245.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 317.0
+offset_top = 243.0
+offset_right = 323.0
+offset_bottom = 248.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 370.0
+offset_top = 228.0
+offset_right = 420.0
+offset_bottom = 237.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect10" type="ColorRect" parent="Office/Tutorial/Cover"]
+z_index = -1
+offset_left = 70.0
+offset_top = 227.0
+offset_right = 192.0
+offset_bottom = 236.0
+color = Color(0, 0, 0, 1)
+
+[node name="door_open" type="AudioStreamPlayer" parent="Office"]
+stream = ExtResource("14_k78im")
+
+[node name="door_close" type="AudioStreamPlayer" parent="Office"]
+stream = ExtResource("15_vpgep")
+
+[node name="TaskMenu" parent="Office" instance=ExtResource("16_15iko")]
+z_index = 48
+
+[node name="TaskButton" type="Button" parent="Office"]
+offset_left = 518.0
+offset_top = 447.0
+offset_right = 640.0
+offset_bottom = 497.0
+text = "Tasks
+"
+
+[node name="Generator" type="Node2D" parent="."]
+position = Vector2(2306, 1301)
+
+[node name="Background" type="Sprite2D" parent="Generator"]
+texture_filter = 1
+position = Vector2(573.714, 322.5)
+scale = Vector2(4.36905, 3.8631)
+texture = ExtResource("17_hcj70")
+
+[node name="Generator" type="Sprite2D" parent="Generator"]
+light_mask = 2
+visibility_layer = 3
+z_index = 20
+texture_filter = 1
+position = Vector2(601, 515)
+scale = Vector2(3.39806, 4.08889)
+texture = ExtResource("18_0v4mn")
+
+[node name="GenElec" type="GPUParticles2D" parent="Generator"]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(721, 456)
+rotation = -2.61799
+amount = 1
+lifetime = 5.0
+speed_scale = 1.5
+process_material = SubResource("ParticleProcessMaterial_85g3d")
+
+[node name="GenView" type="Camera2D" parent="Generator"]
+position = Vector2(575, 324)
+
+[node name="FlashButton" type="Button" parent="Generator"]
+offset_left = 288.0
+offset_top = 574.0
+offset_right = 388.0
+offset_bottom = 624.0
+text = "Flash"
+
+[node name="OfficeButton" type="Button" parent="Generator"]
+offset_left = 764.0
+offset_top = 574.0
+offset_right = 864.0
+offset_bottom = 624.0
+text = "Office"
+
+[node name="GenSmoke" type="GPUParticles2D" parent="Generator"]
+unique_name_in_owner = true
+position = Vector2(449, 442)
+scale = Vector2(0.1, 0.1)
+amount = 100
+texture = ExtResource("19_yshgi")
+explosiveness = 0.23
+randomness = 0.8
+process_material = SubResource("ParticleProcessMaterial_dp3eg")
+
+[node name="CameraOverlay" parent="." instance=ExtResource("20_2w7h7")]
+z_index = 50
+offset_left = -1.0
+offset_right = -1.0
+
+[node name="Tiamat" parent="." instance=ExtResource("21_0cyom")]
+position = Vector2(3065, 1683)
+scale = Vector2(2.5, 2.5)
+difficulty = 10
+
+[node name="Bird" parent="." instance=ExtResource("22_5s825")]
+difficulty = 7
+
+[node name="Intruder" parent="." instance=ExtResource("23_p7uh7")]
+difficulty = 8
+
+[node name="Wally" parent="." instance=ExtResource("24_pas2a")]
+z_index = 49
+difficulty = 3
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 180.0
+autostart = true
+
+[node name="jumpscare" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("25_odyos")
+
+[node name="bump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_l218l")
+
+[connection signal="player_in_generator" from="." to="Tiamat" method="_on_night_player_in_generator"]
+[connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]
+[connection signal="generatorTravel" from="Office" to="." method="_on_office_generator_travel"]
+[connection signal="left_door_closed" from="Office" to="Bird" method="_on_office_left_door_closed"]
+[connection signal="left_door_closed" from="Office" to="Wally" method="_on_office_left_door_closed"]
+[connection signal="right_door_closed" from="Office" to="Intruder" method="_on_office_right_door_closed"]
+[connection signal="right_door_closed" from="Office" to="Wally" method="_on_office_right_door_closed"]
+[connection signal="pressed" from="Office/CameraButton" to="Office" method="_on_camera_button_pressed"]
+[connection signal="pressed" from="Office/GeneratorButton" to="Office" method="_on_generator_button_pressed"]
+[connection signal="button_down" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_down"]
+[connection signal="button_up" from="Office/LeftDoorButton" to="Office" method="_on_left_door_button_button_up"]
+[connection signal="button_down" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_down"]
+[connection signal="button_up" from="Office/RightDoorButton" to="Office" method="_on_right_door_button_button_up"]
+[connection signal="randomize_pos" from="Office/TaskMenu" to="Office/TaskMenu/OrderingTask" method="randomize_pos"]
+[connection signal="randomize_question" from="Office/TaskMenu" to="Office/TaskMenu/TriviaTask" method="randomize_question"]
+[connection signal="randomize_sequence" from="Office/TaskMenu" to="Office/TaskMenu/TypingTask" method="randomize_sequence"]
+[connection signal="wally_mode" from="Office/TaskMenu" to="Office/TaskMenu/TypingTask" method="wally_mode"]
+[connection signal="wally_mode" from="Office/TaskMenu" to="Office/TaskMenu/TriviaTask" method="wally_mode"]
+[connection signal="pressed" from="Office/TaskButton" to="Office" method="_on_task_button_pressed"]
+[connection signal="pressed" from="Generator/FlashButton" to="." method="_on_flash_button_pressed"]
+[connection signal="pressed" from="Generator/OfficeButton" to="." method="_on_office_button_pressed"]
+[connection signal="switchCameras" from="CameraOverlay" to="." method="_on_camera_overlay_switch_cameras"]
+[connection signal="attacked" from="Tiamat" to="." method="_on_tiamat_attacked"]
+[connection signal="attacked" from="Bird" to="." method="_on_bird_attacked"]
+[connection signal="attacked" from="Intruder" to="." method="_on_intruder_attacked"]
+[connection signal="attacked" from="Wally" to="." method="_on_wally_attacked"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

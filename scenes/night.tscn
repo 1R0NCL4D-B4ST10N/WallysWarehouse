@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cbbtopbaffvyf"]
+[gd_scene load_steps=26 format=3 uid="uid://cbbtopbaffvyf"]
 
 [ext_resource type="Texture2D" uid="uid://b61i8wih3jfvh" path="res://assets/areas/pantry.png" id="2_7xgsy"]
 [ext_resource type="Texture2D" uid="uid://e02lptmj3ynw" path="res://assets/areas/janitorcloset.png" id="3_dfdsg"]
@@ -150,125 +150,125 @@ initial_velocity_min = 658.82
 initial_velocity_max = 876.47
 gravity = Vector3(0, 0, 0)
 
-[node name="Night" type="Node2D" unique_id=1896182223 node_paths=PackedStringArray("cam_array", "cameraOverlay")]
+[node name="CustomNight" type="Node2D" node_paths=PackedStringArray("cam_array", "cameraOverlay")]
 z_index = -50
 script = SubResource("GDScript_g0hq5")
 cam_array = [NodePath("Pantry/PantryCam"), NodePath("Closet/ClosetCam"), NodePath("Bathroom/BathCam"), NodePath("Warehouse1/Ware1Cam"), NodePath("Warehouse2/Ware2Cam"), NodePath("Warehouse3/Ware3Cam"), NodePath("Warehouse4/Ware4Cam"), NodePath("Office/OfficeView"), NodePath("Generator/GenView")]
 cameraOverlay = NodePath("CameraOverlay")
 
-[node name="Pantry" type="Node2D" parent="." unique_id=1108989099]
+[node name="Pantry" type="Node2D" parent="."]
 
-[node name="Background" type="Sprite2D" parent="Pantry" unique_id=25227388]
+[node name="Background" type="Sprite2D" parent="Pantry"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("2_7xgsy")
 
-[node name="PantryCam" type="Camera2D" parent="Pantry" unique_id=1249765629]
+[node name="PantryCam" type="Camera2D" parent="Pantry"]
 position = Vector2(575, 324)
 
-[node name="Closet" type="Node2D" parent="." unique_id=147219725]
+[node name="Closet" type="Node2D" parent="."]
 position = Vector2(1153, 1)
 
-[node name="Background" type="Sprite2D" parent="Closet" unique_id=912852481]
+[node name="Background" type="Sprite2D" parent="Closet"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("3_dfdsg")
 
-[node name="ClosetCam" type="Camera2D" parent="Closet" unique_id=1734028473]
+[node name="ClosetCam" type="Camera2D" parent="Closet"]
 position = Vector2(575, 324)
 
-[node name="Bathroom" type="Node2D" parent="." unique_id=1150330419]
+[node name="Bathroom" type="Node2D" parent="."]
 position = Vector2(2306, 1)
 
-[node name="Background" type="Sprite2D" parent="Bathroom" unique_id=1947661860]
+[node name="Background" type="Sprite2D" parent="Bathroom"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("4_f6bwt")
 
-[node name="BathCam" type="Camera2D" parent="Bathroom" unique_id=513976683]
+[node name="BathCam" type="Camera2D" parent="Bathroom"]
 position = Vector2(575, 324)
 
-[node name="Warehouse1" type="Node2D" parent="." unique_id=2044956144]
+[node name="Warehouse1" type="Node2D" parent="."]
 position = Vector2(0, 650)
 
-[node name="Background" type="Sprite2D" parent="Warehouse1" unique_id=545612632]
+[node name="Background" type="Sprite2D" parent="Warehouse1"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("5_kyeot")
 
-[node name="Ware1Cam" type="Camera2D" parent="Warehouse1" unique_id=58199308]
+[node name="Ware1Cam" type="Camera2D" parent="Warehouse1"]
 position = Vector2(575, 324)
 
-[node name="Warehouse2" type="Node2D" parent="." unique_id=1680674098]
+[node name="Warehouse2" type="Node2D" parent="."]
 position = Vector2(1153, 650)
 
-[node name="Background" type="Sprite2D" parent="Warehouse2" unique_id=415254447]
+[node name="Background" type="Sprite2D" parent="Warehouse2"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("6_p5xwe")
 flip_h = true
 
-[node name="Ware2Cam" type="Camera2D" parent="Warehouse2" unique_id=258541975]
+[node name="Ware2Cam" type="Camera2D" parent="Warehouse2"]
 position = Vector2(575, 324)
 
-[node name="Warehouse3" type="Node2D" parent="." unique_id=427816877]
+[node name="Warehouse3" type="Node2D" parent="."]
 position = Vector2(2306, 651)
 
-[node name="Background" type="Sprite2D" parent="Warehouse3" unique_id=1077837264]
+[node name="Background" type="Sprite2D" parent="Warehouse3"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("7_7ehnq")
 
-[node name="Ware3Cam" type="Camera2D" parent="Warehouse3" unique_id=1007783943]
+[node name="Ware3Cam" type="Camera2D" parent="Warehouse3"]
 position = Vector2(575, 324)
 
-[node name="Warehouse4" type="Node2D" parent="." unique_id=784490262]
+[node name="Warehouse4" type="Node2D" parent="."]
 position = Vector2(0, 1301)
 
-[node name="Background" type="Sprite2D" parent="Warehouse4" unique_id=1395163143]
+[node name="Background" type="Sprite2D" parent="Warehouse4"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("8_4esoo")
 flip_h = true
 
-[node name="Ware4Cam" type="Camera2D" parent="Warehouse4" unique_id=199856903]
+[node name="Ware4Cam" type="Camera2D" parent="Warehouse4"]
 position = Vector2(575, 324)
 
-[node name="Office" type="Node2D" parent="." unique_id=1746656309]
+[node name="Office" type="Node2D" parent="."]
 position = Vector2(1152, 1301)
 script = ExtResource("9_eiy71")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office" unique_id=1386159175]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Office"]
 texture_filter = 1
 position = Vector2(575, 322.5)
 scale = Vector2(4.38023, 3.875)
 sprite_frames = SubResource("SpriteFrames_gqmmt")
 
-[node name="OfficeView" type="Camera2D" parent="Office" unique_id=813101882]
+[node name="OfficeView" type="Camera2D" parent="Office"]
 position = Vector2(575, 324)
 
-[node name="CameraButton" type="Button" parent="Office" unique_id=1961458076]
+[node name="CameraButton" type="Button" parent="Office"]
 offset_left = 288.0
 offset_top = 574.0
 offset_right = 388.0
 offset_bottom = 624.0
 text = "Camera"
 
-[node name="GeneratorButton" type="Button" parent="Office" unique_id=1761167802]
+[node name="GeneratorButton" type="Button" parent="Office"]
 offset_left = 764.0
 offset_top = 574.0
 offset_right = 864.0
 offset_bottom = 624.0
 text = "Generator"
 
-[node name="LeftDoorButton" type="Button" parent="Office" unique_id=661419343]
+[node name="LeftDoorButton" type="Button" parent="Office"]
 modulate = Color(1, 1, 1, 0)
 offset_left = 69.0
 offset_top = 56.0
@@ -276,7 +276,7 @@ offset_right = 269.0
 offset_bottom = 556.0
 action_mode = 0
 
-[node name="RightDoorButton" type="Button" parent="Office" unique_id=1803858903]
+[node name="RightDoorButton" type="Button" parent="Office"]
 modulate = Color(1, 1, 1, 0)
 offset_left = 873.0
 offset_top = 54.0
@@ -284,7 +284,7 @@ offset_right = 1073.0
 offset_bottom = 554.0
 action_mode = 0
 
-[node name="TaskButton" type="Button" parent="Office" unique_id=1419018851]
+[node name="TaskButton" type="Button" parent="Office"]
 offset_left = 518.0
 offset_top = 447.0
 offset_right = 640.0
@@ -292,18 +292,18 @@ offset_bottom = 497.0
 text = "Tasks
 "
 
-[node name="TaskMenu" parent="Office" unique_id=1814657075 instance=ExtResource("10_mxwfo")]
+[node name="TaskMenu" parent="Office" instance=ExtResource("10_mxwfo")]
 
-[node name="Generator" type="Node2D" parent="." unique_id=1016738298]
+[node name="Generator" type="Node2D" parent="."]
 position = Vector2(2306, 1301)
 
-[node name="Background" type="Sprite2D" parent="Generator" unique_id=1751778104]
+[node name="Background" type="Sprite2D" parent="Generator"]
 texture_filter = 1
 position = Vector2(573.714, 322.5)
 scale = Vector2(4.36905, 3.8631)
 texture = ExtResource("11_4orbg")
 
-[node name="Generator" type="Sprite2D" parent="Generator" unique_id=2024677633]
+[node name="Generator" type="Sprite2D" parent="Generator"]
 light_mask = 2
 visibility_layer = 3
 z_index = 20
@@ -312,7 +312,7 @@ position = Vector2(601, 515)
 scale = Vector2(3.39806, 4.08889)
 texture = ExtResource("13_p7xrp")
 
-[node name="GenElec" type="GPUParticles2D" parent="Generator" unique_id=315669367]
+[node name="GenElec" type="GPUParticles2D" parent="Generator"]
 modulate = Color(1, 1, 0, 1)
 position = Vector2(721, 456)
 rotation = -2.61799
@@ -321,24 +321,24 @@ lifetime = 5.0
 speed_scale = 1.5
 process_material = SubResource("ParticleProcessMaterial_85g3d")
 
-[node name="GenView" type="Camera2D" parent="Generator" unique_id=1925594227]
+[node name="GenView" type="Camera2D" parent="Generator"]
 position = Vector2(575, 324)
 
-[node name="FlashButton" type="Button" parent="Generator" unique_id=961916907]
+[node name="FlashButton" type="Button" parent="Generator"]
 offset_left = 288.0
 offset_top = 574.0
 offset_right = 388.0
 offset_bottom = 624.0
 text = "Flash"
 
-[node name="OfficeButton" type="Button" parent="Generator" unique_id=1606534932]
+[node name="OfficeButton" type="Button" parent="Generator"]
 offset_left = 764.0
 offset_top = 574.0
 offset_right = 864.0
 offset_bottom = 624.0
 text = "Office"
 
-[node name="GenSmoke" type="GPUParticles2D" parent="Generator" unique_id=742908385]
+[node name="GenSmoke" type="GPUParticles2D" parent="Generator"]
 unique_name_in_owner = true
 position = Vector2(449, 442)
 scale = Vector2(0.1, 0.1)
@@ -348,20 +348,20 @@ explosiveness = 0.23
 randomness = 0.8
 process_material = SubResource("ParticleProcessMaterial_dp3eg")
 
-[node name="CameraOverlay" parent="." unique_id=194338125 instance=ExtResource("15_igavh")]
+[node name="CameraOverlay" parent="." instance=ExtResource("15_igavh")]
 z_index = 50
 offset_left = -1.0
 offset_right = -1.0
 
-[node name="Tiamat" parent="." unique_id=1713469018 instance=ExtResource("12_ee4pc")]
+[node name="Tiamat" parent="." instance=ExtResource("12_ee4pc")]
 position = Vector2(3065, 1683)
 scale = Vector2(2.5, 2.5)
 
-[node name="Bird" parent="." unique_id=1643637115 instance=ExtResource("16_b60k4")]
+[node name="Bird" parent="." instance=ExtResource("16_b60k4")]
 
-[node name="Intruder" parent="." unique_id=458752291 instance=ExtResource("17_nbeec")]
+[node name="Intruder" parent="." instance=ExtResource("17_nbeec")]
 
-[node name="Wally" parent="." unique_id=664764967 instance=ExtResource("18_t5mjf")]
+[node name="Wally" parent="." instance=ExtResource("18_t5mjf")]
 
 [connection signal="player_in_generator" from="." to="Tiamat" method="_on_night_player_in_generator"]
 [connection signal="cameraOpened" from="Office" to="." method="_on_office_camera_opened"]

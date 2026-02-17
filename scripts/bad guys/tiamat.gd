@@ -3,7 +3,7 @@ class_name TiamatAI
 
 @export var enemy_name = "Tiamat"
 @export var difficulty: int = 1
-@export var time: float = 15.0
+@export var time: float = 25.0
 
 @onready var attack_interval = $TiamatTimer
 @onready var bird = get_tree().get_first_node_in_group("bird")
@@ -22,7 +22,7 @@ var state: states = states.SLEEPY
 signal attacked
 
 func _ready() -> void:
-	attack_interval.wait_time = time
+	attack_interval.wait_time = time - difficulty
 	attack_interval.start()
 	
 func set_state(newState : states):
@@ -32,11 +32,12 @@ func set_state(newState : states):
 	
 func tiamat_progression():
 	if state == states.SLEEPY:
-		stage+=1
-		print("I'm comin to get ya!")
-		tiamatSprite.set_frame(stage)
-		if (stage > 4):
-			set_state(states.AWAKE)
+		if difficulty != 0:
+			stage+=1
+			print("I'm comin to get ya!")
+			tiamatSprite.set_frame(stage)
+			if (stage > 4):
+				set_state(states.AWAKE)
 	elif state == states.AWAKE:
 		bird.attack_interval.set_wait_time(randf_range(2.5,4.5))
 		intruder.attack_interval.set_wait_time(randf_range(2.5,4.5))

@@ -89,6 +89,15 @@ text = "Volume"
 [node name="ambience" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_ldpc3")
 
+[node name="CustomNightMenu" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 50.0
+offset_top = 25.0
+offset_right = 200.0
+offset_bottom = 75.0
+text = "Continue"
+
 [connection signal="pressed" from="ContinueGame" to="." method="_on_continue_game_pressed"]
 [connection signal="toggled" from="Tutorial" to="." method="_on_tutorial_toggled"]
 [connection signal="pressed" from="NewGame" to="." method="_on_new_game_pressed"]
