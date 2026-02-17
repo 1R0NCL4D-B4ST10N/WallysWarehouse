@@ -1,5 +1,5 @@
-# FinalGame
+# Wally's Warehouse
 
-All work for your Final Game Project for CSC 306 should go in this repo.
+This is a game that I worked on with my friend Noah. It's a Five Nights at Freddy's style game we made in 2 weeks with Godot. At our class, we got a couple of awards and got 3rd best in show for it. 
 
- ❗❗❗**Remember: All team members should commit frequently outside of class to earn "effort" credit!** ❗❗❗
+I am also the H0B4RT contributor, as that's my main github account.
